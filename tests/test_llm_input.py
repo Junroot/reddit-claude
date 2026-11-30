@@ -61,5 +61,58 @@ class JudgeInputTest(unittest.TestCase):
         self.assertEqual(common.kst_today(datetime(2026, 11, 29, 20, 0, tzinfo=timezone.utc)), date(2026, 11, 30))
 
 
+def arranged_doc():
+    return {"generated_at": "2026-11-30T00:00:00Z", "sections": {
+        "official": [{"item_id": "cl_2.1.1_0", "merged": ["hn_1"], "warned_by": []}],
+        "skills": [{"item_id": "sk_a/b", "merged": [], "warned_by": ["hn_2"]},
+                   {"item_id": "sk_c/d", "merged": [], "warned_by": []}],
+        "discussion": [{"item_id": "hn_2", "merged": [], "warned_by": []}],
+    }}
+
+
+def items_doc():
+    return {"items": [
+        item("cl_2.1.1_0", "changelog"), item("hn_1"), item("hn_2", body="본문" * 2000),
+        item("sk_a/b", "skill_list", repo="a/b"), item("sk_c/d", "skill_list", repo="c/d"),
+    ]}
+
+
+class SummaryInputTest(unittest.TestCase):
+    def build(self):
+        materials = {"by_item": {"sk_a/b": {"docs": [], "readme": "", "skill_md": "# Skill", "comments": []}}}
+        return llm_input.build_summary_input(arranged_doc(), items_doc(), materials)
+
+    def test_요약_입력에_URL과_시각이_없다(self):
+        built = self.build()
+        text = json.dumps(built, ensure_ascii=False)
+        self.assertNotIn("https://example.com", text)
+        self.assertNotIn("2026-11-29", text)
+        for section in built["sections"]:
+            for e in section["entries"]:
+                self.assertNotIn("url", e)
+                self.assertNotIn("published_at", e)
+
+    def test_섹션_순서와_항목_순서를_지킨다(self):
+        built = self.build()
+        self.assertEqual([s["key"] for s in built["sections"]], ["official", "skills", "discussion"])
+        self.assertEqual([e["item_id"] for e in built["sections"][1]["entries"]], ["sk_a/b", "sk_c/d"])
+
+    def test_병합과_경고가_제목과_함께_간다(self):
+        built = self.build()
+        official = built["sections"][0]["entries"][0]
+        self.assertEqual(official["merged"], [{"item_id": "hn_1", "source": "hn", "title": "title hn_1"}])
+        skill = built["sections"][1]["entries"][0]
+        self.assertEqual(skill["warned_by"], [{"item_id": "hn_2", "title": "title hn_2"}])
+        self.assertEqual(skill["materials"]["skill_md"], "# Skill")
+
+    def test_재료가_없으면_빈_재료(self):
+        entry = self.build()["sections"][1]["entries"][1]
+        self.assertEqual(entry["materials"], {"docs": [], "readme": "", "skill_md": "", "comments": []})
+
+    def test_본문은_2000자로_자른다(self):
+        body = self.build()["sections"][2]["entries"][0]["body"]
+        self.assertEqual(len(body), llm_input.SUMMARY_BODY_CHARS + 1)  # 말줄임표 포함
+
+
 if __name__ == "__main__":
     unittest.main()

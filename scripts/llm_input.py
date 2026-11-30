@@ -30,10 +30,8 @@ import seen
 # 통과 판정에는 제목과 도입부면 충분하다. 72시간 창의 후보는 수십 건이다.
 JUDGE_BODY_CHARS = 300
 
-# 2차에는 상위 8개 주제에 속한 항목만 들어가므로 더 긴 본문을 넣어도 여유가 있다.
+# 2차에는 섹션당 5건, 최대 15건만 들어가므로 더 긴 본문을 넣어도 여유가 있다.
 SUMMARY_BODY_CHARS = 2000
-SUMMARY_COMMENTS_PER_ITEM = 12
-SUMMARY_COMMENT_CHARS = 500
 
 
 class _TextExtractor(HTMLParser):
@@ -46,7 +44,7 @@ class _TextExtractor(HTMLParser):
 
 
 def to_text(raw: str) -> str:
-    """Reddit 본문은 HTML로 온다. 태그를 걷어내고 공백을 정리한다."""
+    """HN 본문과 댓글은 HTML로 온다. 태그를 걷어내고 공백을 정리한다."""
     if not raw:
         return ""
     parser = _TextExtractor()
@@ -98,42 +96,45 @@ def write_jsonl(path: str, rows: list) -> None:
 
 # ── 2차: 요약 입력 ──────────────────────────────────────────────────────────
 
-def build_summary_input(ranked: dict, items_doc: dict, comments_doc: dict) -> dict:
-    """상위 8 주제를 받은 순서 그대로 담는다. 순위를 다시 계산하지 않는다."""
-    by_id = {it["item_id"]: it for it in (items_doc.get("items") or [])}
-    comments_by_item = comments_doc.get("by_item") or {}
-    topics_by_id = {t["topic_id"]: t for t in (ranked.get("topics") or [])}
+SECTION_ORDER = ("official", "skills", "discussion")
 
-    topics = []
-    for position, topic_id in enumerate(ranked.get("top") or [], start=1):
-        topic = topics_by_id.get(topic_id)
-        if not topic:
-            continue
+
+def _blank_materials() -> dict:
+    return {"docs": [], "readme": "", "skill_md": "", "comments": []}
+
+
+def build_summary_input(arranged: dict, items_doc: dict, materials_doc: dict) -> dict:
+    """섹션과 항목을 받은 순서 그대로 담는다. 순서를 다시 정하지 않는다."""
+    by_id = {it["item_id"]: it for it in (items_doc.get("items") or [])}
+    materials = materials_doc.get("by_item") or {}
+    sections_in = arranged.get("sections") or {}
+
+    sections = []
+    for key in SECTION_ORDER:
         entries = []
-        for item_id in topic["item_ids"]:
-            item = by_id.get(item_id)
+        for entry in sections_in.get(key) or []:
+            item = by_id.get(entry["item_id"])
             if not item:
                 continue
             entries.append({
-                "item_id": item_id,
+                "item_id": item["item_id"],
                 "source": item["source"],
                 "title": item.get("title") or "",
                 "author": item.get("author") or "",
                 "body": clip(item.get("body") or "", SUMMARY_BODY_CHARS),
-                "comments": [
-                    clip(c, SUMMARY_COMMENT_CHARS)
-                    for c in (comments_by_item.get(item_id) or [])[:SUMMARY_COMMENTS_PER_ITEM]
+                "materials": dict(_blank_materials(), **(materials.get(item["item_id"]) or {})),
+                "merged": [
+                    {"item_id": m, "source": by_id[m]["source"], "title": by_id[m].get("title") or ""}
+                    for m in entry.get("merged") or [] if m in by_id
+                ],
+                "warned_by": [
+                    {"item_id": w, "title": by_id[w].get("title") or ""}
+                    for w in entry.get("warned_by") or [] if w in by_id
                 ],
             })
-        topics.append({
-            "position": position,
-            "topic_id": topic_id,
-            "title": topic.get("title") or "",
-            "sources": topic.get("sources") or [],
-            "items": entries,
-        })
+        sections.append({"key": key, "entries": entries})
 
-    return {"generated_at": ranked.get("generated_at") or "", "topics": topics}
+    return {"generated_at": arranged.get("generated_at") or "", "sections": sections}
 
 
 # ── 실행 ────────────────────────────────────────────────────────────────────
@@ -157,15 +158,14 @@ def main() -> int:
               f"({os.path.getsize(out) / 1024:.0f} KB), 최근 실은 항목 {len(context['recent_published'])}건")
         return 0
 
-    ranked = common.read_json(os.path.join(args.work, "ranked.json"), {"topics": [], "top": []})
+    arranged = common.read_json(os.path.join(args.work, "arranged.json"), {"sections": {}})
     items_doc = common.read_json(os.path.join(args.work, "items.json"), {"items": []})
-    comments_doc = common.read_json(os.path.join(args.work, "comments.json"), {"by_item": {}})
-    built = build_summary_input(ranked, items_doc, comments_doc)
+    materials_doc = common.read_json(os.path.join(args.work, "materials.json"), {"by_item": {}})
+    built = build_summary_input(arranged, items_doc, materials_doc)
     out = os.path.join(args.work, "summary_input.json")
     common.write_json(out, built)
-    total_comments = sum(len(e["comments"]) for t in built["topics"] for e in t["items"])
-    print(f"주제 {len(built['topics'])}건, 댓글 {total_comments}건을 {out}에 썼다 "
-          f"({os.path.getsize(out) / 1024:.0f} KB)")
+    total = sum(len(s["entries"]) for s in built["sections"])
+    print(f"항목 {total}건을 {out}에 썼다 ({os.path.getsize(out) / 1024:.0f} KB)")
     return 0
 
 
