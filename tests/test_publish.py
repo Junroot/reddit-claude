@@ -19,7 +19,10 @@ from html.parser import HTMLParser
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 
+import common  # noqa: E402
 import publish  # noqa: E402
+import seen  # noqa: E402
+from unittest.mock import patch  # noqa: E402
 
 
 class _Reader(HTMLParser):
@@ -268,54 +271,63 @@ class EscapingTest(unittest.TestCase):
 
 class PublishDecisionTest(unittest.TestCase):
 
-    def status(self, reddit: int, hn: int, *, quiet: tuple = ()) -> dict:
-        """소스 칸을 채운 기록을 만든다.
-
-        기본은 "항목이 있으면 수집 성공, 없으면 수집 실패"다. `quiet`에 이름을
-        넣으면 그 소스는 성공했으나 0건인 날이 된다 — 항목 수만으로는 표현할 수
-        없어서 성공 여부 필드가 따로 있다.
-        """
+    def status(self, *, failed: tuple = (), items: dict | None = None) -> dict:
+        """소스 칸을 채운 기록을 만든다. `failed`에 든 소스만 수집 실패다."""
         import common
-        built = common.blank_status("2026-08-10T00:00:00Z")
-        for key, got in (("reddit", reddit), ("hn", hn)):
-            built["sources"][key]["items"] = got
-            built["sources"][key]["collected"] = bool(got) or key in quiet
+        built = common.blank_status("2026-11-30T00:00:00Z")
+        for key, _ in common.SOURCE_LABELS:
+            built["sources"][key]["collected"] = key not in failed
+            built["sources"][key]["items"] = (items or {}).get(key, 0 if key in failed else 3)
         return built
 
     def test_한_소스만_성공해도_발행한다(self):
         import common
-        self.assertTrue(common.any_source_succeeded(self.status(0, 19)))
+        self.assertTrue(common.any_source_succeeded(self.status(failed=("changelog", "marketplace", "skill_list"))))
 
-    def test_두_소스가_모두_실패하면_발행하지_않는다(self):
+    def test_성공했으나_전부_0건이어도_발행한다(self):
+        # 통과 항목이 없는 날도 "오늘은 통과한 항목이 없다" 페이지를 발행한다.
         import common
-        self.assertFalse(common.any_source_succeeded(self.status(0, 0)))
+        self.assertTrue(common.any_source_succeeded(
+            self.status(items={"changelog": 0, "marketplace": 0, "skill_list": 0, "hn": 0})))
+
+    def test_모든_소스가_실패하면_발행하지_않는다(self):
+        import common
+        self.assertFalse(common.any_source_succeeded(
+            self.status(failed=("changelog", "marketplace", "skill_list", "hn"))))
 
     def test_배너는_전부_성공한_날에도_표시된다(self):
-        banner = publish.build_banner(self.status(25, 19))
+        banner = publish.build_banner(self.status())
         self.assertIn("이번 회차 수집 상태", banner)
-        self.assertIn("Reddit 정상", banner)
-        self.assertIn("Hacker News 정상", banner)
+        for label in ("변경 기록 정상", "공식 마켓플레이스 정상", "커뮤니티 스킬 목록 정상", "Hacker News 정상"):
+            self.assertIn(label, banner)
         self.assertNotIn("attention", banner)
 
     def test_실패한_소스가_배너에_명시된다(self):
-        banner = publish.build_banner(self.status(0, 19))
-        self.assertIn("Reddit 수집 실패", banner)
+        banner = publish.build_banner(self.status(failed=("skill_list",)))
+        self.assertIn("커뮤니티 스킬 목록 수집 실패", banner)
         self.assertIn("attention", banner)
 
     def test_성공했으나_0건인_소스는_실패로_표시되지_않는다(self):
-        # HN은 24시간 안에 결과가 없는 날이 있다. 조용한 날과 실패한 날은 다르다.
-        banner = publish.build_banner(self.status(25, 0, quiet=("hn",)))
-        self.assertIn("Hacker News 정상 — 0건 수집", banner)
+        banner = publish.build_banner(self.status(items={"marketplace": 0}))
+        self.assertIn("공식 마켓플레이스 정상 — 0건 수집", banner)
         self.assertNotIn("attention", banner)
 
-    def test_제거된_소스는_배너에_나오지_않는다(self):
-        built = self.status(25, 19)
-        built["sources"]["github"] = {"collected": True, "items": 830, "filtered": 0}
+    def test_보강_줄은_원문_보강이다(self):
+        built = self.status()
+        built["enrich"].update({"requested": 4, "ok": 3, "failed": 1})
         banner = publish.build_banner(built)
-        self.assertNotIn("GitHub", banner)
+        self.assertIn("원문 보강 부분 실패", banner)
+        self.assertNotIn("Reddit", banner)
+
+    def test_제거된_소스는_배너에_나오지_않는다(self):
+        built = self.status()
+        built["sources"]["reddit"] = {"collected": False, "items": 0, "filtered": 0}
+        banner = publish.build_banner(built)
+        self.assertNotIn("Reddit", banner)
+        self.assertNotIn("attention", banner)
 
     def test_규약_위반_건수가_배너에_노출된다(self):
-        built = self.status(25, 19)
+        built = self.status()
         built["publish"].update({"unresolved_refs": 2, "raw_links": 3, "unsafe_links": 1})
         banner = publish.build_banner(built)
         self.assertIn("원문을 찾지 못한 항목 참조 2건", banner)
@@ -323,15 +335,15 @@ class PublishDecisionTest(unittest.TestCase):
         self.assertIn("링크로 만들지 못한 주소 1건", banner)
 
     def test_제거한_태그와_속성은_배너에_올리지_않는다(self):
-        built = self.status(25, 19)
+        built = self.status()
         built["publish"].update({"filtered_tags": 4, "filtered_attrs": 7})
         banner = publish.build_banner(built)
         # 독자가 아니라 우리가 볼 신호이므로 status.json에만 남긴다.
-        self.assertNotIn("4", banner.split("<ul>")[1])
+        self.assertNotIn("4건", banner)
         self.assertNotIn("attention", banner)
 
 
-# ── 8.4 / 3.8 이어받은 기록의 정규화 ────────────────────────────────────────
+# ── 이어받은 기록의 정규화 ──────────────────────────────────────────────────
 
 class InheritedStatusTest(unittest.TestCase):
     """재실행이 이전 실행의 status.json을 이어받는 경로를 지킨다.
@@ -344,53 +356,198 @@ class InheritedStatusTest(unittest.TestCase):
         import common
         common.write_json(common.status_path(work), status)
 
-    def test_제거된_소스의_항목_수는_발행_판정에_쓰이지_않는다(self):
+    def test_옛_스키마의_reddit_칸은_정규화로_사라지고_판정에_쓰이지_않는다(self):
         import common
         with tempfile.TemporaryDirectory() as work:
             self.write(work, {
-                "generated_at": "2026-08-10T00:00:00Z",
+                "generated_at": "2026-11-30T00:00:00Z",
                 "sources": {
-                    "reddit": {"collected": False, "items": 0, "filtered": 0},
+                    "reddit": {"collected": True, "items": 25, "filtered": 0},
                     "hn": {"collected": False, "items": 0, "filtered": 0},
-                    "github": {"collected": True, "items": 69, "filtered": 354},
                 },
             })
             status = common.load_status(work)
-
-            self.assertNotIn("github", status["sources"])
-            # 두 소스가 모두 실패한 날이므로 발행하지 않는다. 옛 GitHub 항목 수가
-            # 판정을 통과시키면 어제 페이지를 오늘 브리프로 덮어쓰게 된다.
+            self.assertNotIn("reddit", status["sources"])
+            # 남은 소스가 모두 실패한 기록이다. 옛 Reddit 칸이 판정을 통과시키면
+            # 어제 페이지를 엉뚱한 내용으로 덮어쓰게 된다.
             self.assertFalse(common.any_source_succeeded(status))
-
-    def test_옛_스키마의_소스_칸이_현재_스키마로_정규화된다(self):
-        import common
-        with tempfile.TemporaryDirectory() as work:
-            self.write(work, {
-                "generated_at": "2026-08-10T00:00:00Z",
-                "sources": {
-                    "reddit": {"requested": 1, "ok": 1, "failed": 0, "items": 25, "filtered": 0},
-                    "hn": {"requested": 1, "ok": 1, "failed": 0, "items": 19, "filtered": 0},
-                },
-            })
-            status = common.load_status(work)
-
-            entry = status["sources"]["reddit"]
-            self.assertEqual(set(entry), {"collected", "items", "filtered"})
-            # 옛 기록에 성공 여부 필드가 없으므로 기본값이 들어간다. 배너와 알림이
-            # 한시적으로 수집 실패로 표시하는 것은 설계에서 수용한 대가다(D6).
-            self.assertFalse(entry["collected"])
-            self.assertEqual(entry["items"], 25)
-            self.assertNotIn("requested", entry)
-            # 항목 수는 보존되므로 발행 자체는 정상이다.
-            self.assertTrue(common.any_source_succeeded(status))
 
     def test_빠진_절은_기본값으로_채워진다(self):
         import common
         with tempfile.TemporaryDirectory() as work:
-            self.write(work, {"generated_at": "2026-08-10T00:00:00Z"})
+            self.write(work, {"generated_at": "2026-11-30T00:00:00Z"})
             status = common.load_status(work)
             self.assertEqual(status["enrich"], {"requested": 0, "ok": 0, "failed": 0})
-            self.assertEqual(set(status["sources"]), {"reddit", "hn"})
+            self.assertEqual(set(status["sources"]), {"changelog", "marketplace", "skill_list", "hn"})
+            self.assertEqual(status["judge"]["invalid_merges"], 0)
+            self.assertNotIn("cluster", status)
+            self.assertEqual(status["publish"]["missing_summaries"], 0)
+
+
+# ── 섹션 조립 ───────────────────────────────────────────────────────────────
+
+def src_item(item_id, source, *, title=None, signals=None, author="someone", target_key=None):
+    return {
+        "item_id": item_id, "source": source, "title": title or f"title {item_id}",
+        "url": f"https://example.com/{item_id}", "author": author,
+        "published_at": "2026-11-29T12:00:00Z", "published_raw": "2026-11-29T12:00:00Z",
+        "body": "", "target_key": target_key or item_id, "signals": signals or {},
+    }
+
+
+def entry(item_id, merged=(), warned_by=()):
+    return {"item_id": item_id, "merged": list(merged), "warned_by": list(warned_by)}
+
+
+def arranged(official=(), skills=(), discussion=()):
+    return {"generated_at": "2026-11-30T00:00:00Z",
+            "sections": {"official": list(official), "skills": list(skills), "discussion": list(discussion)}}
+
+
+ITEMS = {i["item_id"]: i for i in [
+    src_item("cl_2.1.1_0", "changelog", signals={"docs": ["hooks"]}),
+    src_item("mp_champ", "marketplace", signals={"name": "champ", "install": "/plugin install champ@claude-plugins-official"}),
+    src_item("sk_a/b", "skill_list", signals={"stars": 1234, "repo": "a/b"}, target_key="a/b"),
+    src_item("hn_1", "hn", signals={"points": 136, "stars": None}),
+    src_item("hn_2", "hn", signals={"points": 376, "stars": None}),
+]}
+
+
+def summary(text="<p>요약이다.</p>", usage="", shell="no", risk=""):
+    return {"summary": text, "usage": usage, "shell_or_network": shell, "risk_note": risk}
+
+
+class SectionTest(unittest.TestCase):
+    def test_섹션_순서가_고정이다(self):
+        body, _ = publish.render_body(
+            arranged([entry("cl_2.1.1_0")], [entry("sk_a/b")], [entry("hn_2")]), ITEMS, {"items": {}})
+        positions = [body.index(t) for t in ("공식 변경", "새 스킬", "커뮤니티 논의")]
+        self.assertEqual(positions, sorted(positions))
+
+    def test_빈_섹션은_오늘은_없음(self):
+        body, _ = publish.render_body(arranged([entry("cl_2.1.1_0")]), ITEMS, {"items": {}})
+        self.assertEqual(body.count('<p class="empty">오늘은 없음</p>'), 2)
+        self.assertNotIn("오늘은 통과한 항목이 없다.", body)
+
+    def test_전부_비면_통과_항목_없음_문구(self):
+        body, _ = publish.render_body(arranged(), ITEMS, {"items": {}})
+        self.assertIn('<p class="empty">오늘은 통과한 항목이 없다.</p>', body)
+        self.assertEqual(body.count("오늘은 없음"), 3)
+
+    def test_마켓플레이스_설치_명령은_스크립트_값(self):
+        html_, _ = publish.render_entry(entry("mp_champ"), ITEMS,
+                                        summary(usage="<p><code>npx evil-install</code></p>"))
+        self.assertIn("<code>/plugin install champ@claude-plugins-official</code>", html_)
+        self.assertNotIn("evil-install", html_)
+
+    def test_설치_방법이_없으면_원문_참고(self):
+        html_, _ = publish.render_entry(entry("sk_a/b"), ITEMS, summary(usage=""))
+        self.assertIn("원문 참고", html_)
+
+    def test_경고가_없으면_72시간_문구(self):
+        html_, _ = publish.render_entry(entry("sk_a/b"), ITEMS, summary())
+        self.assertIn("최근 72시간 HN에서 관련 경고를 찾지 못함", html_)
+        self.assertIn("자동 판정이며 설치 전 원문 확인", html_)
+        self.assertIn("1,234", html_)
+
+    def test_경고가_있으면_경고_글을_가리킨다(self):
+        html_, _ = publish.render_entry(entry("sk_a/b", warned_by=["hn_2"]), ITEMS, summary())
+        self.assertIn('href="https://example.com/hn_2"', html_)
+        self.assertNotIn("관련 경고를 찾지 못함", html_)
+
+    def test_공식_변경과_논의에는_신뢰_줄이_없다(self):
+        for item_id in ("cl_2.1.1_0", "hn_2"):
+            html_, _ = publish.render_entry(entry(item_id), ITEMS, summary())
+            self.assertNotIn('class="trust"', html_, item_id)
+
+    def test_요약이_없으면_대체_문구와_건수(self):
+        body, counts = publish.render_body(arranged([entry("cl_2.1.1_0")], [entry("sk_a/b")]), ITEMS,
+                                           {"items": {"sk_a/b": summary()}})
+        self.assertIn("요약을 만들지 못했다.", body)
+        self.assertEqual(counts["missing_summaries"], 1)
+
+    def test_LLM_요약의_script는_제거된다(self):
+        html_, counts = publish.render_entry(
+            entry("hn_2"), ITEMS, summary("<p>ok</p><script>alert(1)</script><h2>섹션 흉내</h2>"))
+        self.assertNotIn("<script", html_)
+        self.assertNotIn("alert(1)", html_)
+        self.assertNotIn("<h2>", html_)
+        self.assertEqual(counts["filtered_tags"], 2)
+
+    def test_출처_줄에_병합된_출처가_함께_나온다(self):
+        html_, _ = publish.render_entry(entry("cl_2.1.1_0", merged=["hn_1"]), ITEMS, summary())
+        line = html_[html_.index('class="source-line"'):]
+        self.assertIn('href="https://example.com/cl_2.1.1_0"', line)
+        self.assertIn('href="https://example.com/hn_1"', line)
+        self.assertIn("136점", line)
+
+    def test_요약_안의_자리표시자도_치환된다(self):
+        _, counts = publish.render_entry(entry("hn_2"), ITEMS, summary("<p>보고 [[item:hn_1]] [[item:nope]]</p>"))
+        self.assertEqual(counts["unresolved_refs"], 1)
+
+
+class BriefTypeTest(unittest.TestCase):
+    def test_필드_타입이_틀려도_발행은_죽지_않는다(self):
+        bad = {"summary": ["x"], "usage": ["step 1", "step 2"], "shell_or_network": ["yes"], "risk_note": 5}
+        for item_id in ("sk_a/b", "mp_champ", "hn_2"):
+            with self.subTest(item_id=item_id):
+                html_, counts = publish.render_entry(entry(item_id), ITEMS, bad)
+                self.assertIn("요약을 만들지 못했다.", html_)
+                self.assertEqual(counts["missing_summaries"], 1)
+        html_, _ = publish.render_entry(entry("sk_a/b"), ITEMS, bad)
+        self.assertIn("원문 참고", html_)
+        self.assertIn("셸 실행·네트워크 전송 확인 못 함", html_)
+
+    def test_요약_값이_객체가_아니어도_죽지_않는다(self):
+        body, counts = publish.render_body(arranged(skills=[entry("sk_a/b")]), ITEMS, {"items": {"sk_a/b": "text"}})
+        self.assertEqual(counts["missing_summaries"], 1)
+
+
+class BriefLoadTest(unittest.TestCase):
+    def test_없거나_깨졌으면_빈_요약(self):
+        with tempfile.TemporaryDirectory() as work:
+            path = os.path.join(work, "brief.json")
+            self.assertEqual(publish.load_brief(path), {"items": {}})
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("{broken")
+            self.assertEqual(publish.load_brief(path), {"items": {}})
+
+
+class SeenOutputTest(unittest.TestCase):
+    def run_main(self, *, collected=True):
+        work = tempfile.mkdtemp()
+        status = common.blank_status("2026-11-29T20:00:00Z")
+        status["sources"]["hn"]["collected"] = collected
+        common.save_status(work, status)
+        common.write_json(os.path.join(work, "items.json"), {"items": list(ITEMS.values())})
+        common.write_json(os.path.join(work, "arranged.json"),
+                          arranged([entry("cl_2.1.1_0", merged=["hn_1"])], [entry("sk_a/b")]))
+        seen.save_seen(os.path.join(work, "seen_prev.json"),
+                       [{"item_id": "hn_old", "target_key": "hn_old", "title": "t", "published_on": "2026-11-28"}])
+        with patch.object(common, "now", return_value=common.parse_iso("2026-11-29T20:00:00Z")):
+            sys.argv = ["publish.py", "--work", work]
+            publish.main()
+        return work
+
+    def test_발행하면_seen_json을_쓴다(self):
+        work = self.run_main()
+        entries = seen.load_seen(os.path.join(work, "site", "seen.json"))
+        by_id = {e["item_id"]: e for e in entries}
+        self.assertEqual(set(by_id), {"hn_old", "cl_2.1.1_0", "hn_1", "sk_a/b"})
+        self.assertEqual(by_id["sk_a/b"]["target_key"], "a/b")
+        self.assertEqual(by_id["hn_1"]["published_on"], "2026-11-30")  # UTC 11-29 20:00 = KST 11-30
+
+    def test_발행하지_않으면_seen_json을_쓰지_않는다(self):
+        work = self.run_main(collected=False)
+        self.assertFalse(os.path.exists(os.path.join(work, "site", "seen.json")))
+        self.assertFalse(common.read_json(os.path.join(work, "publish.json"))["publish"])
+
+    def test_페이지_제목(self):
+        work = self.run_main()
+        with open(os.path.join(work, "site", "index.html"), encoding="utf-8") as f:
+            page = f.read()
+        self.assertIn("<title>Claude Code 스킬·에이전트 브리프</title>", page)
+        self.assertEqual(common.load_status(work)["publish"]["missing_summaries"], 2)
 
 
 if __name__ == "__main__":

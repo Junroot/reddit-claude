@@ -1,33 +1,29 @@
 name: brief
 
-# 하루 한 번 Claude Code 커뮤니티 브리프를 만들어 GitHub Pages에 발행한다.
+# 하루 한 번 Claude Code 스킬·에이전트 브리프를 만들어 GitHub Pages에 발행한다.
 #
-#   [1] collect     스크립트   두 소스 수집        → items.json, status.json
-#   [2] cluster     LLM 1차    주제 묶기           → topics.json
-#   [3] rank        스크립트   보정·점수·상위 8    → ranked.json
-#   [4] enrich      스크립트   상위 주제 댓글      → comments.json
-#   [5] summarize   LLM 2차    요약문 작성         → brief.html
-#   [6] publish     스크립트   페이지 조립         → site/index.html
+#   [1] collect     스크립트   네 소스 수집, 스크립트 통과 조건 적용, seen 제외  → items.json, status.json
+#   [2] judge       LLM 1차    커뮤니티 항목 통과 판정·섹션 분류·중복 합치기      → judged.json
+#   [3] arrange     스크립트   섹션별 정렬, 섹션당 5건 상한                        → arranged.json
+#   [4] enrich      스크립트   요약 재료 수집                                       → materials.json
+#   [5] summarize   LLM 2차    항목별 요약과 상세 작성                              → brief.json
+#   [6] publish     스크립트   페이지 조립, seen.json 갱신                          → site/
 #
 # 단일 job의 여러 step으로 둔다. 전체가 20분 안에 끝나는 작업에 job을 쪼개
 # 단계마다 artifact 업로드와 다운로드를 붙일 이유가 없다. 대신 단계마다 산출물을
 # 파일로 남기는 규율은 지킨다 — step 사이에 값을 환경 변수로 넘기지 않는다.
 # 파일이 남아야 요약부터 다시 도는 재실행 경로가 성립한다.
 #
-# 판단만 LLM이 하고 수집·순위 계산·대기·발행은 스크립트가 한다. 순위가 매일 같은
-# 규칙으로 나와야 하고, 왜 이 주제가 위에 있는지 설명할 수 있어야 하기 때문이다.
+# 판단만 LLM이 하고 수집·정렬·상한·설치 명령·발행은 스크립트가 한다. 왜 이 항목이
+# 실렸는지 규칙으로 설명할 수 있어야 하기 때문이다.
 
 on:
   workflow_dispatch:
     inputs:
       from_run_id:
-        description: "이전 실행 ID. 주면 수집·묶기·순위·댓글을 건너뛰고 요약부터 다시 돈다"
+        description: "이전 실행 ID. 주면 수집·판정·정리·보강을 건너뛰고 요약부터 다시 돈다"
         required: false
         default: ""
-      enrich_interval:
-        description: "Reddit 댓글 요청 간격(초)"
-        required: false
-        default: "60"
 
   # 한국 시간 05:40 시작. 시운전에서 전체 실행이 9~10분이었으므로 05:50경 도착한다.
   # 정각을 피한 것은 GitHub Actions 스케줄이 정각에 몰려 지연이 커지기 때문이다.
@@ -64,8 +60,8 @@ jobs:
       - uses: actions/checkout@v4
 
       # ── 재실행 경로 ───────────────────────────────────────────────────────
-      # enrich가 Reddit에 8분간 요청을 보내므로, 요약 문장이 마음에 안 든다는
-      # 이유로 수집을 다시 하는 것은 낭비이자 차단 위험이다.
+      # 요약 문장이 마음에 안 든다는 이유로 수집과 1차 판정을 다시 하면 결과가
+      # 달라지고 구독 한도를 쓴다. 이전 실행의 seen_prev.json도 그대로 이어받는다.
       - name: 이전 실행 산출물 내려받기
         if: inputs.from_run_id != ''
         env:
@@ -79,17 +75,28 @@ jobs:
           echo "실행 $RESUME 의 산출물을 받았다"
           ls -la "$WORK"
 
+      # ── 이미 실은 항목 목록 ───────────────────────────────────────────────
+      # 발행 단계가 gh-pages의 기존 파일을 모두 지우고 새로 쓰므로, 지우기 전 판을
+      # 여기서 미리 받아 둔다. 브랜치나 파일이 없으면(첫 실행) 빈 목록으로 시작하고,
+      # 가져오기 자체가 실패하면 멈춘다. 실패를 첫 실행으로 보면 30일치 기록이 지워진다.
+      - name: 이전 seen 받기
+        if: inputs.from_run_id == ''
+        run: bash scripts/fetch_seen.sh "$WORK"
+
       # ── [1] collect ───────────────────────────────────────────────────────
       - name: 수집
         if: inputs.from_run_id == ''
+        env:
+          # 공개 저장소 조회(릴리스, 커밋, 스타, README)의 한도를 시간당 1,000건으로 올린다.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/collect.py --work "$WORK"
 
-      # ── [2] cluster (LLM 1차) ─────────────────────────────────────────────
-      - name: 주제 묶기 입력 생성
+      # ── [2] judge (LLM 1차) ───────────────────────────────────────────────
+      - name: 판정 입력 생성
         if: inputs.from_run_id == ''
-        run: python3 scripts/llm_input.py cluster --work "$WORK"
+        run: python3 scripts/llm_input.py judge --work "$WORK"
 
-      - name: 주제 묶기
+      - name: 통과 판정
         if: inputs.from_run_id == ''
         # D3의 규율대로 커밋 SHA로 고정한다. @v1·@main·@latest 같은 부동 태그를
         # 쓰지 않는다. 매일 도는 파이프라인이 매일 다른 바이너리를 받으면 도구
@@ -105,35 +112,37 @@ jobs:
           # 지점이 하나 줄어든다.
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
-            prompts/cluster.md 에 적힌 지시를 그대로 따라라.
+            prompts/judge.md 에 적힌 지시를 그대로 따라라.
           claude_args: |
             --allowedTools Read,Write
             --max-turns 40
 
-      - name: 주제 묶기 출력 형식 검증
+      - name: 판정 출력 형식 검증
         if: inputs.from_run_id == ''
         # 여기서만 실행을 세운다. 깨진 JSON을 뒤 단계가 억지로 해석하면 실패
-        # 원인을 찾기 어려워진다. 실재하지 않는 참조·커버리지 누락·중복 주제는
+        # 원인을 찾기 어려워진다. 없는 ID·빠진 판정·이상한 병합 지시는
         # 형식 붕괴가 아니라 판단의 결함이므로 다음 단계가 보정한다.
-        run: python3 scripts/validate_topics.py --work "$WORK"
+        run: python3 scripts/validate_judged.py --work "$WORK"
 
-      # ── [3] rank ──────────────────────────────────────────────────────────
-      - name: 순위 계산
+      # ── [3] arrange ───────────────────────────────────────────────────────
+      - name: 섹션 정리
         if: inputs.from_run_id == ''
-        run: python3 scripts/rank.py --work "$WORK"
+        run: python3 scripts/arrange.py --work "$WORK"
 
       # ── [4] enrich ────────────────────────────────────────────────────────
-      - name: Reddit 댓글 보강
+      - name: 원문 보강
         if: inputs.from_run_id == ''
-        run: python3 scripts/enrich.py --work "$WORK" --interval "${{ inputs.enrich_interval || '60' }}"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/enrich.py --work "$WORK"
 
       # ── [5] summarize (LLM 2차) ───────────────────────────────────────────
-      # 재실행이든 아니든 항상 돈다. ranked.json과 comments.json에서 결정론적으로
+      # 재실행이든 아니든 항상 돈다. arranged.json과 materials.json에서 결정론적으로
       # 다시 만들어지므로 재실행에서도 같은 입력이 나온다.
       - name: 요약 입력 생성
         run: python3 scripts/llm_input.py summarize --work "$WORK"
 
-      - name: 요약문 작성
+      - name: 항목별 요약 작성
         uses: anthropics/claude-code-action@6b082c41935b4c8a3b8b0ef85ba4ba4d9eeb8975
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -176,6 +185,8 @@ jobs:
           fi
 
           # 과거 브리프를 남기지 않는다. 이전 회차 파일이 섞이지 않도록 한 벌만 둔다.
+          # seen.json은 publish가 이전 판(seen_prev.json)에 오늘 실은 항목을 더해
+          # site/에 새로 썼으므로 함께 올라간다.
           find "$SITE" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -a "$WORK"/site/. "$SITE"/
 
