@@ -2,14 +2,13 @@
 <!--
   브리프 페이지 템플릿.
 
-  중괄호 두 개로 감싼 자리는 발행 스크립트가 채운다. 여기 들어가는 것은 전부
-  사실 보고이지 서술이 아니므로 기계가 채워야 정확하다. LLM이 쓰는 것은 본문
-  자리에 들어가는 문장뿐이다.
+  중괄호 두 개로 감싼 자리는 발행 스크립트가 채운다. 본문의 섹션 순서, 섹션
+  제목, 항목 제목, 설치 명령, 신뢰 정보, 출처 줄도 스크립트가 만든다. LLM이
+  쓰는 것은 항목별 요약과 사용법 문장뿐이다.
 
-  2차 LLM은 본문에 원문 URL과 게시 시각을 직접 쓰지 않는다. 항목을 가리킬
-  자리에는 항목 ID 자리표시자 [[item:<항목 ID>]]만 쓴다. 발행 스크립트가 이
-  자리표시자를 items.json의 원문 URL·제목·게시 시각으로 치환해 링크와 시각
-  표기로 채운다.
+  2차 LLM은 원문 URL과 게시 시각을 직접 쓰지 않는다. 항목을 가리킬 자리에는
+  항목 ID 자리표시자 [[item:<항목 ID>]]만 쓴다. 발행 스크립트가 이 자리표시자를
+  items.json의 원문 URL·제목·게시 시각으로 치환해 링크와 시각 표기로 채운다.
 -->
 <html lang="ko">
 <head>
@@ -71,16 +70,28 @@
   .banner ul { margin: .4rem 0 0; padding-left: 1.1rem; }
   .banner li { margin: .1rem 0; }
 
-  main h2 {
+  .section { margin: 0 0 2.5rem; }
+  .section h2 {
     font-size: 1.22rem;
     line-height: 1.4;
-    margin: 2.5rem 0 .6rem;
+    margin: 0 0 .6rem;
     padding-top: 1.4rem;
     border-top: 1px solid var(--rule);
     letter-spacing: -.01em;
   }
-  main h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
-  main h3 { font-size: 1.02rem; margin: 1.5rem 0 .4rem; }
+  .section:first-child h2 { border-top: 0; padding-top: 0; }
+  .entry { margin: 1.4rem 0 1.8rem; }
+  .entry h3 { font-size: 1.02rem; line-height: 1.5; margin: 0 0 .3rem; }
+  .usage, .trust, .source-line { font-size: .9rem; margin: .45rem 0; }
+  .usage p, .usage ul { margin: .2rem 0; }
+  .trust, .source-line { color: var(--muted); }
+  .label {
+    display: inline-block;
+    min-width: 4.6em;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
   main p { margin: .7rem 0; }
   main ul { margin: .7rem 0; padding-left: 1.3rem; }
   main li { margin: .25rem 0; }
@@ -132,7 +143,7 @@
 
 <footer>
   <p>생성 {{BUILT_AT}}</p>
-  <p><a href="{{REPO_URL}}">{{REPO_NAME}}</a>가 하루 한 번 자동으로 만든다. 과거 브리프는 남기지 않는다.</p>
+  <p><a href="{{REPO_URL}}">{{REPO_NAME}}</a>가 하루 한 번 자동으로 만든다. 과거 브리프는 남기지 않고, 다시 싣지 않을 항목 목록만 남긴다.</p>
 </footer>
 
 </div>

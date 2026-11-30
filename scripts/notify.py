@@ -32,8 +32,13 @@ def source_lines(status: dict) -> list:
     return lines
 
 
+def section_counts(arranged: dict) -> dict:
+    sections = (arranged or {}).get("sections") or {}
+    return {name: len(sections.get(name) or []) for name in ("official", "skills", "discussion")}
+
+
 def build_message(status: dict, decision: dict, job_status: str, *,
-                  brief_url: str, run_url: str, detail: str) -> str:
+                  brief_url: str, run_url: str, detail: str, sections: dict | None = None) -> str:
     enrich = status.get("enrich") or {}
     publish = status.get("publish") or {}
     failed_stage = job_status not in ("", "success")
@@ -44,12 +49,21 @@ def build_message(status: dict, decision: dict, job_status: str, *,
     elif not published:
         head = "⚠️ **오늘 브리프를 발행하지 않았다**"
     else:
-        head = "📰 **오늘의 Claude Code 커뮤니티 브리프**"
+        head = "📰 **오늘의 Claude Code 스킬·에이전트 브리프**"
 
     lines = [head, ""]
 
-    if published and not failed_stage and brief_url:
-        lines.append(brief_url)
+    if published and not failed_stage:
+        if brief_url:
+            lines.append(brief_url)
+        n = sections or {}
+        total = sum(n.values())
+        if total:
+            lines.append(f"실은 항목 {total}건 (공식 {n.get('official', 0)} · "
+                         f"새 스킬 {n.get('skills', 0)} · 논의 {n.get('discussion', 0)})")
+        else:
+            # 빈 날도 알린다. 알림이 없으면 조용한 날과 멈춘 날을 구분할 수 없다.
+            lines.append("통과한 항목 없음")
         lines.append("")
 
     if not published and not failed_stage:
@@ -67,16 +81,16 @@ def build_message(status: dict, decision: dict, job_status: str, *,
     if enrich.get("requested", 0):
         lines.append(f"· 원문 보강 — 요청 {enrich['requested']}건 중 {enrich['ok']}건 성공")
 
-    cluster = status.get("cluster") or {}
+    judge = status.get("judge") or {}
     corrections = [
-        (cluster.get("dropped_refs", 0), "없는 항목 참조 제거"),
-        (cluster.get("auto_topics", 0), "단일 항목 주제 자동 편입"),
-        (cluster.get("merged_topics", 0), "중복 주제 병합"),
+        (judge.get("missing", 0), "판정 없음"),
+        (judge.get("unknown_refs", 0), "없는 항목 참조"),
+        (judge.get("invalid_merges", 0), "버린 병합 지시"),
     ]
     active = [f"{label} {count}건" for count, label in corrections if count]
     if active:
         lines.append("")
-        lines.append("**주제 묶기 보정** — " + ", ".join(active))
+        lines.append("**판정 보정** — " + ", ".join(active))
 
     violations = [
         (publish.get("unresolved_refs", 0), "원문을 찾지 못한 참조"),
@@ -133,8 +147,10 @@ def main() -> int:
     decision = common.read_json(os.path.join(args.work, "publish.json"),
                                 {"publish": False, "reason": "발행 단계에 이르지 못했다"})
 
+    arranged = common.read_json(os.path.join(args.work, "arranged.json"), {"sections": {}})
     message = build_message(status, decision, args.job_status,
-                            brief_url=args.brief_url, run_url=args.run_url, detail=args.detail)
+                            brief_url=args.brief_url, run_url=args.run_url, detail=args.detail,
+                            sections=section_counts(arranged))
     print(message)
     print("---")
 
