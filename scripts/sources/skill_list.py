@@ -32,16 +32,6 @@ def new_keys(old: dict, new: dict) -> list[str]:
     return sorted(k for k in new if k not in old)
 
 
-def _stars(repo: str) -> int | None:
-    try:
-        data = common.github_api_json(f"repos/{repo}")
-    except Exception as exc:  # 한 건의 조회 실패는 그 항목만 뺀다
-        print(f"[skill_list] {repo} 스타 조회 실패: {type(exc).__name__}: {exc}")
-        return None
-    value = data.get("stargazers_count") if isinstance(data, dict) else None
-    return value if isinstance(value, int) else None
-
-
 def collect(entry: dict, now_dt: datetime, out: list) -> None:
     sha = common.github_base_commit(REPO, README, now_dt)
     if not sha:
@@ -54,7 +44,7 @@ def collect(entry: dict, now_dt: datetime, out: list) -> None:
     for key in keys:
         url, desc = new[key]
         repo = common.parse_github_repo(url)
-        stars = _stars(repo) if repo else None
+        stars = common.github_stars(repo) if repo else None
         if repo is None or stars is None or stars < MIN_STARS:
             filtered += 1
             continue

@@ -124,6 +124,20 @@ def github_readme(repo: str) -> str:
     return github_api(f"repos/{repo}/readme", "application/vnd.github.raw").decode("utf-8", "replace")
 
 
+def github_stars(repo: str) -> int | None:
+    """저장소 스타 수. 조회가 실패하면 None을 돌려주고 이유를 찍는다.
+
+    한 저장소의 403·404가 소스 전체를 실패로 만들지 않게 여기서 삼킨다.
+    """
+    try:
+        data = github_api_json(f"repos/{repo}")
+    except Exception as exc:
+        print(f"[github] {repo} 스타 조회 실패: {type(exc).__name__}: {exc}")
+        return None
+    value = data.get("stargazers_count") if isinstance(data, dict) else None
+    return value if isinstance(value, int) else None
+
+
 def github_base_commit(repo: str, path: str, now_dt: datetime) -> str | None:
     """시간 창이 시작할 때 `path`를 마지막으로 바꾼 커밋. 없으면 None.
 

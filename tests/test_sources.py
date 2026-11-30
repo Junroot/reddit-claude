@@ -15,7 +15,7 @@ import common  # noqa: E402
 import json  # noqa: E402
 import urllib.parse  # noqa: E402
 import urllib.error  # noqa: E402
-from sources import changelog, marketplace, skill_list  # noqa: E402
+from sources import changelog, hn, marketplace, skill_list  # noqa: E402
 
 UTC = timezone.utc
 NOW = datetime(2026, 11, 30, 0, 0, tzinfo=UTC)
@@ -259,6 +259,52 @@ class SkillListTest(unittest.TestCase):
         self.assertEqual(item["published_raw"], "72시간 이내 등재")
         self.assertIsNone(item["published_at"])
         self.assertEqual(item["body"], "Review pull requests")
+
+
+def hit(object_id, url="", points=30, title="t"):
+    return {"objectID": str(object_id), "title": title, "url": url, "author": "u", "points": points,
+            "num_comments": 4, "created_at": "2026-11-29T01:00:00.000Z", "story_text": None}
+
+
+class HackerNewsTest(unittest.TestCase):
+    def test_검색_URL에_점수_하한이_있다(self):
+        parts = urllib.parse.urlsplit(hn.search_url("skills", 1764000000))
+        query = urllib.parse.parse_qs(parts.query)
+        self.assertEqual(parts.path, "/api/v1/search")
+        self.assertEqual(query["numericFilters"], ["created_at_i>=1764000000,points>=20"])
+        self.assertEqual(query["tags"], ["story"])
+        self.assertEqual(query["query"], ["skills"])
+
+    def test_검색어_간_중복을_뺀다(self):
+        got = hn.merge_hits([[hit(1), hit(2)], [hit(2), hit(3)]])
+        self.assertEqual([h["objectID"] for h in got], ["1", "2", "3"])
+
+    def test_저장소를_가리키면_대상_키가_저장소(self):
+        self.assertEqual(hn.to_item(hit(5, "https://github.com/Foo/Bar"), 10)["target_key"], "foo/bar")
+        plain = hn.to_item(hit(6, "https://example.com/post"), None)
+        self.assertEqual(plain["target_key"], "hn_6")
+        self.assertIsNone(plain["signals"]["repo"])
+
+    def test_항목_URL은_HN_스레드(self):
+        item = hn.to_item(hit(7, "https://example.com"), None)
+        self.assertEqual(item["url"], "https://news.ycombinator.com/item?id=7")
+        self.assertEqual(item["signals"]["story_url"], "https://example.com")
+        self.assertEqual(item["published_at"], "2026-11-29T01:00:00Z")
+
+    def test_스타_조회가_실패하면_None(self):
+        out, entry = [], new_entry()
+        with patch.object(common, "http_get_json", return_value={"hits": [hit(8, "https://github.com/a/b")]}) as get, \
+                patch.object(common, "github_api_json", side_effect=OSError("boom")):
+            hn.collect(entry, NOW, out)
+        self.assertEqual(get.call_count, len(hn.QUERIES))
+        self.assertEqual(len(out), 1)
+        self.assertIsNone(out[0]["signals"]["stars"])
+        self.assertEqual(out[0]["signals"]["repo"], "a/b")
+
+    def test_검색_한_번이라도_실패하면_소스_실패(self):
+        with patch.object(common, "http_get_json", side_effect=[{"hits": []}, OSError("down")]):
+            with self.assertRaises(OSError):
+                hn.collect(new_entry(), NOW, [])
 
 
 if __name__ == "__main__":
