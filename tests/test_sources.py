@@ -12,7 +12,9 @@ from unittest.mock import patch
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 
 import common  # noqa: E402
-from sources import changelog  # noqa: E402
+import json  # noqa: E402
+import urllib.parse  # noqa: E402
+from sources import changelog, marketplace  # noqa: E402
 
 UTC = timezone.utc
 NOW = datetime(2026, 11, 30, 0, 0, tzinfo=UTC)
@@ -102,6 +104,83 @@ class ChangelogTest(unittest.TestCase):
         self.assertEqual(first["published_at"], "2026-11-29T10:00:00Z")
         self.assertEqual([i["item_id"] for i in out], ["cl_2.1.332_0", "cl_2.1.332_1", "cl_2.1.331_0"])
         self.assertEqual(entry["filtered"], 3)
+
+
+def manifest(*plugins, renames=None):
+    doc = {"name": "claude-plugins-official", "plugins": list(plugins)}
+    if renames is not None:
+        doc["renames"] = renames
+    return doc
+
+
+def plugin(name, source=None, **extra):
+    return dict({"name": name, "description": f"{name} desc", "category": "development",
+                 "source": source or f"./plugins/{name}"}, **extra)
+
+
+class MarketplaceTest(unittest.TestCase):
+    def test_새_이름만_신규다(self):
+        got = marketplace.new_plugins(manifest(plugin("a"), plugin("b")),
+                                      manifest(plugin("c"), plugin("a"), plugin("b")))
+        self.assertEqual([p["name"] for p in got], ["c"])
+
+    def test_이름_변경은_신규가_아니다(self):
+        got = marketplace.new_plugins(
+            manifest(plugin("sap-fiori-mcp-server")),
+            manifest(plugin("sap-ux-fiori-tools"), renames={"sap-fiori-mcp-server": "sap-ux-fiori-tools"}),
+        )
+        self.assertEqual(got, [])
+
+    def test_세_가지_source_형식의_README_주소(self):
+        raw = "https://raw.githubusercontent.com"
+        cases = [
+            (plugin("champion-kit"),
+             f"{raw}/anthropics/claude-plugins-official/main/plugins/champion-kit/README.md"),
+            (plugin("x", {"source": "url", "url": "https://github.com/Foo/Bar.git", "sha": "abc123"}),
+             f"{raw}/foo/bar/abc123/README.md"),
+            (plugin("y", {"source": "url", "url": "https://github.com/Foo/Bar"}),
+             f"{raw}/foo/bar/HEAD/README.md"),
+            (plugin("sap-ux-fiori-tools", {"source": "git-subdir", "url": "https://github.com/SAP/open-ux-tools.git",
+                                           "path": "plugins-coding-agents/fiori", "sha": "08af9c2"}),
+             f"{raw}/sap/open-ux-tools/08af9c2/plugins-coding-agents/fiori/README.md"),
+        ]
+        for p, expected in cases:
+            with self.subTest(name=p["name"]):
+                self.assertEqual(marketplace.readme_url(p), expected)
+        self.assertIsNone(marketplace.readme_url(plugin("z", {"source": "command", "command": "npx z"})))
+
+    def test_대상_키(self):
+        self.assertEqual(marketplace.target_key_of(plugin("Local")), "mp:local")
+        self.assertEqual(marketplace.target_key_of(
+            plugin("x", {"source": "url", "url": "https://github.com/Foo/Bar.git"})), "foo/bar")
+        self.assertEqual(marketplace.target_key_of(
+            plugin("s", {"source": "git-subdir", "url": "https://github.com/SAP/open-ux-tools.git",
+                         "path": "Plugins/Fiori"})), "sap/open-ux-tools/plugins/fiori")
+
+    def _collect(self, commits, old, new):
+        out, entry = [], new_entry()
+
+        def raw(repo, ref, path):
+            return json.dumps(new if ref == "main" else old).encode()
+
+        with patch.object(common, "github_api_json", return_value=commits) as api, \
+                patch.object(common, "github_raw", side_effect=raw):
+            marketplace.collect(entry, NOW, out)
+        return out, entry, api
+
+    def test_설치_명령은_스크립트가_만든다(self):
+        out, _, api = self._collect([{"sha": "base1"}], manifest(plugin("a")), manifest(plugin("a"), plugin("c")))
+        self.assertEqual([i["item_id"] for i in out], ["mp_c"])
+        self.assertEqual(out[0]["signals"]["install"], "/plugin install c@claude-plugins-official")
+        self.assertIsNone(out[0]["published_at"])
+        self.assertEqual(out[0]["published_raw"], "72시간 이내 등재")
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(api.call_args[0][0]).query)
+        self.assertEqual(query["until"], ["2026-11-27T00:00:00Z"])
+        self.assertEqual(query["path"], [".claude-plugin/marketplace.json"])
+
+    def test_기준_커밋이_없으면_신규_0건(self):
+        out, _, _ = self._collect([], manifest(), manifest(plugin("a")))
+        self.assertEqual(out, [])
 
 
 if __name__ == "__main__":
