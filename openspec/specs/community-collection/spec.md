@@ -36,12 +36,17 @@
 
 수집 대상 소스는 `changelog`, `marketplace`, `skill_list`, `hn` 넷이다(MUST). 이 목록에 없는 소스 구분값을 항목에 부여해서는 안 된다(MUST NOT).
 
-모든 항목은 같은 대상을 가리키는 키 `target_key`를 가져야 한다(MUST). 스킬·플러그인은 원본 GitHub 저장소(`owner/repo`, 소문자)이고, 변경 기록 항목은 항목 ID를 그대로 쓴다. 게시 시각을 알 수 없는 소스(`marketplace`, `skill_list`)는 `published_at`을 비우고 `published_raw`에 "72시간 이내 등재"를 넣는다(MUST).
+모든 항목은 같은 대상을 가리키는 키 `target_key`를 가져야 한다(MUST). 스킬·플러그인은 원본 GitHub 저장소(`owner/repo`, 소문자)이고, URL이 저장소 안 경로(`tree/`·`blob/`, 마켓플레이스 git-subdir)를 가리키면 `owner/repo/<경로>`다. 한 저장소에 든 형제 스킬이 서로를 가리지 않게 하기 위해서다. 이슈·PR·릴리스·커밋 페이지를 가리키는 글은 저장소를 대상으로 보지 않고 항목 ID를 쓴다(MUST). 변경 기록 항목은 항목 ID를 그대로 쓴다. 게시 시각을 알 수 없는 소스(`marketplace`, `skill_list`)는 `published_at`을 비우고 `published_raw`에 "72시간 이내 등재"를 넣는다(MUST).
 
 #### Scenario: 네 소스가 같은 구조로 변환됨
 
 - **WHEN** 네 소스의 수집이 끝난다
 - **THEN** 모든 항목이 소스 구분, 고유 ID, 제목, 원문 URL, 작성자, 게시 시각, 본문, 대상 키, 소스별 원시 신호 필드를 갖는다
+
+#### Scenario: 이슈 스레드를 가리키는 글은 저장소로 묶지 않는다
+
+- **WHEN** HN 글이 `https://github.com/anthropics/claude-code/issues/107757`을 가리킨다
+- **THEN** 그 글의 대상 키는 항목 ID이고 저장소 신호는 비어 있다
 
 #### Scenario: 원문 보존
 

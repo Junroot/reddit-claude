@@ -34,7 +34,7 @@ GitHub Actions 스케줄 실행, Claude 구독 인증, 부분 실패 처리와 �
 | 요약 작성 | LLM | `brief.json` |
 | 발행 | 스크립트 | 발행된 페이지, `seen.json`, Discord 알림 |
 
-수집 앞에는 gh-pages의 `seen.json`을 `seen_prev.json`으로 받아 두는 단계가 있어야 한다(MUST). 발행 단계가 gh-pages의 기존 파일을 모두 지우고 새로 쓰므로 지우기 전 판을 미리 읽어야 한다. 받지 못하면 빈 목록으로 시작한다(MUST).
+수집 앞에는 gh-pages의 `seen.json`을 `seen_prev.json`으로 받아 두는 단계가 있어야 한다(MUST). 발행 단계가 gh-pages의 기존 파일을 모두 지우고 새로 쓰므로 지우기 전 판을 미리 읽어야 한다. gh-pages 브랜치나 파일이 없으면 빈 목록으로 시작하고(MUST), 가져오기 자체가 실패하면 실행을 멈춘다(MUST). 실패를 첫 실행으로 보면 30일치 기록이 오늘 실은 항목만으로 조용히 덮어써진다.
 
 `judged.json`은 LLM 원본 출력으로 보존하며 덮어써서는 안 된다(MUST NOT). 판정 해석·병합·정렬·상한은 섹션 정리 단계가 `arranged.json` 하나에 담는다(MUST). 원문 보강은 `arranged.json`의 대표 항목만 대상으로 한다(MUST).
 
@@ -55,6 +55,12 @@ GitHub Actions 스케줄 실행, Claude 구독 인증, 부분 실패 처리와 �
 
 - **WHEN** gh-pages에 `seen.json`이 없다
 - **THEN** 시스템은 빈 목록으로 `seen_prev.json`을 만들고 수집을 진행한다
+
+#### Scenario: gh-pages를 가져오지 못하면 멈춘다
+
+- **WHEN** gh-pages 조회가 네트워크나 인증 오류로 실패한다
+- **THEN** 시스템은 실행을 멈추고 Discord로 실패를 알린다
+- **AND** gh-pages의 `seen.json`을 덮어쓰지 않는다
 
 ### Requirement: 발행 여부 판정
 

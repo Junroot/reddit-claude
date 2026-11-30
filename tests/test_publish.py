@@ -486,6 +486,23 @@ class SectionTest(unittest.TestCase):
         self.assertEqual(counts["unresolved_refs"], 1)
 
 
+class BriefTypeTest(unittest.TestCase):
+    def test_필드_타입이_틀려도_발행은_죽지_않는다(self):
+        bad = {"summary": ["x"], "usage": ["step 1", "step 2"], "shell_or_network": ["yes"], "risk_note": 5}
+        for item_id in ("sk_a/b", "mp_champ", "hn_2"):
+            with self.subTest(item_id=item_id):
+                html_, counts = publish.render_entry(entry(item_id), ITEMS, bad)
+                self.assertIn("요약을 만들지 못했다.", html_)
+                self.assertEqual(counts["missing_summaries"], 1)
+        html_, _ = publish.render_entry(entry("sk_a/b"), ITEMS, bad)
+        self.assertIn("원문 참고", html_)
+        self.assertIn("셸 실행·네트워크 전송 확인 못 함", html_)
+
+    def test_요약_값이_객체가_아니어도_죽지_않는다(self):
+        body, counts = publish.render_body(arranged(skills=[entry("sk_a/b")]), ITEMS, {"items": {"sk_a/b": "text"}})
+        self.assertEqual(counts["missing_summaries"], 1)
+
+
 class BriefLoadTest(unittest.TestCase):
     def test_없거나_깨졌으면_빈_요약(self):
         with tempfile.TemporaryDirectory() as work:

@@ -44,7 +44,10 @@ def validate(raw: str) -> dict:
         merge_into = d.get("merge_into")
         if merge_into is not None and not isinstance(merge_into, str):
             raise ValueError(f"{where}.merge_into가 문자열이나 null이어야 한다")
-        warns = d.setdefault("warns_about", [])
+        # 빠졌거나 null이면 "경고 없음"으로 본다. 자연스러운 LLM 출력 하나로 실행이 멈추면 안 된다.
+        if d.get("warns_about") is None:
+            d["warns_about"] = []
+        warns = d["warns_about"]
         if not isinstance(warns, list) or not all(isinstance(w, str) for w in warns):
             raise ValueError(f"{where}.warns_about이 문자열 배열이어야 한다")
         if d["item_id"] in ids:

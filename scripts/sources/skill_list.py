@@ -28,6 +28,11 @@ def parse_entries(readme: str) -> dict[str, tuple[str, str]]:
     return got
 
 
+def target_of(url: str) -> str | None:
+    """스킬의 대상 키. 같은 저장소의 다른 스킬 디렉터리는 서로 다른 대상이다."""
+    return common.github_target(url)[1]
+
+
 def new_keys(old: dict, new: dict) -> list[str]:
     return sorted(k for k in new if k not in old)
 
@@ -43,7 +48,7 @@ def collect(entry: dict, now_dt: datetime, out: list) -> None:
     filtered = 0
     for key in keys:
         url, desc = new[key]
-        repo = common.parse_github_repo(url)
+        repo, target = common.github_target(url)
         stars = common.github_stars(repo) if repo else None
         if repo is None or stars is None or stars < MIN_STARS:
             filtered += 1
@@ -57,7 +62,7 @@ def collect(entry: dict, now_dt: datetime, out: list) -> None:
             "published_at": None,
             "published_raw": UNDATED,
             "body": desc,
-            "target_key": repo,
+            "target_key": target,
             "signals": {"repo": repo, "stars": stars, "skill_url": url},
         })
     entry["filtered"] = filtered

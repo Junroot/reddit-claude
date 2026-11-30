@@ -65,6 +65,10 @@ class ValidateJudgedTest(unittest.TestCase):
         got = validate_judged.validate(raw(d))
         self.assertEqual(got["decisions"][0]["warns_about"], [])
 
+    def test_warns_about이_null이면_빈_배열(self):
+        got = validate_judged.validate(raw(decision(warns_about=None)))
+        self.assertEqual(got["decisions"][0]["warns_about"], [])
+
     def test_정상_입력은_통과(self):
         got = validate_judged.validate(raw(
             decision(),

@@ -42,7 +42,7 @@ def to_item(hit: dict, stars: int | None) -> dict:
     oid = str(hit["objectID"])
     item_id = f"hn_{oid}"
     story_url = hit.get("url") or ""
-    repo = common.parse_github_repo(story_url)
+    repo, target = common.github_target(story_url)
     published_raw = hit.get("created_at") or ""
     published = common.parse_iso(published_raw)
     return {
@@ -55,7 +55,7 @@ def to_item(hit: dict, stars: int | None) -> dict:
         "published_at": common.to_iso(published) if published else None,
         "published_raw": published_raw,
         "body": hit.get("story_text") or "",
-        "target_key": repo or item_id,
+        "target_key": target or item_id,
         "signals": {
             "points": hit.get("points") or 0,
             "num_comments": hit.get("num_comments") or 0,
@@ -73,6 +73,6 @@ def collect(entry: dict, now_dt: datetime, out: list) -> None:
     hit_lists = [(common.http_get_json(search_url(q, start_ts)) or {}).get("hits") or [] for q in QUERIES]
     hits = merge_hits(hit_lists)
     for h in hits:
-        repo = common.parse_github_repo(h.get("url") or "")
+        repo, _ = common.github_target(h.get("url") or "")
         out.append(to_item(h, common.github_stars(repo) if repo else None))
     print(f"[hn] 검색어 {len(QUERIES)}개 → 중복 제외 {len(hits)}건")

@@ -35,6 +35,29 @@ class ParseGithubRepoTest(unittest.TestCase):
                 self.assertIsNone(common.parse_github_repo(url))
 
 
+class GithubTargetTest(unittest.TestCase):
+    def test_저장소_루트는_저장소가_대상(self):
+        self.assertEqual(common.github_target("https://github.com/Foo/Bar"), ("foo/bar", "foo/bar"))
+
+    def test_tree와_blob은_경로까지_대상(self):
+        self.assertEqual(common.github_target("https://github.com/Foo/Bar/tree/main/skills/Review"),
+                         ("foo/bar", "foo/bar/skills/review"))
+        self.assertEqual(common.github_target("https://github.com/Foo/Bar/blob/main/skills/review/SKILL.md"),
+                         ("foo/bar", "foo/bar/skills/review"))
+
+    def test_이슈_PR_릴리스는_저장소_대상이_아니다(self):
+        for url in ("https://github.com/anthropics/claude-code/issues/107757",
+                    "https://github.com/anthropics/claude-code/pull/5",
+                    "https://github.com/anthropics/claude-code/releases/tag/v1",
+                    "https://github.com/anthropics/claude-code/discussions/9",
+                    "https://github.com/anthropics/claude-code/commit/abc"):
+            with self.subTest(url=url):
+                self.assertEqual(common.github_target(url), (None, None))
+
+    def test_GitHub이_아니면_None(self):
+        self.assertEqual(common.github_target("https://example.com/a/b"), (None, None))
+
+
 class WindowTest(unittest.TestCase):
     def test_창_시작은_72시간_전(self):
         self.assertEqual(

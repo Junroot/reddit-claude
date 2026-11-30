@@ -106,6 +106,35 @@ def parse_github_repo(url: str) -> str | None:
     return f"{owner}/{repo}".lower()
 
 
+_GITHUB_PATH = re.compile(r"^https?://(?:www\.)?github\.com/[^/\s]+/[^/\s#?]+(/[^#?\s]*)?", re.I)
+
+
+def github_target(url: str) -> tuple[str | None, str | None]:
+    """GitHub URL이 가리키는 (저장소, 대상 키). 스킬·플러그인을 가리키지 않으면 (None, None).
+
+    저장소 루트면 대상은 저장소다. `tree/<ref>/<경로>`나 `blob/<ref>/<경로>`면 저장소 안의
+    그 경로가 대상이다(파일이면 그 디렉터리). 한 저장소에 스킬이 여럿 든 모노레포에서
+    형제 스킬이 서로를 가리지 않게 하고, 마켓플레이스 git-subdir의 `<repo>/<path>` 키와
+    맞추기 위해서다. 이슈·PR·릴리스·커밋 같은 페이지는 저장소 전체를 대상으로 보지 않는다.
+    """
+    repo = parse_github_repo(url)
+    m = _GITHUB_PATH.match((url or "").strip())
+    if repo is None or m is None:
+        return None, None
+    rest = (m.group(1) or "").strip("/")
+    if not rest:
+        return repo, repo
+    parts = rest.split("/")
+    if parts[0] not in ("tree", "blob"):
+        return None, None
+    path = "/".join(parts[2:])
+    if parts[0] == "blob" and "/" in path:
+        path = path.rsplit("/", 1)[0]
+    elif parts[0] == "blob":
+        path = ""
+    return repo, (f"{repo}/{path}".lower() if path else repo)
+
+
 def github_api(path: str, accept: str = "application/vnd.github+json") -> bytes:
     headers = {"User-Agent": BOT_UA, "Accept": accept}
     token = os.environ.get("GITHUB_TOKEN")

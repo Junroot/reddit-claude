@@ -269,14 +269,31 @@ def _trust_line(entry: dict, item: dict, summary: dict | None, items_by_id: dict
     return f'<p class="trust"><span class="label">신뢰</span> {" · ".join(parts)}</p>'
 
 
+def clean_summary(raw) -> dict | None:
+    """LLM 2차의 항목 값을 기대 타입으로 맞춘다. 타입이 틀린 필드는 없는 것으로 본다.
+
+    brief.json은 형식 검증으로 실행을 세우지 않는다. 한 항목의 `usage`가 배열이라는
+    이유로 그날 페이지 전체가 사라지면 안 된다.
+    """
+    if not isinstance(raw, dict):
+        return None
+    text = lambda key: raw.get(key) if isinstance(raw.get(key), str) else ""
+    shell = raw.get("shell_or_network")
+    return {
+        "summary": text("summary"),
+        "usage": text("usage"),
+        "shell_or_network": shell if isinstance(shell, str) and shell in SHELL_LABEL else "unknown",
+        "risk_note": text("risk_note"),
+    }
+
+
 def render_entry(entry: dict, items_by_id: dict, summary: dict | None, section: str = "") -> tuple:
     """항목 하나를 그린다. 돌려주는 값은 (HTML, 건수)이다."""
     counts = _blank_counts()
     item = items_by_id[entry["item_id"]]
     section = section or ("official" if item["source"] in ("changelog", "marketplace") else
                           "skills" if item["source"] == "skill_list" else "discussion")
-    if not isinstance(summary, dict):
-        summary = None
+    summary = clean_summary(summary)
 
     parts = [f'<article class="entry"><h3>{_refs([item["item_id"]], items_by_id, counts)}</h3>']
 

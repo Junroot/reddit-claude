@@ -252,7 +252,7 @@ class SkillListTest(unittest.TestCase):
         out, _ = self._collect({"foo/bar": 1234, "low/stars": 1})
         item = out[0]
         self.assertEqual(item["source"], "skill_list")
-        self.assertEqual(item["target_key"], "foo/bar")
+        self.assertEqual(item["target_key"], "foo/bar/skills/bar")
         self.assertEqual(item["signals"]["stars"], 1234)
         self.assertEqual(item["signals"]["repo"], "foo/bar")
         self.assertEqual(item["signals"]["skill_url"], "https://github.com/Foo/Bar/tree/main/skills/bar")
@@ -264,6 +264,19 @@ class SkillListTest(unittest.TestCase):
 def hit(object_id, url="", points=30, title="t"):
     return {"objectID": str(object_id), "title": title, "url": url, "author": "u", "points": points,
             "num_comments": 4, "created_at": "2026-11-29T01:00:00.000Z", "story_text": None}
+
+
+class MonorepoSiblingTest(unittest.TestCase):
+    def test_같은_저장소의_다른_스킬은_대상_키가_다르다(self):
+        a = skill_list.target_of("https://github.com/hyper-elements/hyper-elements/tree/main/skills/email-testing")
+        b = skill_list.target_of("https://github.com/hyper-elements/hyper-elements")
+        self.assertNotEqual(a, b)
+
+    def test_마켓플레이스_git_subdir와_스킬_목록_tree가_같은_키(self):
+        mp_key = marketplace.target_key_of(plugin("s", {"source": "git-subdir", "url": "https://github.com/SAP/open-ux-tools.git",
+                                                        "path": "plugins-coding-agents/fiori"}))
+        sk_key = skill_list.target_of("https://github.com/SAP/open-ux-tools/tree/main/plugins-coding-agents/fiori")
+        self.assertEqual(mp_key, sk_key)
 
 
 class HackerNewsTest(unittest.TestCase):
@@ -284,6 +297,11 @@ class HackerNewsTest(unittest.TestCase):
         plain = hn.to_item(hit(6, "https://example.com/post"), None)
         self.assertEqual(plain["target_key"], "hn_6")
         self.assertIsNone(plain["signals"]["repo"])
+
+    def test_이슈_스레드를_가리키면_저장소로_묶지_않는다(self):
+        item = hn.to_item(hit(9, "https://github.com/anthropics/claude-code/issues/107757"), None)
+        self.assertEqual(item["target_key"], "hn_9")
+        self.assertIsNone(item["signals"]["repo"])
 
     def test_항목_URL은_HN_스레드(self):
         item = hn.to_item(hit(7, "https://example.com"), None)
