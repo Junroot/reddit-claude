@@ -14,7 +14,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import common  # noqa: E402
 import json  # noqa: E402
 import urllib.parse  # noqa: E402
-from sources import changelog, marketplace  # noqa: E402
+import urllib.error  # noqa: E402
+from sources import changelog, marketplace, skill_list  # noqa: E402
 
 UTC = timezone.utc
 NOW = datetime(2026, 11, 30, 0, 0, tzinfo=UTC)
@@ -181,6 +182,83 @@ class MarketplaceTest(unittest.TestCase):
     def test_기준_커밋이_없으면_신규_0건(self):
         out, _, _ = self._collect([], manifest(), manifest(plugin("a")))
         self.assertEqual(out, [])
+
+
+OLD_README = """# Awesome Agent Skills
+
+- **[old/one](https://github.com/old/one)** - Existing skill
+"""
+
+NEW_README = OLD_README + """- **[Foo/bar-skill](https://github.com/Foo/Bar/tree/main/skills/bar)** - Review pull requests
+- **[low/stars](https://github.com/low/stars)** - Few stars
+- **[web/only](https://officialskills.sh/web/only)** - Not on GitHub
+- [broken/line](https://github.com/broken/line) - wrong format
+"""
+
+
+class SkillListTest(unittest.TestCase):
+    def _collect(self, stars_by_repo):
+        out, entry = [], new_entry()
+
+        def api(path):
+            if path.startswith(f"repos/{skill_list.REPO}/commits"):
+                return [{"sha": "base1"}]
+            repo = path[len("repos/"):]
+            value = stars_by_repo[repo]
+            if isinstance(value, Exception):
+                raise value
+            return {"stargazers_count": value}
+
+        def raw(repo, ref, path):
+            return (NEW_README if ref == "main" else OLD_README).encode()
+
+        with patch.object(common, "github_api_json", side_effect=api), \
+                patch.object(common, "github_raw", side_effect=raw):
+            skill_list.collect(entry, NOW, out)
+        return out, entry
+
+    def test_항목_줄을_읽는다(self):
+        readme = ("- **[a/b](https://github.com/a/b)** - one\n"
+                  "- [c/d](https://github.com/c/d) - two\n"
+                  "- **[e/f](https://github.com/e/f)** - three\n")
+        self.assertEqual(skill_list.parse_entries(readme), {
+            "a/b": ("https://github.com/a/b", "one"),
+            "e/f": ("https://github.com/e/f", "three"),
+        })
+
+    def test_같은_키는_처음_것을_쓴다(self):
+        readme = "- **[a/b](https://github.com/a/b)** - one\n- **[a/b](https://github.com/x/y)** - two\n"
+        self.assertEqual(skill_list.parse_entries(readme)["a/b"], ("https://github.com/a/b", "one"))
+
+    def test_신규_키는_이름순(self):
+        self.assertEqual(skill_list.new_keys({"a": 1}, {"c": 1, "a": 1, "b": 1}), ["b", "c"])
+
+    def test_스타_미달은_제외(self):
+        out, entry = self._collect({"foo/bar": 100, "low/stars": 99})
+        self.assertEqual([i["item_id"] for i in out], ["sk_Foo/bar-skill"])
+        self.assertEqual(entry["filtered"], 2)  # 스타 미달 1, GitHub 아님 1
+
+    def test_GitHub이_아닌_URL은_제외(self):
+        out, _ = self._collect({"foo/bar": 500, "low/stars": 500})
+        self.assertNotIn("sk_web/only", [i["item_id"] for i in out])
+
+    def test_스타_조회_한_건이_실패해도_소스는_성공(self):
+        err = urllib.error.HTTPError("https://api.github.com/repos/low/stars", 403, "rate", {}, None)
+        out, entry = self._collect({"foo/bar": 300, "low/stars": err})
+        self.assertEqual([i["item_id"] for i in out], ["sk_Foo/bar-skill"])
+        self.assertEqual(entry["filtered"], 2)
+
+    def test_항목_형식(self):
+        out, _ = self._collect({"foo/bar": 1234, "low/stars": 1})
+        item = out[0]
+        self.assertEqual(item["source"], "skill_list")
+        self.assertEqual(item["target_key"], "foo/bar")
+        self.assertEqual(item["signals"]["stars"], 1234)
+        self.assertEqual(item["signals"]["repo"], "foo/bar")
+        self.assertEqual(item["signals"]["skill_url"], "https://github.com/Foo/Bar/tree/main/skills/bar")
+        self.assertEqual(item["published_raw"], "72시간 이내 등재")
+        self.assertIsNone(item["published_at"])
+        self.assertEqual(item["body"], "Review pull requests")
 
 
 if __name__ == "__main__":

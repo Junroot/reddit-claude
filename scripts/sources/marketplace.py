@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 import json
-import urllib.parse
 from datetime import datetime
 
 import common
@@ -115,19 +114,8 @@ def to_item(plugin: dict) -> dict:
     }
 
 
-def base_commit(path: str, now_dt: datetime) -> str | None:
-    """창 시작 시점에 `path`를 마지막으로 바꾼 커밋. 없으면 None."""
-    query = urllib.parse.urlencode({
-        "path": path, "until": common.to_iso(common.window_start(now_dt)), "per_page": 1,
-    })
-    commits = common.github_api_json(f"repos/{REPO}/commits?{query}")
-    if isinstance(commits, list) and commits and isinstance(commits[0], dict):
-        return commits[0].get("sha")
-    return None
-
-
 def collect(entry: dict, now_dt: datetime, out: list) -> None:
-    sha = base_commit(MANIFEST, now_dt)
+    sha = common.github_base_commit(REPO, MANIFEST, now_dt)
     if not sha:
         print("[marketplace] 기준 커밋이 없어 신규 0건으로 본다")
         return

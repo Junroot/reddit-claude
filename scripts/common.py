@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -121,6 +122,18 @@ def github_raw(repo: str, ref: str, path: str) -> bytes:
 
 def github_readme(repo: str) -> str:
     return github_api(f"repos/{repo}/readme", "application/vnd.github.raw").decode("utf-8", "replace")
+
+
+def github_base_commit(repo: str, path: str, now_dt: datetime) -> str | None:
+    """시간 창이 시작할 때 `path`를 마지막으로 바꾼 커밋. 없으면 None.
+
+    그 커밋의 파일과 지금 파일을 비교하면 창 안의 신규 등재를 상태 없이 알 수 있다.
+    """
+    query = urllib.parse.urlencode({"path": path, "until": to_iso(window_start(now_dt)), "per_page": 1})
+    commits = github_api_json(f"repos/{repo}/commits?{query}")
+    if isinstance(commits, list) and commits and isinstance(commits[0], dict):
+        return commits[0].get("sha")
+    return None
 
 
 # ── 파일 ────────────────────────────────────────────────────────────────────
