@@ -13,15 +13,23 @@ import os
 import re
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 BOT_UA = "reddit-claude-brief/1.0 (+https://github.com/Junroot/reddit-claude)"
 
 
 # ── 시각 ────────────────────────────────────────────────────────────────────
 
+KST = timezone(timedelta(hours=9))
+
+
 def now() -> datetime:
     return datetime.now(timezone.utc)
+
+
+def kst_today(now_dt: datetime) -> date:
+    """seen.json의 날짜는 독자가 사는 KST 기준이다."""
+    return now_dt.astimezone(KST).date()
 
 
 def to_iso(dt: datetime) -> str:
