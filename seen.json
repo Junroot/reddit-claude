@@ -32,6 +32,18 @@
       "published_on": "2026-11-30"
     },
     {
+      "item_id": "sk_OyadotAI/oya-browser",
+      "target_key": "oyadotai/oya-browser/skills/oya-browser",
+      "title": "OyadotAI/oya-browser",
+      "published_on": "2026-11-30"
+    },
+    {
+      "item_id": "sk_Protocol-zero-0/compound-memory",
+      "target_key": "protocol-zero-0/compound-memory/skills/compound-memory",
+      "title": "Protocol-zero-0/compound-memory",
+      "published_on": "2026-11-30"
+    },
+    {
       "item_id": "sk_abdiraimov-otabek/dashboard-design-skill",
       "target_key": "abdiraimov-otabek/dashboard-design-skill",
       "title": "abdiraimov-otabek/dashboard-design-skill",
@@ -47,6 +59,24 @@
       "item_id": "sk_e2e-inc/e2e",
       "target_key": "e2e-inc/e2e/skills/e2e",
       "title": "e2e-inc/e2e",
+      "published_on": "2026-11-30"
+    },
+    {
+      "item_id": "sk_hyper-elements/email-testing",
+      "target_key": "hyper-elements/hyper-elements/skills/email-testing",
+      "title": "hyper-elements/email-testing",
+      "published_on": "2026-11-30"
+    },
+    {
+      "item_id": "sk_hyper-elements/hyper-elements",
+      "target_key": "hyper-elements/hyper-elements/skills/hyper-elements",
+      "title": "hyper-elements/hyper-elements",
+      "published_on": "2026-11-30"
+    },
+    {
+      "item_id": "sk_obendidi/trackflow",
+      "target_key": "obendidi/trackflow/skills/trackflow",
+      "title": "obendidi/trackflow",
       "published_on": "2026-11-30"
     }
   ]

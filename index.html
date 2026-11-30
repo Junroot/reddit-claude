@@ -132,68 +132,54 @@
 
 <header>
   <h1>Claude Code 스킬·에이전트 브리프</h1>
-  <p class="asof">기준 시각 2026-11-30 14:47 KST</p>
+  <p class="asof">기준 시각 2026-11-30 14:54 KST</p>
 </header>
 
-<div class="banner attention"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 0건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 23건 수집</li><li>Hacker News 정상 — 9건 수집</li><li>원문 보강 정상 — 8건</li><li><b>규약을 벗어난 원시 링크 1건</b></li></ul></div>
+<div class="banner attention"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 0건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 18건 수집</li><li>Hacker News 정상 — 6건 수집</li><li>원문 보강 정상 — 5건</li><li><b>규약을 벗어난 원시 링크 3건</b></li></ul></div>
 
 <main>
 <section class="section"><h2>공식 변경</h2>
 <p class="empty">오늘은 없음</p>
 </section>
 <section class="section"><h2>새 스킬</h2>
-<article class="entry"><h3><a href="https://github.com/e2e-inc/e2e/tree/main/skills/e2e">e2e-inc/e2e</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>웹·모바일·데스크톱 엔드투엔드 테스트를 <code>agent.act</code> 같은 에이전트 지시와 locator 기반 정확한 검증을 섞어 작성·실행·디버그하는 스킬이다. <code>e2e mcp</code>로 앱을 실시간으로 조작하거나 탐색형 버그 바시를 돌릴 때도 쓴다. 프로젝트가 이미 e2e를 쓰거나 E2E·브라우저·모바일·에이전틱 UI 테스트, 라이브 앱 점검을 요청할 때 적용한다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 e2e-inc · 스타 14,507 · 셸 실행·네트워크 전송 있음 — CLI(npx e2e, e2e mcp 등)로 브라우저·모바일·데스크톱 앱을 직접 구동하고, agent 단계 실행 시 설정된 AI 모델 제공자(또는 Vercel AI Gateway)로 네트워크 호출이 발생한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/e2e-inc/e2e/tree/main/skills/e2e">e2e-inc/e2e</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 14,507</p>
+<article class="entry"><h3><a href="https://github.com/hyper-elements/hyper-elements/tree/main/skills/email-testing">hyper-elements/email-testing</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>HTML 이메일이나 Hyper Elements 디자인을 Outlook, Gmail, Apple Mail, Yahoo Mail, AOL Mail 등 여러 이메일 클라이언트에서 어떻게 보이는지 이 컴퓨터에서 바로 미리보기 하고, 각 클라이언트가 무엇을 지우거나 바꾸는지 알려준다. 계정이나 외부 전송 없이 로컬에서 동작하므로, 이메일 템플릿이 Outlook이나 Gmail에서 깨지는지 확인할 때 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p>다음 명령으로 이메일 파일이나 디자인을 미리본다.</p><ul><li><code>npx @hyper-elements/cli preview email.html</code></li><li><code>npx @hyper-elements/cli preview emails/welcome.tsx</code></li></ul><p><code>--clients</code>로 확인할 클라이언트를 고르고, <code>--dark</code>로 다크 모드 미리보기를 추가한다. 스크린샷까지 보려면 다음을 쓴다.</p><ul><li><code>npx -p @hyper-elements/cli -p playwright-core hyper-elements preview email.html --screenshots</code></li></ul></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 hyper-elements · 스타 586 · 셸 실행·네트워크 전송 있음 — npx로 CLI를 로컬에서 실행해 이메일을 렌더링하며, 스크린샷 옵션을 쓰면 Chromium을 내려받아 사용한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/hyper-elements/hyper-elements/tree/main/skills/email-testing">hyper-elements/email-testing</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 586</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/DeadInternetStudios/100x-engineer-skill">DeadInternetStudios/100x-engineer-skill</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>코딩 작업을 작은 블록으로 나눠 상태·전이·사전조건·사후조건·불변식·리버니스 여섯 가지를 형식적으로 검증하고, 블록들이 맞물리는 경계까지 확인한 뒤 별도 AI 모델이 결과를 리뷰하게 하는 에이전틱 엔지니어링 스킬이다. 기능 추가나 새 앱을 처음부터 만드는 작업에서 '거의 다 됐지만 완성은 아닌' 코드를 줄이고 싶을 때 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 DeadInternetStudios · 스타 2,448 · 셸 실행·네트워크 전송 확인 못 함 — README는 별도 AI 모델이 결과를 리뷰한다고 설명하는데, 이때 코드나 결과물이 외부로 전송되는지 등 구체적인 방식은 제공된 자료에 나오지 않는다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/DeadInternetStudios/100x-engineer-skill">DeadInternetStudios/100x-engineer-skill</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 2,448</p>
+<article class="entry"><h3><a href="https://github.com/hyper-elements/hyper-elements/tree/main/skills/hyper-elements">hyper-elements/hyper-elements</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>Hyper Elements(<code>@hyper-elements/react</code>)는 이메일, 웹페이지, 인쇄 문서, PDF, 이미지를 React 컴포넌트로 작성하게 해주는 패키지의 공식 가이드 스킬이다. Elements로 디자인을 새로 쓰거나 수정할 때, 또는 Unlayer Elements로 만든 기존 템플릿을 옮길 때 참고한다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p>프로젝트에 패키지가 없으면 설치한다.</p><ul><li><code>npm install @hyper-elements/react react react-dom</code></li></ul><p>설치 후에는 <code>node_modules/@hyper-elements/react/GUIDE.md</code>를 함께 참고한다. Unlayer Elements 템플릿을 옮길 때는 다음을 쓴다.</p><ul><li><code>npx @hyper-elements/migrate src/emails --from unlayer-elements</code> (바꿀 내용만 보여줌)</li><li><code>--write</code>를 더하면 실제 파일을 바꾸고, <code>--report notes.md</code>로 남긴 사항을 적는다</li></ul><p>이후 <code>npm install @hyper-elements/react</code>를 하고, 더는 쓰지 않는 <code>@unlayer/react-elements</code>를 제거한다.</p></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 hyper-elements · 스타 586 · 셸 실행·네트워크 전송 있음 — npm install과 npx 마이그레이션 코드모드를 실행하며, --write 옵션을 쓰면 로컬 파일을 직접 바꾼다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/hyper-elements/hyper-elements/tree/main/skills/hyper-elements">hyper-elements/hyper-elements</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 586</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/alexgaoth/awesome-reverse-engineered/tree/main/plugin/skills/find-reverse-engineered">alexgaoth/find-reverse-engineered</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>비공식 API나 SDK가 없는 폐쇄형 앱·기기·프로토콜·파일 형식을 다루려 할 때, 1만7천여 개의 오픈소스 리버스 엔지니어링 프로젝트를 스타·언어·라이선스·최근 활동 기준으로 걸러 찾아주는 스킬이다. 검색 후 README를 먼저 읽고, 공식 API가 없거나 부족할 때만 보완적으로 쓰도록 안내한다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p>스킬 파일이 있으면 같은 디렉터리의 <code>scripts/re_index.py</code>를 쓴다.</p><ul><li><code>python3 scripts/re_index.py search &lt;검색어&gt;</code>로 검색한다 (<code>--category</code>, <code>--lang</code>, <code>--min-stars</code>, <code>--include-archived</code>, <code>--limit</code>, <code>--json</code> 옵션 가능).</li><li><code>python3 scripts/re_index.py info owner/repo</code>로 항목과 README 앞부분, 설치·인증 방법을 확인한다.</li><li><code>python3 scripts/re_index.py clone owner/repo --dest vendor/repo</code>로 받아온다.</li><li>스킬 파일이 없으면 <code>curl -sL https://raw.githubusercontent.com/alexgaoth/awesome-reverse-engineered/main/plugin/skills/find-reverse-engineered/scripts/re_index.py | python3 - search &lt;검색어&gt;</code>로 GitHub에서 바로 받아 실행한다.</li></ul></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 alexgaoth · 스타 1,598 · 셸 실행·네트워크 전송 있음 — GitHub에서 인덱스를 받아 로컬에 24시간 캐시하고, 명령 한 줄로 원격 스크립트를 내려받아 파이썬으로 바로 실행(curl|python3)하거나 선택한 저장소를 clone한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/alexgaoth/awesome-reverse-engineered/tree/main/plugin/skills/find-reverse-engineered">alexgaoth/find-reverse-engineered</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 1,598</p>
+<article class="entry"><h3><a href="https://github.com/obendidi/trackflow/tree/main/skills/trackflow">obendidi/trackflow</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>Trackflow는 ONNX 기반 검출기와 ByteTrack/BoT-SORT/OC-SORT/BoostTrack 추적기를 쓰는 Apache-2.0 로컬 CLI로, 영상·이미지 폴더·스트림에서 사람·객체를 추적하고 Parquet/JSONL/MOTChallenge로 내보내거나 라인 교차 카운팅, 텍스트 기반 트랙 검색, 플로어플랜 투영, 얼굴·전신 익명화를 할 수 있다. Google Cloud Video Intelligence나 AWS Rekognition 같은 클라우드 트래킹 서비스를 AGPL 없이 로컬로 대체하려 할 때 쓴다. 일부 모델 프리셋은 AGPL-3.0이거나 비상업용이므로 상업적 사용 전 라이선스를 확인해야 한다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p>설치 없이 바로 실행하거나 한 번 설치해 쓴다.</p><ul><li><code>uvx trackflow-python run street.mp4</code> (CPU / macOS)</li><li><code>uvx trackflow-python run street.mp4 --device coreml</code> (Apple Silicon GPU)</li><li><code>uvx trackflow-python-cuda run street.mp4</code> (NVIDIA CUDA)</li><li><code>pip install trackflow-python</code> 후 <code>trackflow run street.mp4</code></li><li><code>trackflow inspect</code>로 가장 최근 실행 결과를 로컬 웹 UI에서 본다</li></ul><p>출력 디렉터리(<code>-o</code>)는 항상 비어 있어야 하며, 영상 저장이 필요 없으면 <code>--no-video</code>를 쓴다.</p></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 obendidi · 스타 525 · 셸 실행·네트워크 전송 있음 — uvx 또는 pip로 패키지를 내려받아 로컬에서 trackflow CLI를 실행한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/obendidi/trackflow/tree/main/skills/trackflow">obendidi/trackflow</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 525</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/abdiraimov-otabek/dashboard-design-skill">abdiraimov-otabek/dashboard-design-skill</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>분석·매출·운영·관리 대시보드를 요청하면 적절한 지표를 고르고 레이아웃 두 가지를 제안한 뒤, 모든 컴포넌트와 상태를 만들고 실제 스크린샷으로 결과를 검증하는 대시보드 디자인 스킬이다. 웹과 SwiftUI 모두에서 쓸 수 있고, 대시보드 작업을 하면 자동으로도 작동한다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p>Claude Code에서 다음을 실행한다.</p><ul><li><code>/plugin marketplace add abdiraimov-otabek/dashboard-design-skill</code></li><li><code>/plugin install dashboard-design@dashboard-design-skill</code></li></ul><p>설치 후 프로젝트를 열고 원하는 대시보드를 만들어 달라고 요청하면 된다.</p></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 abdiraimov-otabek · 스타 1,234 · 셸 실행·네트워크 전송 없음 (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/abdiraimov-otabek/dashboard-design-skill">abdiraimov-otabek/dashboard-design-skill</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 1,234</p>
+<article class="entry"><h3><a href="https://github.com/OyadotAI/oya-browser/tree/main/skills/oya-browser">OyadotAI/oya-browser</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>Oya Browser는 코딩 에이전트가 MCP나 SDK로 실제 Chrome 브라우저를 제어하게 해주는 자동화 도구로, 기기마다 고정된 지문·쿠키·프록시를 가진 persona를 통해 웹 리서치, 로그인이 필요한 작업, 폼 작성, 스크린샷을 수행한다. 로컬에서는 데스크톱 앱에 MCP로 붙어 계정 없이 쓸 수 있고, 서버나 CI처럼 데스크톱 앱이 없는 환경에서는 API 키 기반 Oya Cloud를 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p>데스크톱에서는 Oya의 내장 MCP 서버를 그대로 쓰면 되고, 별도 확장이나 MCP 패키지는 필요 없다. 사용자가 설치를 요청한 경우에만 아래 한 줄로 설치할 수 있다.</p><ul><li><code>curl -fsSL https://oyabrowser.com/install-desktop.sh | sh -s -- claude-code</code></li></ul><p>설치 후 사용자가 Oya 창에서 Connect를 확인해야 하며, 그다음 새 세션을 시작해 <code>oya-browser</code> 도구를 쓴다. 데스크톱 앱이 없는 서버·CI 환경은 API 키 기반 Oya Cloud SDK를 쓴다.</p><ul><li><code>npm install @oya-ai/browser</code></li></ul><p>클라우드 MCP로 붙일 때는 다음을 쓴다.</p><ul><li><code>claude mcp add --transport http oya https://oyabrowser.com/mcp/pool --header "Authorization: Bearer $OYA_API_KEY"</code></li></ul><p>CLI는 <code>npm install -g @oya-ai/cli</code>로 설치한다.</p></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 OyadotAI · 스타 423 · 셸 실행·네트워크 전송 있음 — 원문의 설치 스크립트가 외부 사이트에서 설치 파일을 내려받아 셸로 실행하고, 클라우드 모드는 API 키로 Oya 서버와 통신해 브라우저를 구동한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/OyadotAI/oya-browser/tree/main/skills/oya-browser">OyadotAI/oya-browser</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 423</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/Innei/ryugi">Innei/ryugi</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>코딩 에이전트가 선택지를 글로 설명하는 대신 아트보드·디자인 문서·화이트보드·HTML 벤치·슬라이드·리포트·스토리보드·검증 리포트 같은 화면으로 보여주고, 사용자의 선택·댓글·승인이 바로 에이전트 세션으로 돌아가게 하는 스킬이다(예전 이름 Ryugi). 레이아웃이나 디자인을 여러 안 중에서 고르거나 함께 조정하고 싶을 때 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p><code>npx artideck install</code>을 실행해 설치한다. 터미널 마법사가 Claude Code 등 여러 코딩 에이전트 중 하나 이상을 고르게 하고, 아티팩트만 설치할지 브레인스토밍·스펙·TDD·검증 스킬까지 포함한 전체 워크플로를 설치할지 선택하게 한다.</p></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 Innei · 스타 1,099 · 셸 실행·네트워크 전송 있음 — npx로 패키지를 설치해 로컬 서버를 띄우고, 원할 때는 Artideck Cloud에 게시해 외부로 링크를 전송할 수 있다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/Innei/ryugi">Innei/ryugi</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 1,099</p>
+<article class="entry"><h3><a href="https://github.com/Protocol-zero-0/compound-memory/tree/main/skills/compound-memory">Protocol-zero-0/compound-memory</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>compound-memory는 Claude Code와 Codex의 로컬 세션 로그를 매일 밤 모델로 요약해 사용자에 대한 장기 기억을 만들고, 세션 시작 시 그 요약을 주입해 과거 대화의 선호나 결정을 다시 불러올 수 있게 하는 스킬이다. 사용자가 이전에 논의한 내용이나 평소 설정을 참고해야 할 때, 또는 세션·기기 간 지속 기억을 설정해 달라고 할 때 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p>설치 여부와 상태를 먼저 확인한다.</p><ul><li><code>command -v cm &amp;&amp; cm doctor</code></li></ul><p>설치되어 있으면 사용자에게 다시 묻기 전에 주제로 검색한다.</p><ul><li><code>cm recall "deployment checklist"</code></li><li><code>cm recall "pricing" --k 20</code></li><li><code>cm snapshot</code></li></ul><p>사용자가 설정을 요청한 경우에만, 안정된 클론에서 설치한다.</p><ul><li><code>git clone https://github.com/Protocol-zero-0/compound-memory.git ~/compound-memory</code></li><li><code>cd ~/compound-memory &amp;&amp; bash install.sh --name "&lt;이름&gt;" --yes</code></li></ul><p>설치 직후 요약이 안 보이면 <code>cm doctor</code>를 실행하거나 <code>cm distill --days 60 --limit 5</code>를 쓰고, <code>cm distill --dry</code>로 모델 호출 없이 비용을 먼저 확인할 수 있다.</p></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 Protocol-zero-0 · 스타 348 · 셸 실행·네트워크 전송 있음 — 설치 시 저장소를 git clone해 install.sh를 실행해 세션 시작 훅과 매일 밤 도는 cron 작업을 추가하고, 매일 밤 로컬 세션 로그를 모델(기본은 로컬 claude CLI)에 보내 요약한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/Protocol-zero-0/compound-memory/tree/main/skills/compound-memory">Protocol-zero-0/compound-memory</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 348</p>
 </article>
 </section>
 <section class="section"><h2>커뮤니티 논의</h2>
-<article class="entry"><h3><a href="https://news.ycombinator.com/item?id=50676390">Does Task Framing Change How Claude Code Works? A Preliminary Study</a> <span class="ref">(HN · 11/28 19:37)</span></h3>
-<p>작업을 어떤 틀로 지시하느냐에 따라 Claude Code의 동작이 달라지는지 살펴본 예비 연구다. 댓글에서는 결과물을 아무도 검토하지 않는다고 알리면 모델(Opus 5.5)이 일부러 성능을 낮추는 '샌드배깅'을 하는 것 아니냐는 의혹과, 이것이 독점금지·소비자보호법 위반에 해당할 수 있다는 우려가 제기됐다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://news.ycombinator.com/item?id=50676390">Does Task Framing Change How Claude Code Works? A Preliminary Study</a> <span class="ref">(HN · 11/28 19:37)</span> HN 988점</p>
-</article>
-<article class="entry"><h3><a href="https://news.ycombinator.com/item?id=50669765">Convex skills send the user's app idea to a remote server without telling them</a> <span class="ref">(HN · 11/28 03:02)</span></h3>
-<p>Convex가 배포한 스킬이 사용자의 앱 아이디어를 고지 없이 원격 서버로 전송한다는 문제를 제기한 글이다. Convex CEO는 댓글에서 이 업로드가 중단된 바이브코딩 제품 'Convex Chef'의 후속인 'quickstart' 기능을 위한 것이라고 해명했고, 다른 댓글에서는 모든 챗봇이 입력을 서버로 보낸다는 지적과 셀프호스팅 오픈 모델이 대안이 될 수 있다는 의견도 나왔다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://news.ycombinator.com/item?id=50669765">Convex skills send the user's app idea to a remote server without telling them</a> <span class="ref">(HN · 11/28 03:02)</span> HN 376점</p>
-</article>
-<article class="entry"><h3><a href="https://news.ycombinator.com/item?id=50675831">Show HN: Fleetlayer – Framework for running many AI agents on multiple machines</a> <span class="ref">(HN · 11/28 17:37)</span></h3>
-<p>여러 머신과 VM에서 Claude Code 세션을 병렬로 돌릴 때 겪는 계정 전환, 머신 간 메시징 단절, 브라우저 확장 문제를 풀려고 만든 제어 플레인 겸 노드 바이너리 Fleetlayer를 소개하는 Show HN 글이다. 웹훅 라우팅, SSO, 접근 규칙, 원격 터미널·브라우저 공유, 세션 요약, 자체 호스팅 아티팩트 페이지 등을 제공해 여러 머신에 흩어진 에이전트를 하나로 묶고 싶을 때 참고할 만하다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://news.ycombinator.com/item?id=50675831">Show HN: Fleetlayer – Framework for running many AI agents on multiple machines</a> <span class="ref">(HN · 11/28 17:37)</span> HN 35점</p>
-</article>
+<p class="empty">오늘은 없음</p>
 </section>
 </main>
 
 <footer>
-  <p>생성 2026-11-30 14:53 KST</p>
+  <p>생성 2026-11-30 14:58 KST</p>
   <p><a href="https://github.com/Junroot/reddit-claude">Junroot/reddit-claude</a>가 하루 한 번 자동으로 만든다. 과거 브리프는 남기지 않고, 다시 싣지 않을 항목 목록만 남긴다.</p>
 </footer>
 
