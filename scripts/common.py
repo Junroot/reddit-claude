@@ -10,8 +10,9 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 # Reddit은 요청 헤더에 따라 응답이 달라지는 것이 스파이크에서 확인됐다.
 # 브라우저 UA로 보내야 200이 온다. 다른 소스에는 이 값을 쓰지 않는다.
@@ -58,6 +59,15 @@ def hours_since(dt: datetime, reference: datetime) -> float:
     return (reference - dt).total_seconds() / 3600.0
 
 
+# 모든 소스가 같은 시간 창을 쓴다. HN 점수와 저장소 스타는 며칠에 걸쳐 쌓이므로
+# 하루치에 높은 기준을 걸면 이틀째에 기준을 넘는 항목을 영영 놓친다.
+WINDOW_HOURS = 72
+
+
+def window_start(now_dt: datetime) -> datetime:
+    return now_dt - timedelta(hours=WINDOW_HOURS)
+
+
 # ── HTTP ────────────────────────────────────────────────────────────────────
 
 def http_get(url: str, headers: dict | None = None, timeout: int = 30) -> bytes:
@@ -73,6 +83,44 @@ def http_get(url: str, headers: dict | None = None, timeout: int = 30) -> bytes:
 
 def http_get_json(url: str, headers: dict | None = None, timeout: int = 30):
     return json.loads(http_get(url, headers, timeout).decode("utf-8", "replace"))
+
+
+# ── GitHub ──────────────────────────────────────────────────────────────────
+
+_GITHUB_REPO = re.compile(r"^https?://(?:www\.)?github\.com/([^/\s]+)/([^/\s#?]+)", re.I)
+
+
+def parse_github_repo(url: str) -> str | None:
+    """GitHub URL에서 `owner/repo`(소문자)를 꺼낸다. GitHub이 아니면 None."""
+    m = _GITHUB_REPO.match((url or "").strip())
+    if not m:
+        return None
+    owner, repo = m.group(1), m.group(2)
+    if repo.endswith(".git"):
+        repo = repo[:-4]
+    if not repo:
+        return None
+    return f"{owner}/{repo}".lower()
+
+
+def github_api(path: str, accept: str = "application/vnd.github+json") -> bytes:
+    headers = {"User-Agent": BOT_UA, "Accept": accept}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return http_get(f"https://api.github.com/{path}", headers)
+
+
+def github_api_json(path: str):
+    return json.loads(github_api(path).decode("utf-8", "replace"))
+
+
+def github_raw(repo: str, ref: str, path: str) -> bytes:
+    return http_get(f"https://raw.githubusercontent.com/{repo}/{ref}/{path}")
+
+
+def github_readme(repo: str) -> str:
+    return github_api(f"repos/{repo}/readme", "application/vnd.github.raw").decode("utf-8", "replace")
 
 
 # ── 파일 ────────────────────────────────────────────────────────────────────
