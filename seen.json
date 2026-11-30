@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "item_id": "hn_50669765",
+      "target_key": "hn_50669765",
+      "title": "Convex skills send the user's app idea to a remote server without telling them",
+      "published_on": "2026-11-30"
+    },
+    {
+      "item_id": "hn_50675831",
+      "target_key": "hn_50675831",
+      "title": "Show HN: Fleetlayer – Framework for running many AI agents on multiple machines",
+      "published_on": "2026-11-30"
+    },
+    {
+      "item_id": "hn_50676390",
+      "target_key": "hn_50676390",
+      "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+      "published_on": "2026-11-30"
+    },
+    {
+      "item_id": "sk_DeadInternetStudios/100x-engineer-skill",
+      "target_key": "deadinternetstudios/100x-engineer-skill",
+      "title": "DeadInternetStudios/100x-engineer-skill",
+      "published_on": "2026-11-30"
+    },
+    {
+      "item_id": "sk_Innei/ryugi",
+      "target_key": "innei/ryugi",
+      "title": "Innei/ryugi",
+      "published_on": "2026-11-30"
+    },
+    {
+      "item_id": "sk_abdiraimov-otabek/dashboard-design-skill",
+      "target_key": "abdiraimov-otabek/dashboard-design-skill",
+      "title": "abdiraimov-otabek/dashboard-design-skill",
+      "published_on": "2026-11-30"
+    },
+    {
+      "item_id": "sk_alexgaoth/find-reverse-engineered",
+      "target_key": "alexgaoth/awesome-reverse-engineered/plugin/skills/find-reverse-engineered",
+      "title": "alexgaoth/find-reverse-engineered",
+      "published_on": "2026-11-30"
+    },
+    {
+      "item_id": "sk_e2e-inc/e2e",
+      "target_key": "e2e-inc/e2e/skills/e2e",
+      "title": "e2e-inc/e2e",
+      "published_on": "2026-11-30"
+    }
+  ]
+}
