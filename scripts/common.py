@@ -15,12 +15,6 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-# Reddit은 요청 헤더에 따라 응답이 달라지는 것이 스파이크에서 확인됐다.
-# 브라우저 UA로 보내야 200이 온다. 다른 소스에는 이 값을 쓰지 않는다.
-BROWSER_UA = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-)
 BOT_UA = "reddit-claude-brief/1.0 (+https://github.com/Junroot/reddit-claude)"
 
 
@@ -74,8 +68,8 @@ def window_start(now_dt: datetime) -> datetime:
 def http_get(url: str, headers: dict | None = None, timeout: int = 30) -> bytes:
     """GET 한 번. 200이 아니면 예외를 던진다. 재시도하지 않는다.
 
-    재시도를 넣지 않는 것은 Reddit 때문이다. 실측에서 재시도로 두들기면 90회
-    중 15회만 성공했고, 한도를 앞당겨 소진시킬 뿐이었다(D9).
+    실패는 부르는 쪽이 소스나 요청 단위로 기록하고, 다음 날 실행이 다시 받는다.
+    시간 창이 72시간이라 하루 실패로 항목을 잃지 않는다.
     """
     req = urllib.request.Request(url, headers=headers or {"User-Agent": BOT_UA})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -178,26 +172,37 @@ def write_json(path: str, data) -> None:
 STATUS_NAME = "status.json"
 
 
+# 소스 키와 화면 이름. 배너와 알림이 이 순서로 순회한다.
+SOURCE_LABELS = (
+    ("changelog", "변경 기록"),
+    ("marketplace", "공식 마켓플레이스"),
+    ("skill_list", "커뮤니티 스킬 목록"),
+    ("hn", "Hacker News"),
+)
+
+
 def blank_status(generated_at: str) -> dict:
     return {
         "generated_at": generated_at,
         # `collected`는 그 소스의 수집이 끝까지 성공했는가다. "성공했으나 0건"과
         # "실패해서 0건"이 갈라지는 자리이므로 항목 수와 따로 둔다.
-        # `filtered`는 수집은 성공했지만 수집 조건에 걸려 버린 항목 수다. Reddit의
-        # 48시간 초과 제외가 여기 잡힌다. 실패와 구분해서 세야 "그날 논의가 적었다"와
-        # "우리가 걸러냈다"를 가려낼 수 있다.
+        # `filtered`는 수집은 성공했지만 스크립트 통과 조건에 걸려 버린 항목 수,
+        # `already_seen`은 이전 브리프에 이미 실려 뺀 항목 수다. `items`는 둘을 뺀 뒤의 수다.
         "sources": {
-            "reddit": {"collected": False, "items": 0, "filtered": 0},
-            "hn": {"collected": False, "items": 0, "filtered": 0},
+            key: {"collected": False, "items": 0, "filtered": 0, "already_seen": 0}
+            for key, _ in SOURCE_LABELS
         },
         "enrich": {"requested": 0, "ok": 0, "failed": 0},
-        "cluster": {
+        # LLM 1차 판정을 스크립트가 해석한 결과. `items`는 판정에 넘긴 항목 수다.
+        "judge": {
             "items": 0,
-            "covered_by_llm": 0,
-            "dropped_refs": 0,
-            "dropped_topics": 0,
-            "auto_topics": 0,
-            "merged_topics": 0,
+            "accepted": 0,
+            "rejected": 0,
+            "already_published": 0,
+            "missing": 0,
+            "unknown_refs": 0,
+            "invalid_merges": 0,
+            "overflow": 0,
         },
         "publish": {
             "refs": 0,
@@ -206,6 +211,7 @@ def blank_status(generated_at: str) -> dict:
             "unsafe_links": 0,
             "filtered_tags": 0,
             "filtered_attrs": 0,
+            "missing_summaries": 0,
         },
     }
 
@@ -261,13 +267,14 @@ def record_section(work: str, section: str, values: dict) -> dict:
 # ── 발행 여부 ───────────────────────────────────────────────────────────────
 
 def any_source_succeeded(status: dict) -> bool:
-    """항목을 하나라도 얻은 소스가 있는가.
+    """수집이 끝까지 성공한 소스가 하나라도 있는가.
 
     발행을 거르는 쪽이 더 위험하다. 고정 주소 한 페이지를 덮어쓰는 구조라
     발행하지 않으면 어제 페이지가 그 자리에 남고 독자는 그것을 오늘 브리프로
-    읽는다. 그래서 두 소스가 전부 실패한 날에만 발행하지 않는다.
+    읽는다. 통과 항목이 0건인 날도 "오늘은 통과한 항목이 없다" 페이지를 발행한다.
+    모든 소스가 실패한 날에만 발행하지 않는다.
     """
     return any(
-        (s or {}).get("items", 0) > 0
+        bool((s or {}).get("collected"))
         for s in (status.get("sources") or {}).values()
     )

@@ -20,18 +20,10 @@ import urllib.request
 
 import common
 
-SOURCE_LABELS = (("reddit", "Reddit"), ("hn", "Hacker News"))
-
-
 def source_lines(status: dict) -> list:
-    """소스마다 한 줄. 갈래는 정상과 수집 실패 둘뿐이다.
-
-    두 소스 모두 실행당 요청이 1회라 "일부 요청만 실패"를 만들 수 있는 경로가
-    없다. 요청 건수를 인용하는 표시는 실제로 여러 요청을 보내는 댓글 보강에만
-    남는다.
-    """
+    """소스마다 한 줄. 갈래는 정상과 수집 실패 둘뿐이다."""
     lines = []
-    for key, label in SOURCE_LABELS:
+    for key, label in common.SOURCE_LABELS:
         entry = (status.get("sources") or {}).get(key) or {}
         if entry.get("collected"):
             lines.append(f"· {label} — {entry.get('items', 0)}건")
@@ -73,7 +65,7 @@ def build_message(status: dict, decision: dict, job_status: str, *,
     lines.extend(source_lines(status))
 
     if enrich.get("requested", 0):
-        lines.append(f"· Reddit 댓글 보강 — 요청 {enrich['requested']}건 중 {enrich['ok']}건 성공")
+        lines.append(f"· 원문 보강 — 요청 {enrich['requested']}건 중 {enrich['ok']}건 성공")
 
     cluster = status.get("cluster") or {}
     corrections = [

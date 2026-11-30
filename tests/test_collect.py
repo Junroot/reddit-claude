@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""수집 단계에서 항목을 걸러내는 규칙과 실행 기록 테스트 (3.1~3.9).
+"""수집 진입점의 실행 기록과 이미 실은 항목 제외 테스트.
 
 거르는 규칙은 조용히 틀리기 쉽다. 요청은 성공하고 로그도 깨끗한데 항목만
 사라지므로, 잘못 걸러도 "그날 논의가 적었다"와 구분되지 않는다. 그래서 제외
@@ -14,205 +14,97 @@ import os
 import sys
 import tempfile
 import unittest
-from datetime import timedelta
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 
 import collect  # noqa: E402
 import common  # noqa: E402
+import seen  # noqa: E402
 
-NOW = common.parse_iso("2026-08-10T00:00:00Z")
-
-FEED_TEMPLATE = """<?xml version="1.0" encoding="UTF-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
-{entries}
-</feed>
-"""
-
-ENTRY_TEMPLATE = """  <entry>
-    <id>t3_{short}</id>
-    <title>post {short}</title>
-    <link href="https://www.reddit.com/r/ClaudeCode/comments/{short}/"/>
-    <author><name>/u/tester</name></author>
-    <published>{published}</published>
-    <content type="html">&lt;p&gt;본문&lt;/p&gt;</content>
-  </entry>"""
+SOURCE_KEYS = [key for key, _ in common.SOURCE_LABELS]
 
 
-def build_feed(ages_in_hours: list) -> bytes:
-    entries = "\n".join(
-        ENTRY_TEMPLATE.format(
-            short=f"p{n:02d}",
-            published=common.to_iso(NOW - timedelta(hours=hours)),
-        )
-        for n, hours in enumerate(ages_in_hours, start=1)
-    )
-    return FEED_TEMPLATE.format(entries=entries).encode("utf-8")
+def item(item_id, source, target_key=None):
+    return {"item_id": item_id, "source": source, "target_key": target_key or item_id}
 
 
-def run_collect_reddit(ages_in_hours: list) -> tuple:
-    """collect_reddit을 HTTP 없이 돌리고 (항목, 소스 칸)을 돌려준다."""
-    original = common.http_get
-    common.http_get = lambda url, headers=None, timeout=30: build_feed(ages_in_hours)
-    try:
-        entry = common.blank_status("x")["sources"]["reddit"]
-        out: list = []
-        collect.collect_reddit(entry, NOW, out)
-        return out, entry
-    finally:
-        common.http_get = original
+def adds(*items):
+    def run(entry, now_dt, out):
+        out.extend(items)
+    return run
 
 
-# ── 3.3 Reddit 48시간 창 ────────────────────────────────────────────────────
-
-class RedditFilterTest(unittest.TestCase):
-    """48시간을 넘긴 글을 버리고, 버린 건수를 기록에 남긴다."""
-
-    WINDOW = collect.REDDIT_MAX_AGE_HOURS
-
-    def test_창을_넘긴_글은_제외된다(self):
-        out, _ = run_collect_reddit([1, self.WINDOW - 1, self.WINDOW + 1, self.WINDOW * 10])
-        self.assertEqual([i["item_id"] for i in out], ["rd_p01", "rd_p02"])
-
-    def test_제외_건수가_filtered에_기록된다(self):
-        out, entry = run_collect_reddit([1, 2, self.WINDOW + 1, self.WINDOW + 5, 3])
-        self.assertEqual(entry["filtered"], 2)
-        self.assertEqual(len(out), 3)
-
-    def test_제외가_없는_날에도_0으로_기록된다(self):
-        _, entry = run_collect_reddit([1, 2, 3])
-        self.assertEqual(entry["filtered"], 0)
-
-    def test_제외를_수집_실패로_세지_않는다(self):
-        # collect_reddit은 성공 여부를 스스로 쓰지 않는다. 실패로 표시할 근거를
-        # 남기지 않는 것이 여기서 확인할 내용이다.
-        _, entry = run_collect_reddit([self.WINDOW + 1] * 4)
-        self.assertEqual(entry["filtered"], 4)
-        self.assertEqual(entry["items"], 0)
+def quiet(entry, now_dt, out):
+    return
 
 
-# ── 3.1 공통 항목 스키마 ────────────────────────────────────────────────────
+def failed(entry, now_dt, out):
+    raise OSError("HTTP 503")
 
-class ItemSchemaTest(unittest.TestCase):
-    """두 소스가 같은 구조로 변환된다(3.1, 3.9)."""
-
-    FIELDS = ("item_id", "source", "title", "url", "author",
-              "published_at", "published_raw", "body", "signals")
-
-    def test_Reddit_항목이_공통_스키마를_갖는다(self):
-        feed = ("""<?xml version="1.0" encoding="UTF-8"?>
-        <feed xmlns="http://www.w3.org/2005/Atom">
-          <entry>
-            <id>t3_abc123</id>
-            <title>제목</title>
-            <link href="https://www.reddit.com/r/ClaudeCode/comments/abc123/"/>
-            <author><name>/u/tester</name></author>
-            <published>""" + common.to_iso(NOW - timedelta(hours=2)) + """</published>
-            <content type="html">&lt;p&gt;본문&lt;/p&gt;</content>
-          </entry>
-        </feed>""").encode("utf-8")
-
-        parsed = collect.parse_reddit_feed(feed)
-        kept, _ = collect.filter_and_rank_reddit(parsed, NOW)
-
-        for field in self.FIELDS:
-            self.assertIn(field, kept[0])
-        self.assertEqual(kept[0]["item_id"], "rd_abc123")
-        self.assertEqual(kept[0]["signals"]["rank"], 1)
-        # 본문은 자르지 않고 온전히 보존한다. 길이 제한은 LLM 입력 시점에만 건다.
-        self.assertEqual(kept[0]["body"], "<p>본문</p>")
-
-    def test_Hacker_News_항목이_공통_스키마를_갖는다(self):
-        hits = ('{"hits": [{"objectID": "38210", "title": "Claude Code 2.1", '
-                '"author": "someone", "created_at": "2026-08-09T20:00:00Z", '
-                '"story_text": "본문", "points": 120, "num_comments": 44, '
-                '"url": "https://example.com/a"}]}')
-
-        original = common.http_get
-        common.http_get = lambda url, headers=None, timeout=30: hits.encode("utf-8")
-        try:
-            out: list = []
-            collect.collect_hn(common.blank_status("x")["sources"]["hn"], NOW, out)
-        finally:
-            common.http_get = original
-
-        for field in self.FIELDS:
-            self.assertIn(field, out[0])
-        self.assertEqual(out[0]["item_id"], "hn_38210")
-        self.assertEqual(out[0]["source"], "hn")
-        self.assertEqual(out[0]["signals"]["points"], 120)
-
-
-# ── 3.8 수집 결과 기록 ──────────────────────────────────────────────────────
 
 class SourceRecordTest(unittest.TestCase):
-    """소스 칸은 소스 단위로 성공/실패를 남긴다.
-
-    두 소스 모두 실행당 요청이 1회뿐이라 "일부 요청만 실패"가 존재하지 않는다.
-    요청을 보내기 전에 죽든 요청이 실패하든 결과는 하나 — 그 소스는 수집 실패다.
-    """
-
-    def run_main(self, sources: tuple) -> dict:
+    def run_main(self, fns: dict, seen_entries=None) -> tuple:
         original = collect.SOURCES
-        collect.SOURCES = sources
+        collect.SOURCES = tuple((key, fns.get(key, quiet)) for key in SOURCE_KEYS)
         try:
             with tempfile.TemporaryDirectory() as work:
-                sys.argv = ["collect.py", "--work", work]
+                argv = ["collect.py", "--work", work]
+                if seen_entries is not None:
+                    path = os.path.join(work, "seen_prev.json")
+                    seen.save_seen(path, seen_entries)
+                    argv += ["--seen", path]
+                sys.argv = argv
                 collect.main()
-                return common.read_json(common.status_path(work))
+                return (common.read_json(common.status_path(work)),
+                        common.read_json(os.path.join(work, "items.json")))
         finally:
             collect.SOURCES = original
 
-    def test_성공한_소스는_정상으로_기록된다(self):
-        def ok(entry, now_dt, out):
-            out.append({"item_id": "rd_1", "source": "reddit"})
+    def test_소스_네_개가_기록된다(self):
+        status, _ = self.run_main({})
+        self.assertEqual(set(status["sources"]), {"changelog", "marketplace", "skill_list", "hn"})
+        self.assertEqual(set(status["sources"]["hn"]), {"collected", "items", "filtered", "already_seen"})
 
-        status = self.run_main((("reddit", ok), ("hn", ok)))
-        for name in ("reddit", "hn"):
-            self.assertTrue(status["sources"][name]["collected"], name)
-            self.assertEqual(status["sources"][name]["items"], 1)
-
-    def test_요청이_실패한_소스는_수집_실패로_기록된다(self):
-        def ok(entry, now_dt, out):
-            out.append({"item_id": "rd_1", "source": "reddit"})
-
-        def request_failed(entry, now_dt, out):
-            raise OSError("HTTP 503")
-
-        status = self.run_main((("reddit", ok), ("hn", request_failed)))
-        self.assertTrue(status["sources"]["reddit"]["collected"])
-        self.assertFalse(status["sources"]["hn"]["collected"])
-        self.assertEqual(status["sources"]["hn"]["items"], 0)
-
-    def test_요청을_보내기_전에_죽어도_수집_실패로_기록된다(self):
-        def died_early(entry, now_dt, out):
-            raise ValueError("설정을 읽지 못했다")
-
-        status = self.run_main((("reddit", died_early), ("hn", died_early)))
-        for name in ("reddit", "hn"):
-            self.assertFalse(status["sources"][name]["collected"], name)
-        # 기록이 비어 있는 채로 남지 않는다.
-        self.assertIn("filtered", status["sources"]["reddit"])
+    def test_한_소스가_실패해도_나머지는_수집된다(self):
+        status, items = self.run_main({
+            "marketplace": failed,
+            "changelog": adds(item("cl_1_0", "changelog")),
+            "hn": adds(item("hn_1", "hn")),
+        })
+        self.assertFalse(status["sources"]["marketplace"]["collected"])
+        for key in ("changelog", "skill_list", "hn"):
+            self.assertTrue(status["sources"][key]["collected"], key)
+        self.assertEqual([i["item_id"] for i in items["items"]], ["cl_1_0", "hn_1"])
 
     def test_성공했으나_0건인_날과_실패한_날이_구별된다(self):
-        def quiet(entry, now_dt, out):
-            return
-
-        def failed(entry, now_dt, out):
-            raise OSError("HTTP 503")
-
-        status = self.run_main((("reddit", failed), ("hn", quiet)))
-        self.assertEqual(status["sources"]["hn"]["items"], 0)
-        self.assertEqual(status["sources"]["reddit"]["items"], 0)
+        status, _ = self.run_main({"changelog": failed})
         self.assertTrue(status["sources"]["hn"]["collected"])
-        self.assertFalse(status["sources"]["reddit"]["collected"])
+        self.assertFalse(status["sources"]["changelog"]["collected"])
+        self.assertEqual(status["sources"]["hn"]["items"], 0)
 
-    def test_소스_칸에_요청_건수를_남기지_않는다(self):
-        def ok(entry, now_dt, out):
-            return
+    def test_이미_실은_항목은_빠지고_건수가_남는다(self):
+        status, items = self.run_main(
+            {"skill_list": adds(item("sk_a/b", "skill_list", "x/y"), item("sk_c/d", "skill_list", "c/d"))},
+            [{"item_id": "sk_a/b", "target_key": "other", "title": "t", "published_on": "2026-11-29"}],
+        )
+        self.assertEqual([i["item_id"] for i in items["items"]], ["sk_c/d"])
+        self.assertEqual(status["sources"]["skill_list"]["already_seen"], 1)
+        self.assertEqual(status["sources"]["skill_list"]["items"], 1)
+        self.assertEqual(status["judge"]["items"], 1)
 
-        status = self.run_main((("reddit", ok), ("hn", ok)))
-        self.assertEqual(set(status["sources"]["reddit"]), {"collected", "items", "filtered"})
+    def test_대상_키로도_빠진다(self):
+        status, items = self.run_main(
+            {"hn": adds(item("hn_9", "hn", "foo/bar"), item("hn_10", "hn"))},
+            [{"item_id": "sk_foo/bar", "target_key": "foo/bar", "title": "t", "published_on": "2026-11-29"}],
+        )
+        self.assertEqual([i["item_id"] for i in items["items"]], ["hn_10"])
+        self.assertEqual(status["sources"]["hn"]["already_seen"], 1)
+
+    def test_seen_파일이_없어도_수집한다(self):
+        # --seen 기본값(<work>/seen_prev.json)이 없는 첫 실행
+        status, items = self.run_main({"hn": adds(item("hn_1", "hn"))})
+        self.assertEqual(len(items["items"]), 1)
+        self.assertEqual(status["sources"]["hn"]["already_seen"], 0)
 
 
 if __name__ == "__main__":

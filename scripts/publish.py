@@ -194,9 +194,9 @@ def build_banner(status: dict) -> str:
     lines: list = []
     attention = False
 
-    # 소스 갈래는 둘뿐이다. 두 소스 모두 실행당 요청이 1회라 "일부 요청만 실패"가
-    # 존재하지 않는다. 요청 단위 표시는 실제로 여러 요청을 보내는 댓글 보강에만 남는다.
-    for key, label in (("reddit", "Reddit"), ("hn", "Hacker News")):
+    # 소스 갈래는 정상과 수집 실패 둘뿐이다. 소스 안 개별 요청의 실패(스타 조회 등)는
+    # 그 항목만 빼고 소스는 성공으로 남는다. 요청 단위 표시는 원문 보강에만 둔다.
+    for key, label in common.SOURCE_LABELS:
         entry = (status.get("sources") or {}).get(key) or {}
         got = entry.get("items", 0)
         if entry.get("collected"):
@@ -209,10 +209,10 @@ def build_banner(status: dict) -> str:
     if enrich.get("requested", 0):
         if enrich.get("failed", 0):
             attention = True
-            lines.append(f"<b>Reddit 댓글 보강 부분 실패</b> — 요청 {enrich['requested']}건 중 "
+            lines.append(f"<b>원문 보강 부분 실패</b> — 요청 {enrich['requested']}건 중 "
                          f"{enrich['ok']}건 성공")
         else:
-            lines.append(f"Reddit 댓글 보강 정상 — {enrich['ok']}건")
+            lines.append(f"원문 보강 정상 — {enrich['ok']}건")
 
     publish = status.get("publish") or {}
     for key, label in (("unresolved_refs", "원문을 찾지 못한 항목 참조"),

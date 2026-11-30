@@ -560,44 +560,6 @@ def build_feed(ages_in_hours: list) -> bytes:
     return FEED_TEMPLATE.format(entries=entries).encode("utf-8")
 
 
-class RedditWindowTest(unittest.TestCase):
-    """피드 1~3위가 모두 48시간 필터로 걸린 날에도 등수 1이 존재한다."""
-
-    def test_남은_글에_등수가_1부터_다시_부여된다(self):
-        parsed = collect.parse_reddit_feed(build_feed([60, 55, 50, 5, 3]))
-        self.assertEqual([p["signals"]["feed_position"] for p in parsed], [1, 2, 3, 4, 5])
-
-        kept, dropped = collect.filter_and_rank_reddit(parsed, NOW)
-
-        self.assertEqual(dropped, 3)
-        self.assertEqual([k["item_id"] for k in kept], ["rd_p04", "rd_p05"])
-        self.assertEqual([k["signals"]["rank"] for k in kept], [1, 2])
-        # 원래 피드 위치 번호는 등수로 쓰지 않는다. 보존은 하되 4가 등수가 되면 안 된다.
-        self.assertEqual(kept[0]["signals"]["feed_position"], 4)
-
-    def test_24시간을_넘겼으나_48시간_이내인_글은_남는다(self):
-        parsed = collect.parse_reddit_feed(build_feed([30]))
-        kept, dropped = collect.filter_and_rank_reddit(parsed, NOW)
-        self.assertEqual(dropped, 0)
-        self.assertEqual(kept[0]["signals"]["rank"], 1)
-
-    def test_필터_후_등수로_슬롯_예약이_작동한다(self):
-        parsed = collect.parse_reddit_feed(build_feed([60, 55, 50, 5]))
-        kept, _ = collect.filter_and_rank_reddit(parsed, NOW)
-
-        items = list(kept)
-        for n in range(1, 21):
-            items.append(hn_item(f"hn_{n:02d}", 200, 200))
-        topics = [topic("t_reddit", "rd_p04")]
-        topics += [topic(f"t_{n:02d}", f"hn_{2 * n - 1:02d}", f"hn_{2 * n:02d}")
-                   for n in range(1, 11)]
-
-        result = run(items, topics)
-        self.assertEqual(result["item_ranks"]["rd_p04"], 1)
-        self.assertTrue(find(result, "t_reddit")["reserved"])
-        self.assertIn("t_reddit", result["top"])
-
-
 # ── 5.7d 합산 순서 고정 ─────────────────────────────────────────────────────
 
 CHILD = textwrap.dedent("""
