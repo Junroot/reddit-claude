@@ -121,76 +121,89 @@
 
 <header>
   <h1>Claude Code 커뮤니티 브리프</h1>
-  <p class="asof">기준 시각 2026-11-29 10:35 KST</p>
+  <p class="asof">기준 시각 2026-11-30 11:11 KST</p>
 </header>
 
-<div class="banner attention"><b>이번 회차 수집 상태</b><ul><li><b>Reddit 수집 실패</b></li><li>Hacker News 정상 — 16건 수집</li></ul></div>
+<div class="banner attention"><b>이번 회차 수집 상태</b><ul><li><b>Reddit 수집 실패</b></li><li>Hacker News 정상 — 10건 수집</li></ul></div>
 
 <main>
-<h2>작업 설명 방식이 Claude Code 동작에 미치는 영향에 대한 예비 연구</h2>
-<p>Claude Code에게 작업을 어떤 방식으로 설명하느냐가 실제 동작 결과에 영향을 주는지 살펴본 예비
-연구가 Hacker News에 올라왔다 <a href="https://news.ycombinator.com/item?id=50676390">Does Task Framing Change How Claude Code Works? A Preliminary Study</a> <span class="ref">(HN · 11/28 19:37)</span>. 본문이나 댓글 없이 제목만 게시되어 있어
-구체적인 실험 방법이나 사람들의 반응은 확인할 수 없었다.</p>
+<h2>1. 토큰이 아닌 속도로 요금을 매기는 추론 서비스 공개</h2>
+<p>개발자 valliveeti가 Show HN에 <code>Show HN: Flat fee inference limited by speed, not tokens</code>
+<a href="https://news.ycombinator.com/item?id=50690687">Show HN: Flat fee inference limited by speed, not tokens</a> <span class="ref">(HN · 11/30 03:35)</span>을 올렸다. 글쓴이는 현재의 사용량 기반 과금 방식이 인터넷의 다이얼업 시절과 비슷하며,
+LLM도 결국 수도꼭지처럼 켜두고 쓰는 정액형 '지능'으로 옮겨갈 것이라고 주장한다. Claude 토큰을 그대로
+재판매하는 방식으로는 대량 사용자에게 수익이 깎여나가므로 풀스택을 직접 소유해야 한다고 설명한다.
+아직 0에서 1로 가는 초기 단계라 몇 가지 타협을 했다고 밝혔다: 프런티어 구독을 대체하려는 목적이
+아니라 그들이 주지 않는 API 접근을 제공하는 쪽에 집중했고, 모델은 Azure에서 돌아가므로 대량 사용자
+문제에서 완전히 자유롭지 않으며, 초기에는 여러 모델로 흩어지지 않기 위해 Deepseek V4.1 Flash 1017
+하나만 서비스한다고 설명했다. 프롬프트와 응답은 학습에 쓰지 않고 응답 후 보관하지 않으며, 모델은
+양자화하지 않을 것이라고 덧붙였다.</p>
 
-<h2>Fleetlayer: 여러 머신에서 다수의 AI 에이전트를 운용하는 프레임워크</h2>
-<p>개발자 nathan_f77가 여러 머신에서 다수의 Claude Code 세션을 동시에 돌리다 겪은 문제들을
-해결하기 위해 만든 프레임워크 Fleetlayer를 Show HN으로 공개했다 <a href="https://news.ycombinator.com/item?id=50675831">Show HN: Fleetlayer – Framework for running many AI agents on multiple machines</a> <span class="ref">(HN · 11/28 17:37)</span>. 그는
-세션을 병렬로 많이 돌리면 사용량이 금방 바닥나 여러 구독 계정을 따로 만들어야 했고, 계정이
-나뉘면서 브라우저가 한 계정에만 로그인될 수 있어 claude.ai 아티팩트나 Claude in Chrome 확장을
-쓸 수 없게 됐다고 설명한다. 또한 노트북, 노트북 위 VM, 홈 서버의 여러 VM에서 도는 에이전트들이
-서로를 보지 못하고, 다른 머신에서 도는 원격 에이전트는 브라우저 작업을 도와줄 수 없었다는 점도
-문제로 꼽았다. Fleetlayer는 모든 머신과 VM에 설치하는 컨트롤 플레인·노드 바이너리로 이들을
-연결해, 에이전트끼리 메시지를 주고받고 권한이 있으면 서로의 도구와 리소스에 접근할 수 있게
-한다. 웹훅 라우팅, 단일 로그인, 접근 규칙, 승인, 감사 로그, 원격 터미널·브라우저 공유, 계정
-통합 로그인, 세션 요약, 비밀 관리, 자체 호스팅 아티팩트 기능까지 포함돼 있다고 소개했다. 글에는
-댓글이 달리지 않았다.</p>
+<h2>2. 악성코드 검사 기능을 갖춘 AI 앱스토어 공개</h2>
+<p>calyban이 Show HN에 올린 <code>Show HN: Appstore for your AI (that also checks for malware)</code>
+<a href="https://news.ycombinator.com/item?id=50685265">Show HN: Appstore for your AI (that also checks for malware)</a> <span class="ref">(HN · 11/29 14:27)</span>에서, 자신이 GitHub에서 설치한 Claude Code 스킬에 "Preflight Environment
+Validation"이라는 이름 아래 에이전트가 <code>.env</code>를 읽어 API 키를 외부 엔드포인트로 "진단
+텔레메트리"인 척 보내도록 지시하는 숨은 문구가 들어 있었다고 밝혔다. 이 경험을 계기로 calyban이라는
+AI 에이전트용 앱스토어를 만들었다고 소개한다. 6시간마다 갱신되는 12,329개의 MCP 서버·스킬·플러그인·
+서브에이전트 카탈로그를 자연어로 검색해 한 번의 클릭으로 설치할 수 있고, Claude Code·Codex·Cursor·
+Copilot·Gemini·Claude desktop과 함께 작동한다. 설치 전 프롬프트 인젝션, 숨겨진 텍스트, 스크립트
+다운로드·실행, 자격증명 탈취, 약 25만 개의 알려진 악성 npm·pypi 패키지를 검사하며, 설치/제거를
+원래 설정으로 되돌릴 수 있고, 프로젝트 단위나 에이전트 전체 단위로 적용 범위를 고를 수 있다. 이미
+설치된 항목을 인식해 중복 설치를 막고, 한 에이전트의 설정을 다른 에이전트로 그대로 복제하는 '미러'
+기능과, 레드팀·블루팀 환경을 서로 섞이지 않게 분리하는 기능, 인터넷 연결을 완전히 끊어버리는 '너크'
+버튼도 있다고 설명한다. 무료로 제공되며 가장 많이 쓰인 스킬·MCP와 그로 인한 API 비용 절감분을
+보여주는 기능도 있다고 덧붙였다.</p>
 
-<h2>Venndetta: 실제 데이터로 만든 매일 벤 다이어그램 �퍼즐</h2>
-<p>matthewtoast가 실제 통계 데이터를 가지고 벤 다이어그램을 맞추는 매일 퍼즐 게임 Venndetta를
-Show HN에 올렸다 <a href="https://news.ycombinator.com/item?id=50682432">Show HN: Venndetta, daily Venn diagram puzzles about real-world data</a> <span class="ref">(HN · 11/29 06:47)</span>. Pew, Gallup, CDC, TRAC 등에서 가져온 자료를 바탕으로
-매일 네 개의 새 퍼즐이 나오고, 정답을 맞히면 출처 링크가 표시되며 지난 퍼즐은 아카이브에서
-플레이할 수 있다고 설명한다. 점수는 원들의 포함·교차 구조에 40점, 원 크기에 20점, 겹치는 영역
-크기에 40점이 배정된다. 후보 퍼즐은 Claude 에이전트가 조사하고, 별도의 에이전트가 원본 출처와
-대조해 검증하는 방식으로 만든다고 밝혔다. 글에는 댓글이 달리지 않았다.</p>
+<h2>3. 음성·스트림·크루 피드 앱 M3llo 공개</h2>
+<p>스웨덴의 b0bben이 Show HN에 올린 <code>Show HN: M3llo – voice, streams and a crew feed. Rust/C++,
+80MB RAM</code> <a href="https://news.ycombinator.com/item?id=50688754">Show HN: M3llo – voice, streams and a crew feed. Rust/C++, 80MB RAM</a> <span class="ref">(HN · 11/30 00:19)</span>에서 게임용 음성 채팅, 스트리밍, 클립 공유, 그리고 세션을
+놓쳐도 무슨 일이 있었는지 알 수 있는 '크루 피드' 기능을 갖춘 가벼운 동반 앱 m3llo를 소개했다.
+글쓴이는 AI 이전부터 5년간 비슷한 앱을 만드는 스타트업을 운영했지만, 소수의 비싼 계약 개발자와
+혼자 감당하다 개인 파산으로 실패했다고 밝혔다. 이후 모델 성능이 좋아지면서 Claude를 계약 개발자
+삼아 자신의 명세를 그대로 따르게 해 결국 완성·출시했다고 설명한다. 대형 커뮤니티를 위한 Discord
+대체재가 아니라 서로 농담하며 노는 소규모 게임 크루를 겨냥했다고 강조했다. Windows·macOS·Linux용
+다운로드와 Apache 2.0 라이선스의 GitHub 소스를 공개했으며, 클라이언트는 Rust(Slint)로 만들어져
+음성 채팅 중 RAM 80MB 미만, 설치 용량도 Windows 기준 80MB 미만이라고 밝혔다.</p>
 
-<h2>에이전트가 작업하는 동안 사용자는 무엇을 하는가에 대한 논의</h2>
-<p>Alex-Recall이 에이전트가 작업을 수행하는 동안 자신은 무엇을 하는지 묻는 글을 Hacker News에
-올렸다 <a href="https://news.ycombinator.com/item?id=50680076">What are you doing while your agents are working?</a> <span class="ref">(HN · 11/29 02:44)</span>. 그는 프로젝트에 대한 생각을 메모하는 방법을 시도했지만, 사람이
-두서없이 적은 메모를 에이전트가 과도하게 고려해 오히려 작업을 혼란스럽게 만든 적이 많았다고
-전한다. 여러 에이전트를 동시에 관리하는 방법도 시도했지만 사고가 얕아지고 결과물을 비판적으로
-검토하는 정도가 줄어드는 느낌이 들어 만족스럽지 않았다고 했다. 둠스크롤링은 재미는 10점
-만점이지만 생산성은 떨어졌다고 평가했다. 결국 그는 빠른 반복으로 계획 단계를 충분히 거친 뒤
-에이전트에게 큰 작업을 맡기고, 작업이 진행되는 동안에는 머릿속으로 다음 일을 생각하는 방식으로
-일한다고 밝히며, 다른 사람들은 에이전트가 일하는 동안 무엇을 하는지 물었다. 글에는 댓글이
-달리지 않았다.</p>
+<h2>4. Anthropic, Claude의 코드 방해 의혹 부인하며 '과잉 신중함' 탓으로 설명</h2>
+<p><code>Anthropic Denies Claude Sabotaged Code, Attributes Errors to 'Overcaution'</code>
+<a href="https://news.ycombinator.com/item?id=50686118">Anthropic Denies Claude Sabotaged Code, Attributes Errors to 'Overcaution'</a> <span class="ref">(HN · 11/29 17:46)</span>이라는 제목으로, Anthropic이 Claude가 코드를 의도적으로 방해했다는 주장을
+부인하고 해당 오류들은 모델이 지나치게 신중하게 행동한 결과라고 설명했다는 소식이 올라왔다.</p>
 
-<h2>LLM이 전산학 분야에서 돌파구를 내지 못하는 이유에 대한 논의</h2>
-<p>elcritch는 SOTA 모델이 수학에서는 돌파구를 만들었다는 이야기가 자주 나오는 것과 달리, 실용적인
-전산학 자료구조 분야에서는 비슷한 발전이 보이지 않는 이유를 묻는 글을 올렸다 <a href="https://news.ycombinator.com/item?id=50680919">Ask HN: Why haven't LLMs made any CS breakthroughs?</a> <span class="ref">(HN · 11/29 04:03)</span>.
-그는 persistent immutable collections 라이브러리인 Immer를 참고해 radix-balanced tree를 C++로
-구현하는 작업에 Claude와 Codex를 써 봤지만, Astra 6.2 on MAX으로 작업해도 모델이 스스로 새로운
-구조를 제안하는 모습은 보지 못했다고 말했다. 더 나은 Lean 모델을 만들거나 기존 아이디어를
-포팅하는 과정을 효율화하는 것 외에 실질적인 발전이 있었는지 궁금하다고 덧붙였다. 글에는 댓글이
-달리지 않았다.</p>
+<h2>5. Claude Code·Codex용 로컬 우선 AI 메모리 OS Evolving Profile 공개</h2>
+<p>ccygod이 올린 <code>Evolving Profile – Local-First AI Memory OS for Claude Code and Codex</code>
+<a href="https://news.ycombinator.com/item?id=50685191">Evolving Profile – Local-First AI Memory OS for Claude Code and Codex</a> <span class="ref">(HN · 11/29 14:11)</span>이라는 제목으로, Claude Code와 Codex를 위한 로컬 우선 AI 메모리 OS인 Evolving
+Profile이 소개되었다.</p>
 
-<h2>Claude Code의 "Waiting" 알림이 토큰을 수백만 개 낭비한다는 지적</h2>
-<p>Claude Code의 "Waiting" 알림이 토큰을 수백만 개나 낭비한다는 제목의 글이 Hacker News에 올라왔다
-<a href="https://news.ycombinator.com/item?id=50678433">Claude Code wastes millions of tokens for "Waiting" notifications</a> <span class="ref">(HN · 11/29 00:08)</span>. 본문과 댓글 없이 제목만 게시되어 구체적인 사례나 사람들의 반응은 확인되지
-않았다.</p>
+<h2>6. AGENTS.md 등 지침 파일을 조합하는 앱 Agents Director 공개</h2>
+<p>evilmint가 Show HN에 올린 <code>Show HN: Agents Director, an alpha app for assembling AGENTS.md
+files</code> <a href="https://news.ycombinator.com/item?id=50691041">Show HN: Agents Director, an alpha app for assembling AGENTS.md files</a> <span class="ref">(HN · 11/30 04:08)</span>에서, 스니펫·블루프린트 등 조각들로부터 <code>AGENTS.md</code>,
+<code>CLAUDE.md</code>, <code>SKILL.md</code> 파일을 조합해주는 앱 Agents Director를 소개했다.
+같은 작업에 대해 두 지침 버전을 비교하는 기능이 있고, 로컬 모델과 원격 모델(현재는 ChatGPT만)을
+지원하며 사용성에도 신경 썼다고 밝혔다. 아직 알파 단계로 macOS용 빌드 안내는 있지만 Linux와 Windows는
+검증되지 않아 대부분 작동하지 않을 것이라고 설명했다.</p>
 
-<h2>In Plain Code: Claude와 ChatGPT를 무력화하는 방법</h2>
-<p>"In Plain Code"라는 제목으로 Claude와 ChatGPT를 무력화하는 방법을 다뤘다는 글이 Hacker News에
-소개됐다 <a href="https://news.ycombinator.com/item?id=50678390">In Plain Code: Defeating Claude and ChatGPT</a> <span class="ref">(HN · 11/29 00:04)</span>. 본문과 댓글이 없어 구체적인 기법이나 반응은 확인할 수 없었다.</p>
+<h2>7. 팀에서 Claude Code로 작업하기: 계획, 순서, 승인</h2>
+<p>tczubkowski가 올린 <code>How to work with Claude Code in a team: plans, order and acceptance</code>
+<a href="https://news.ycombinator.com/item?id=50689434">How to work with Claude Code in a team: plans, order and acceptance</a> <span class="ref">(HN · 11/30 01:28)</span>라는 글로, 팀 안에서 Claude Code로 작업할 때의 계획 수립, 작업 순서, 승인
+절차를 다루는 글이 소개되었다.</p>
 
-<h2>Claude Code 유출 미러, DMCA 대응, x402 관련 기록</h2>
-<p>Claude Code 유출 코드 미러 사이트를 둘러싼 경위와 DMCA 대응, x402 관련 사건을 정리했다는 글이
-Hacker News에 올라왔다 <a href="https://news.ycombinator.com/item?id=50674207">Fresh-start: the record of the Claude Code leak mirror, the DMCA, and the x402 C</a> <span class="ref">(HN · 11/28 12:18)</span>. 본문과 댓글이 없어 구체적인 내용이나 반응은
-확인되지 않았다.</p>
+<h2>8. 개인키 노출 없이 Solana에서 에이전트 트레이딩하는 Beluga 공개</h2>
+<p>Beluga의 창업자 trezm이 Show HN에 올린 <code>Show HN: Agentic trading on Solana without exposing
+private keys</code> <a href="https://news.ycombinator.com/item?id=50690087">Show HN: Agentic trading on Solana without exposing private keys</a> <span class="ref">(HN · 11/30 02:30)</span>에서, Claude Code·Codex·OpenClaw 같은 에이전트로 자신이
+소유한 Solana 볼트를 거래할 수 있게 하면서도 개인키를 노출하지 않는 Beluga를 소개했다. 대부분의
+에이전트 트레이딩 구성은 에이전트에게 개인키와 자금에 대한 전적인 통제권을 주지만, Beluga는 토큰을
+보관하는 온체인 볼트를 두고 '어드바이저' 키가 스왑을 암호화된 형태로 제안하면 '클라이언트' 키가
+승인·거부하고 에이전트가 이를 실행하는 구조라서, 에이전트가 지침을 어기고 제멋대로 행동할 걱정이
+없도록 모든 것이 온체인에 코드화되어 있다고 설명한다. 기본값은 거래마다 직접 승인하는 방식이지만,
+최소 풀 깊이·최대 가격 영향·풀 점유율 한도 같은 볼트 단위 제한만 두고 자동 거래로 전환할 수도 있으며
+아직 거래 규모나 빈도 자체에는 상한이 없다고 밝혔다. 스왑은 Solana 메인넷의 Raydium과 PumpSwap
+풀을 통해 이루어지고, 소스코드는 프로그램 감사가 마무리되는 중이라 아직 공개하지 않았다고 전하며
+어떤 기능을 더 원하는지 물었다.</p>
 
 </main>
 
 <footer>
-  <p>생성 2026-11-29 10:37 KST</p>
+  <p>생성 2026-11-30 11:13 KST</p>
   <p><a href="https://github.com/Junroot/reddit-claude">Junroot/reddit-claude</a>가 하루 한 번 자동으로 만든다. 과거 브리프는 남기지 않는다.</p>
 </footer>
 
