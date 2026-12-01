@@ -92,6 +92,36 @@
       "published_on": "2026-12-01"
     },
     {
+      "item_id": "cl_2.1.333_26",
+      "target_key": "cl_2.1.333_26",
+      "title": "Added a `session.state` event for mods (busy, waiting, idle), with `state` on `$.session.info()`; existing `*` and `session.*` hooks start hearing it",
+      "published_on": "2026-12-01"
+    },
+    {
+      "item_id": "cl_2.1.333_28",
+      "target_key": "cl_2.1.333_28",
+      "title": "Added the `ui.key` mod event: in the terminal, a hook that names it can pass on or take a key pressed at the prompt, in a pane or above the prompt, or swap it for an editing or moving action",
+      "published_on": "2026-12-01"
+    },
+    {
+      "item_id": "cl_2.1.333_34",
+      "target_key": "cl_2.1.333_34",
+      "title": "Added a `Placeholder` render site so a mod can set the empty prompt's dim example line, and an \"Example prompts\" switch in `/plugin` to turn the \"Try …\" examples off",
+      "published_on": "2026-12-01"
+    },
+    {
+      "item_id": "cl_2.1.333_40",
+      "target_key": "cl_2.1.333_40",
+      "title": "Added read-only `$.state` values for mods under `plugin: \"engine\"`: the permission mode and rules, MCP servers and terminal focus",
+      "published_on": "2026-12-01"
+    },
+    {
+      "item_id": "cl_2.1.333_41",
+      "target_key": "cl_2.1.333_41",
+      "title": "Added a read-only `$.state` value for mods under `plugin: \"engine\"`: the loaded plugins",
+      "published_on": "2026-12-01"
+    },
+    {
       "item_id": "cl_2.1.333_6",
       "target_key": "cl_2.1.333_6",
       "title": "Added a `Runs` list to `claude plugin validate` for the commands and servers that a plugin's or marketplace's own files name",
@@ -116,6 +146,12 @@
       "published_on": "2026-12-01"
     },
     {
+      "item_id": "hn_50710011",
+      "target_key": "hn_50710011",
+      "title": "From one Claude Code session to a team of agents",
+      "published_on": "2026-12-01"
+    },
+    {
       "item_id": "sk_BingoWon/apple-dev-docs",
       "target_key": "bingowon/apple-rag-mcp/skills/apple-dev-docs",
       "title": "BingoWon/apple-dev-docs",
@@ -134,6 +170,12 @@
       "published_on": "2026-12-01"
     },
     {
+      "item_id": "sk_anysearch-ai/anysearch",
+      "target_key": "anysearch-ai/anysearch-skill",
+      "title": "anysearch-ai/anysearch",
+      "published_on": "2026-12-01"
+    },
+    {
       "item_id": "sk_goul4rt/lgpd-skills",
       "target_key": "goul4rt/lgpd-skills",
       "title": "goul4rt/lgpd-skills",
@@ -143,6 +185,12 @@
       "item_id": "sk_off-grid-ai/skills",
       "target_key": "off-grid-ai/skills",
       "title": "off-grid-ai/skills",
+      "published_on": "2026-12-01"
+    },
+    {
+      "item_id": "sk_qingsongcui/contextcore",
+      "target_key": "qingsongcui/contextcore",
+      "title": "qingsongcui/contextcore",
       "published_on": "2026-12-01"
     }
   ]
