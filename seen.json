@@ -78,6 +78,72 @@
       "target_key": "obendidi/trackflow/skills/trackflow",
       "title": "obendidi/trackflow",
       "published_on": "2026-11-30"
+    },
+    {
+      "item_id": "cl_2.1.333_13",
+      "target_key": "cl_2.1.333_13",
+      "title": "Added `session.end` for mods when Claude Code restarts itself (as on /tui) and, with the new reason `unload`, when the mod's plugin is turned off or uninstalled",
+      "published_on": "2026-12-01"
+    },
+    {
+      "item_id": "cl_2.1.333_25",
+      "target_key": "cl_2.1.333_25",
+      "title": "Added a `session.load` event for `/resume`, `/clear`, `/branch` and `/rewind` that a mod can veto; hooks on `*` or `session.*` now hear it",
+      "published_on": "2026-12-01"
+    },
+    {
+      "item_id": "cl_2.1.333_6",
+      "target_key": "cl_2.1.333_6",
+      "title": "Added a `Runs` list to `claude plugin validate` for the commands and servers that a plugin's or marketplace's own files name",
+      "published_on": "2026-12-01"
+    },
+    {
+      "item_id": "cl_2.1.333_7",
+      "target_key": "cl_2.1.333_7",
+      "title": "Added a Built-in tab to `/plugin` that lists built-in plugins by group with plain names, and shows the ones your organization's settings lock on or off",
+      "published_on": "2026-12-01"
+    },
+    {
+      "item_id": "cl_2.1.333_9",
+      "target_key": "cl_2.1.333_9",
+      "title": "Added the names a mod registers to `claude plugin validate --json`, with a mark on calls that may register other names",
+      "published_on": "2026-12-01"
+    },
+    {
+      "item_id": "hn_50698797",
+      "target_key": "hn_50698797",
+      "title": "People report Claude sabotages any ML-related projects/tasks",
+      "published_on": "2026-12-01"
+    },
+    {
+      "item_id": "sk_BingoWon/apple-dev-docs",
+      "target_key": "bingowon/apple-rag-mcp/skills/apple-dev-docs",
+      "title": "BingoWon/apple-dev-docs",
+      "published_on": "2026-12-01"
+    },
+    {
+      "item_id": "sk_CHSZLab/aae",
+      "target_key": "chszlab/agenticalgorithmengineering",
+      "title": "CHSZLab/aae",
+      "published_on": "2026-12-01"
+    },
+    {
+      "item_id": "sk_CSS-Electronics/cansub-reverse-engineering",
+      "target_key": "css-electronics/can-bus-reverse-engineering-skills/.claude/skills/cansub-reverse-engineering",
+      "title": "CSS-Electronics/cansub-reverse-engineering",
+      "published_on": "2026-12-01"
+    },
+    {
+      "item_id": "sk_goul4rt/lgpd-skills",
+      "target_key": "goul4rt/lgpd-skills",
+      "title": "goul4rt/lgpd-skills",
+      "published_on": "2026-12-01"
+    },
+    {
+      "item_id": "sk_off-grid-ai/skills",
+      "target_key": "off-grid-ai/skills",
+      "title": "off-grid-ai/skills",
+      "published_on": "2026-12-01"
     }
   ]
 }
