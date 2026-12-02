@@ -132,64 +132,49 @@
 
 <header>
   <h1>Claude Code 스킬·에이전트 브리프</h1>
-  <p class="asof">기준 시각 2026-12-01 18:33 KST</p>
+  <p class="asof">기준 시각 2026-12-03 01:23 KST</p>
 </header>
 
-<div class="banner attention"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 22건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 8건 수집</li><li>Hacker News 정상 — 8건 수집</li><li>원문 보강 정상 — 8건</li><li><b>규약을 벗어난 원시 링크 1건</b></li></ul></div>
+<div class="banner"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 19건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 0건 수집</li><li>Hacker News 정상 — 5건 수집</li><li>원문 보강 정상 — 6건</li></ul></div>
 
 <main>
 <section class="section"><h2>공식 변경</h2>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">Added a `session.state` event for mods (busy, waiting, idle), with `state` on `$.session.info()`; existing `*` and `session.*` hooks start hearing it</a> <span class="ref">(변경 기록 · 12/01 07:30)</span></h3>
-<p>모드(mod)가 세션의 busy·waiting·idle 상태를 받을 수 있는 <code>session.state</code> 이벤트가 추가됐고, <code>$.session.info()</code>에도 <code>state</code> 값이 생겼다. 기존 <code>*</code> 훅과 <code>session.*</code> 훅도 이 이벤트를 받기 시작한다.</p><p>세션 상태에 따라 패널 표시나 동작을 바꾸는 모드를 만들 때 쓴다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.334">Improved the account email check: it now also refuses your git email as a client's identity, and runs with an API key, Bedrock or Google Cloud's Agent Platform; disable the Privacy plugin to stop it</a> <span class="ref">(변경 기록 · 12/02 07:12)</span></h3>
+<p>Claude Code가 클라이언트 식별에 쓰는 계정 이메일 검사를 강화해, 이제 <code>git</code> 설정에 등록된 이메일도 거부 대상으로 포함한다. API 키, Bedrock, Google Cloud의 Agent Platform으로 실행할 때도 이 검사가 함께 동작한다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">Added a `session.state` event for mods (busy, waiting, idle), with `state` on `$.session.info()`; existing `*` and `session.*` hooks start hearing it</a> <span class="ref">(변경 기록 · 12/01 07:30)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.334">Improved the account email check: it now also refuses your git email as a client's identity, and runs with an API key, Bedrock or Google Cloud's Agent Platform; disable the Privacy plugin to stop it</a> <span class="ref">(변경 기록 · 12/02 07:12)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">Added the `ui.key` mod event: in the terminal, a hook that names it can pass on or take a key pressed at the prompt, in a pane or above the prompt, or swap it for an editing or moving action</a> <span class="ref">(변경 기록 · 12/01 07:30)</span></h3>
-<p>터미널의 프롬프트, 패널, 프롬프트 위쪽에서 눌린 키를 모드가 가로챌 수 있는 <code>ui.key</code> 이벤트가 추가됐다. 훅은 키 입력을 그대로 통과시키거나, 소비하거나, 다른 편집·이동 동작으로 바꿀 수 있다.</p><p>터미널 UI에서 커스텀 키 바인딩이나 입력 동작을 구현하는 모드를 만들 때 쓴다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.334">Changed managed `PostToolUse` hooks so that when a tool can't use a rewrite, Claude gets an error that says so; return the tool's own output shape to keep the rewrite</a> <span class="ref">(변경 기록 · 12/02 07:12)</span></h3>
+<p>관리형 <code>PostToolUse</code> 훅이 도구 출력을 재작성할 수 없는 모양으로 반환하면, Claude가 그 사실을 알 수 있는 에러를 받도록 바꿨다. 재작성을 유지하려면 훅이 원래 도구의 출력 모양을 그대로 돌려줘야 한다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">Added the `ui.key` mod event: in the terminal, a hook that names it can pass on or take a key pressed at the prompt, in a pane or above the prompt, or swap it for an editing or moving action</a> <span class="ref">(변경 기록 · 12/01 07:30)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.334">Changed managed `PostToolUse` hooks so that when a tool can't use a rewrite, Claude gets an error that says so; return the tool's own output shape to keep the rewrite</a> <span class="ref">(변경 기록 · 12/02 07:12)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">Added a `Placeholder` render site so a mod can set the empty prompt's dim example line, and an "Example prompts" switch in `/plugin` to turn the "Try …" examples off</a> <span class="ref">(변경 기록 · 12/01 07:30)</span></h3>
-<p>모드가 빈 프롬프트에 표시되는 흐린 예시 문구를 직접 설정할 수 있는 <code>Placeholder</code> 렌더 사이트가 추가됐고, <code>/plugin</code>에는 "Try …" 예시 문구를 끌 수 있는 "Example prompts" 스위치가 생겼다.</p><p>프롬프트 입력창의 안내 문구를 커스터마이즈하거나 예시 힌트를 끄고 싶을 때 쓴다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">Added `agentId` and `tool_use_id` to `next.origin` on a mod noun's events, so a hook can tell which subagent or tool call asked</a> <span class="ref">(변경 기록 · 12/01 07:30)</span></h3>
+<p>모드가 제공하는 노운(noun)의 이벤트에서 <code>next.origin</code>에 <code>agentId</code>와 <code>tool_use_id</code>가 추가되어, 훅이 어떤 서브에이전트나 도구 호출이 이벤트를 발생시켰는지 구분할 수 있다. 여러 서브에이전트가 동시에 도구를 호출하는 복잡한 훅 설정에서 유용하다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">Added a `Placeholder` render site so a mod can set the empty prompt's dim example line, and an "Example prompts" switch in `/plugin` to turn the "Try …" examples off</a> <span class="ref">(변경 기록 · 12/01 07:30)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">Added `agentId` and `tool_use_id` to `next.origin` on a mod noun's events, so a hook can tell which subagent or tool call asked</a> <span class="ref">(변경 기록 · 12/01 07:30)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">Added read-only `$.state` values for mods under `plugin: "engine"`: the permission mode and rules, MCP servers and terminal focus</a> <span class="ref">(변경 기록 · 12/01 07:30)</span></h3>
-<p><code>plugin: "engine"</code>으로 동작하는 모드가 읽을 수 있는 읽기 전용 <code>$.state</code> 값에 현재 권한 모드와 규칙, 연결된 MCP 서버, 터미널 포커스 정보가 추가됐다.</p><p>세션의 권한·MCP·포커스 상태를 따로 조회하지 않고 모드 안에서 바로 참조하고 싶을 때 쓴다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">Added a `Used by` row to `/plugin`, listing the mods that call a noun a mod provides</a> <span class="ref">(변경 기록 · 12/01 07:30)</span></h3>
+<p><code>/plugin</code>에 <code>Used by</code> 행이 추가되어, 어떤 모드가 특정 플러그인이 제공하는 노운을 호출하는지 한눈에 볼 수 있다. 여러 플러그인이 서로 연동된 환경에서 의존 관계를 파악할 때 쓴다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">Added read-only `$.state` values for mods under `plugin: "engine"`: the permission mode and rules, MCP servers and terminal focus</a> <span class="ref">(변경 기록 · 12/01 07:30)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">Added a `Used by` row to `/plugin`, listing the mods that call a noun a mod provides</a> <span class="ref">(변경 기록 · 12/01 07:30)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">Added a read-only `$.state` value for mods under `plugin: "engine"`: the loaded plugins</a> <span class="ref">(변경 기록 · 12/01 07:30)</span></h3>
-<p><code>plugin: "engine"</code> 모드용 읽기 전용 <code>$.state</code>에 현재 로드된 플러그인 목록이 추가됐다.</p><p>다른 설치된 플러그인의 존재 여부를 감지해 동작을 바꾸는 모드를 만들 때 쓴다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">Improved input responsiveness during tool calls in long sessions with many hooks configured</a> <span class="ref">(변경 기록 · 12/01 07:30)</span></h3>
+<p>훅을 많이 설정해 둔 장시간 세션에서 도구 호출 중 입력 응답성이 떨어지던 문제를 개선했다. 훅이 많은 프로젝트에서 세션이 길어질 때 체감할 수 있는 변경이다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">Added a read-only `$.state` value for mods under `plugin: "engine"`: the loaded plugins</a> <span class="ref">(변경 기록 · 12/01 07:30)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">Improved input responsiveness during tool calls in long sessions with many hooks configured</a> <span class="ref">(변경 기록 · 12/01 07:30)</span></p>
 </article>
 </section>
 <section class="section"><h2>새 스킬</h2>
-<article class="entry"><h3><a href="https://github.com/anysearch-ai/anysearch-skill/blob/main/SKILL.md">anysearch-ai/anysearch</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>AnySearch는 일반 웹 검색, 금융·학술·여행·보안 등 수직 도메인 검색, 여러 질의의 병렬 배치 검색, URL 본문 추출을 하나의 CLI로 제공하는 실시간 검색 스킬이다. API 키 없이도 익명으로 쓸 수 있지만 속도 제한이 더 낮다.</p><p>최신 정보 조회, 사실 확인, 주식 티커·CVE·DOI 같은 특정 도메인의 구조화된 검색, 또는 여러 질의를 한 번에 병렬로 돌려야 할 때 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p><code>ANYSEARCH_API_KEY</code>를 <code>.env</code> 파일, 환경 변수, 또는 <code>--api_key</code> 플래그로 설정하면 더 높은 속도 제한을 받는다. 설정하지 않아도 익명으로 쓸 수 있다.</p><ul><li>일반 검색: <code>search "질의" --max_results 5</code></li><li>수직 도메인 검색 전에는 먼저 <code>get_sub_domains --domain finance</code>로 하위 도메인과 필수 파라미터를 확인하고, <code>--sdp</code>로 해당 파라미터를 채워 검색한다</li><li>배치 검색: <code>batch_search --query "AAPL" --query "MSFT" --domain finance --sub_domain finance.quote --sdp type=stock,symbol=AAPL,cn_code=</code></li><li>URL 본문 추출: <code>extract "https://example.com/page"</code></li></ul></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 anysearch-ai · 스타 6,946 · 셸 실행·네트워크 전송 있음 — CLI로 로컬 명령을 실행해 AnySearch API에 검색 질의와 URL을 외부로 전송한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anysearch-ai/anysearch-skill/blob/main/SKILL.md">anysearch-ai/anysearch</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 6,946</p>
-</article>
-<article class="entry"><h3><a href="https://github.com/qingsongcui/ContextCore">qingsongcui/contextcore</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>ContextCore(Senrelay)는 Codex, Cursor, Antigravity, Claude Code, OpenCode 등 여러 코딩 어시스턴트 사이에서 대화를 이어가고, 출처가 달린 프로젝트·전역 메모리를 쌓아 주는 macOS(Apple Silicon)용 네이티브 앱·브라우저 워크벤치·로컬 백그라운드 서비스다.</p><p>한 에이전트에서 하던 작업을 다른 에이전트나 다른 세션에서 그대로 이어받아 계속하고 싶을 때, 또는 여러 호스트에 걸친 프로젝트 메모리를 한곳에서 관리하고 싶을 때 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p>새 에이전트 세션에서 <code>/contextcore</code>를 입력하거나 "접속", "continue", "relay" 등으로 말하면 최근 다른 호스트의 대화 후보 목록이 뜬다. 번호(또는 세션 ID)만 답하면 해당 대화의 맥락을 불러와 이어서 작업한다.</p></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 qingsongcui · 스타 101 · 셸 실행·네트워크 전송 있음 — 로컬 데몬과 CLI(예: contextcore backup)를 띄워 다른 코딩 어시스턴트들의 대화 기록을 로컬에 수집·저장한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/qingsongcui/ContextCore">qingsongcui/contextcore</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 101</p>
-</article>
+<p class="empty">오늘은 없음</p>
 </section>
 <section class="section"><h2>커뮤니티 논의</h2>
-<article class="entry"><h3><a href="https://news.ycombinator.com/item?id=50710011">From one Claude Code session to a team of agents</a> <span class="ref">(HN · 12/01 11:30)</span></h3>
-<p>이 HN 글은 글쓴이가 1년에 걸쳐 단일 Claude Code 세션에서 집에 있는 하드웨어로 돌리는 다중 에이전트 팀 체제로 넘어간 과정과 그 과정에서 겪은 문제·해법을 다룬다.</p><p>댓글에서는 에이전트가 2개를 넘어가면 사람이 따라가기 어렵다는 지적과, 세션마다 별도 MCP 서버가 뜨면서 16GB 맥북에서 Node.js 프로세스가 100개 넘게 돌아 메모리를 8GB 가까이 차지했다는 실제 운영 사례가 나왔다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://news.ycombinator.com/item?id=50710011">From one Claude Code session to a team of agents</a> <span class="ref">(HN · 12/01 11:30)</span> HN 42점</p>
-</article>
+<p class="empty">오늘은 없음</p>
 </section>
 </main>
 
 <footer>
-  <p>생성 2026-12-01 18:37 KST</p>
+  <p>생성 2026-12-03 01:25 KST</p>
   <p><a href="https://github.com/Junroot/reddit-claude">Junroot/reddit-claude</a>가 하루 한 번 자동으로 만든다. 과거 브리프는 남기지 않고, 다시 싣지 않을 항목 목록만 남긴다.</p>
 </footer>
 

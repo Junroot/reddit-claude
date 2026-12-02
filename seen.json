@@ -192,6 +192,36 @@
       "target_key": "qingsongcui/contextcore",
       "title": "qingsongcui/contextcore",
       "published_on": "2026-12-01"
+    },
+    {
+      "item_id": "cl_2.1.333_155",
+      "target_key": "cl_2.1.333_155",
+      "title": "Improved input responsiveness during tool calls in long sessions with many hooks configured",
+      "published_on": "2026-12-03"
+    },
+    {
+      "item_id": "cl_2.1.333_45",
+      "target_key": "cl_2.1.333_45",
+      "title": "Added `agentId` and `tool_use_id` to `next.origin` on a mod noun's events, so a hook can tell which subagent or tool call asked",
+      "published_on": "2026-12-03"
+    },
+    {
+      "item_id": "cl_2.1.333_46",
+      "target_key": "cl_2.1.333_46",
+      "title": "Added a `Used by` row to `/plugin`, listing the mods that call a noun a mod provides",
+      "published_on": "2026-12-03"
+    },
+    {
+      "item_id": "cl_2.1.334_126",
+      "target_key": "cl_2.1.334_126",
+      "title": "Improved the account email check: it now also refuses your git email as a client's identity, and runs with an API key, Bedrock or Google Cloud's Agent Platform; disable the Privacy plugin to stop it",
+      "published_on": "2026-12-03"
+    },
+    {
+      "item_id": "cl_2.1.334_131",
+      "target_key": "cl_2.1.334_131",
+      "title": "Changed managed `PostToolUse` hooks so that when a tool can't use a rewrite, Claude gets an error that says so; return the tool's own output shape to keep the rewrite",
+      "published_on": "2026-12-03"
     }
   ]
 }
