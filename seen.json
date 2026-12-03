@@ -222,6 +222,36 @@
       "target_key": "cl_2.1.334_131",
       "title": "Changed managed `PostToolUse` hooks so that when a tool can't use a rewrite, Claude gets an error that says so; return the tool's own output shape to keep the rewrite",
       "published_on": "2026-12-03"
+    },
+    {
+      "item_id": "cl_2.1.336_0",
+      "target_key": "cl_2.1.336_0",
+      "title": "Added hooks and a status line to the settings that Claude Code applies from an organization managed in Anthropic's Enterprise Admin Console, including hooks already saved in the console",
+      "published_on": "2026-12-04"
+    },
+    {
+      "item_id": "cl_2.1.336_11",
+      "target_key": "cl_2.1.336_11",
+      "title": "Added `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` so unattended retry mode can end a subagent's wait at some usage limits instead of sleeping until they reset",
+      "published_on": "2026-12-04"
+    },
+    {
+      "item_id": "cl_2.1.336_8",
+      "target_key": "cl_2.1.336_8",
+      "title": "Added a `claude plugin validate` warning for a plugin with files in its `bin/` folder, which claude.ai refuses; `--strict` now fails on such a plugin",
+      "published_on": "2026-12-04"
+    },
+    {
+      "item_id": "cl_2.1.336_83",
+      "target_key": "cl_2.1.336_83",
+      "title": "Improved `/plugin` to stop offering Configure options for plugin options whose one choice is already the default, unless the plugin has command hooks",
+      "published_on": "2026-12-04"
+    },
+    {
+      "item_id": "cl_2.1.336_88",
+      "target_key": "cl_2.1.336_88",
+      "title": "Changed managed hooks, managed MCP servers and credential helpers to no longer get an `ANTHROPIC_BASE_URL` that an Enterprise Admin Console organization sets",
+      "published_on": "2026-12-04"
     }
   ]
 }
