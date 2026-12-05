@@ -252,6 +252,36 @@
       "target_key": "cl_2.1.336_88",
       "title": "Changed managed hooks, managed MCP servers and credential helpers to no longer get an `ANTHROPIC_BASE_URL` that an Enterprise Admin Console organization sets",
       "published_on": "2026-12-04"
+    },
+    {
+      "item_id": "cl_2.1.337_1",
+      "target_key": "cl_2.1.337_1",
+      "title": "Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away",
+      "published_on": "2026-12-05"
+    },
+    {
+      "item_id": "cl_2.1.337_3",
+      "target_key": "cl_2.1.337_3",
+      "title": "Added `built_in` to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which run commands or control the computer",
+      "published_on": "2026-12-05"
+    },
+    {
+      "item_id": "cl_2.1.337_4",
+      "target_key": "cl_2.1.337_4",
+      "title": "Added \"Run in background\" for a running skill in Desktop, cloud and Remote Control sessions, except on third-party providers; `background: false` in its frontmatter keeps it in the conversation",
+      "published_on": "2026-12-05"
+    },
+    {
+      "item_id": "cl_2.1.337_77",
+      "target_key": "cl_2.1.337_77",
+      "title": "Improved plugins installed by `claude plugin install` in another terminal or by a SessionStart hook: an open session can now load them without `/reload-plugins`",
+      "published_on": "2026-12-05"
+    },
+    {
+      "item_id": "cl_2.1.337_84",
+      "target_key": "cl_2.1.337_84",
+      "title": "Changed `claude plugin configure`, `claude plugin install --config` and `/plugin install` to refuse options for a plugin that your organization blocks",
+      "published_on": "2026-12-05"
     }
   ]
 }
