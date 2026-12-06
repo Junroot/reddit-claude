@@ -132,38 +132,15 @@
 
 <header>
   <h1>Claude Code 스킬·에이전트 브리프</h1>
-  <p class="asof">기준 시각 2026-12-05 11:38 KST</p>
+  <p class="asof">기준 시각 2026-12-06 10:52 KST</p>
 </header>
 
-<div class="banner attention"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 15건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 0건 수집</li><li>Hacker News 정상 — 4건 수집</li><li>원문 보강 정상 — 6건</li><li><b>규약을 벗어난 원시 링크 1건</b></li></ul></div>
+<div class="banner"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 0건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 0건 수집</li><li>Hacker News 정상 — 5건 수집</li></ul></div>
 
 <main>
+<p class="empty">오늘은 통과한 항목이 없다.</p>
 <section class="section"><h2>공식 변경</h2>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337">Added `/plugin install &lt;git address&gt;` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away</a> <span class="ref">(변경 기록 · 12/05 04:25)</span></h3>
-<p>터미널에서 <code>/plugin install</code>에 <code>git@</code>, <code>https://</code>, 또는 <code>owner/repo</code> 형식의 주소를 입력하거나 붙여넣으면 바로 플러그인을 설치하고 쓸 수 있다. 마켓플레이스에 등록되지 않은 플러그인도 저장소 주소만으로 빠르게 설치하고 싶을 때 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337">Added `/plugin install &lt;git address&gt;` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away</a> <span class="ref">(변경 기록 · 12/05 04:25)</span></p>
-</article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337">Added `built_in` to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which run commands or control the computer</a> <span class="ref">(변경 기록 · 12/05 04:25)</span></h3>
-<p>훅이 전달받는 MCP 서버 정보에 <code>built_in</code> 필드가 추가되어, Claude Desktop이 자체 제공하는 MCP 서버인지 구분할 수 있다. 이런 내장 서버 중 일부는 명령을 실행하거나 컴퓨터를 제어하므로, 훅에서 MCP 서버별로 권한이나 동작을 다르게 처리하려는 경우에 유용하다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337">Added `built_in` to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which run commands or control the computer</a> <span class="ref">(변경 기록 · 12/05 04:25)</span></p>
-</article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337">Added "Run in background" for a running skill in Desktop, cloud and Remote Control sessions, except on third-party providers; `background: false` in its frontmatter keeps it in the conversation</a> <span class="ref">(변경 기록 · 12/05 04:25)</span></h3>
-<p>Desktop, 클라우드, Remote Control 세션에서 실행 중인 스킬에 "백그라운드로 실행" 기능이 추가되었다(서드파티 제공자 세션은 제외). 스킬 frontmatter에 <code>background: false</code>를 지정하면 해당 스킬을 백그라운드로 보내지 않고 대화창에 그대로 유지할 수 있다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337">Added "Run in background" for a running skill in Desktop, cloud and Remote Control sessions, except on third-party providers; `background: false` in its frontmatter keeps it in the conversation</a> <span class="ref">(변경 기록 · 12/05 04:25)</span></p>
-</article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337">Improved plugins installed by `claude plugin install` in another terminal or by a SessionStart hook: an open session can now load them without `/reload-plugins`</a> <span class="ref">(변경 기록 · 12/05 04:25)</span></h3>
-<p>다른 터미널에서 <code>claude plugin install</code>로 설치했거나 <code>SessionStart</code> 훅으로 추가된 플러그인을, 이미 열려 있는 세션에서 <code>/reload-plugins</code> 없이도 바로 불러올 수 있게 되었다. 여러 터미널이나 세션을 동시에 쓰면서 플러그인을 설치할 때 번거로움이 줄어든다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337">Improved plugins installed by `claude plugin install` in another terminal or by a SessionStart hook: an open session can now load them without `/reload-plugins`</a> <span class="ref">(변경 기록 · 12/05 04:25)</span></p>
-</article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337">Changed `claude plugin configure`, `claude plugin install --config` and `/plugin install` to refuse options for a plugin that your organization blocks</a> <span class="ref">(변경 기록 · 12/05 04:25)</span></h3>
-<p><code>claude plugin configure</code>, <code>claude plugin install --config</code>, <code>/plugin install</code>이 조직에서 차단한 플러그인에 대한 옵션 지정을 거부하도록 바뀌었다. 조직 정책으로 특정 플러그인이 금지된 환경에서 설정 옵션으로 이를 우회하는 것을 막는다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337">Changed `claude plugin configure`, `claude plugin install --config` and `/plugin install` to refuse options for a plugin that your organization blocks</a> <span class="ref">(변경 기록 · 12/05 04:25)</span></p>
-</article>
+<p class="empty">오늘은 없음</p>
 </section>
 <section class="section"><h2>새 스킬</h2>
 <p class="empty">오늘은 없음</p>
@@ -174,7 +151,7 @@
 </main>
 
 <footer>
-  <p>생성 2026-12-05 11:40 KST</p>
+  <p>생성 2026-12-06 10:54 KST</p>
   <p><a href="https://github.com/Junroot/reddit-claude">Junroot/reddit-claude</a>가 하루 한 번 자동으로 만든다. 과거 브리프는 남기지 않고, 다시 싣지 않을 항목 목록만 남긴다.</p>
 </footer>
 
