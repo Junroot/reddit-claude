@@ -282,6 +282,36 @@
       "target_key": "cl_2.1.337_84",
       "title": "Changed `claude plugin configure`, `claude plugin install --config` and `/plugin install` to refuse options for a plugin that your organization blocks",
       "published_on": "2026-12-05"
+    },
+    {
+      "item_id": "cl_2.1.339_45",
+      "target_key": "cl_2.1.339_45",
+      "title": "Improved subagent launches: Claude is now less likely to pick a costlier model than your session's without being asked",
+      "published_on": "2026-12-08"
+    },
+    {
+      "item_id": "cl_2.1.339_49",
+      "target_key": "cl_2.1.339_49",
+      "title": "Improved recovery on Vertex and Foundry when a server error cuts off a response: `claude -p` and subagents now wait between retries and retry up to the retry limit",
+      "published_on": "2026-12-08"
+    },
+    {
+      "item_id": "cl_2.1.339_56",
+      "target_key": "cl_2.1.339_56",
+      "title": "Changed edits to a plugin loaded from a local marketplace folder to ask first in default and accept edits modes",
+      "published_on": "2026-12-08"
+    },
+    {
+      "item_id": "cl_2.1.339_57",
+      "target_key": "cl_2.1.339_57",
+      "title": "Changed `/plugin install <name>@<marketplace>` to install at user scope right away when you type it, instead of opening the details screen",
+      "published_on": "2026-12-08"
+    },
+    {
+      "item_id": "cl_2.1.339_6",
+      "target_key": "cl_2.1.339_6",
+      "title": "Added a warning about what will change for hooks that edit tool input after auto mode's built-in safety check ends, for sessions that connect to Anthropic directly or through a gateway",
+      "published_on": "2026-12-08"
     }
   ]
 }
