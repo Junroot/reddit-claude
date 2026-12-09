@@ -132,37 +132,37 @@
 
 <header>
   <h1>Claude Code 스킬·에이전트 브리프</h1>
-  <p class="asof">기준 시각 2026-12-08 15:52 KST</p>
+  <p class="asof">기준 시각 2026-12-09 14:00 KST</p>
 </header>
 
-<div class="banner"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 7건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 0건 수집</li><li>Hacker News 정상 — 11건 수집</li><li>원문 보강 정상 — 5건</li></ul></div>
+<div class="banner"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 7건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 0건 수집</li><li>Hacker News 정상 — 8건 수집</li><li>원문 보강 정상 — 6건</li></ul></div>
 
 <main>
 <section class="section"><h2>공식 변경</h2>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339">Added a warning about what will change for hooks that edit tool input after auto mode's built-in safety check ends, for sessions that connect to Anthropic directly or through a gateway</a> <span class="ref">(변경 기록 · 12/08 06:23)</span></h3>
-<p>Claude Code 문서에 auto 모드의 내장 안전 검사가 끝난 뒤 도구 입력을 수정하는 훅의 동작이 달라진다는 경고가 추가됐다. Anthropic에 직접 연결하거나 게이트웨이를 거쳐 연결하는 세션에 적용된다. 훅으로 도구 입력을 바꾸는 설정을 쓰고 있다면 동작 변화를 미리 확인해 둘 필요가 있다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340">Added warnings when a plugin that your organization set up can't be installed, and when `claude -p` can't save its transcript</a> <span class="ref">(변경 기록 · 12/09 07:05)</span></h3>
+<p>조직에서 설정한 플러그인이 설치되지 않거나 <code>claude -p</code>가 트랜스크립트를 저장하지 못할 때 Claude Code가 경고를 띄우도록 바뀌었다. 이전에는 조용히 넘어갔던 두 실패 상황을 바로 알아챌 수 있다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339">Added a warning about what will change for hooks that edit tool input after auto mode's built-in safety check ends, for sessions that connect to Anthropic directly or through a gateway</a> <span class="ref">(변경 기록 · 12/08 06:23)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340">Added warnings when a plugin that your organization set up can't be installed, and when `claude -p` can't save its transcript</a> <span class="ref">(변경 기록 · 12/09 07:05)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339">Improved subagent launches: Claude is now less likely to pick a costlier model than your session's without being asked</a> <span class="ref">(변경 기록 · 12/08 06:23)</span></h3>
-<p>서브에이전트를 실행할 때 요청하지 않았는데도 세션보다 비싼 모델을 고르던 문제가 개선되어, 이제는 그런 선택을 덜 하게 됐다. Explore·Plan·general-purpose 같은 내장 서브에이전트를 자주 쓰는 경우 모델 비용 예측이 더 안정적이 된다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340">Changed plugins from third-party marketplaces: most edits to a plugin's marketplace listing now reach you only with a new version or a reinstall</a> <span class="ref">(변경 기록 · 12/09 07:05)</span></h3>
+<p>서드파티 마켓플레이스에 올라온 플러그인 목록(이름, 설명 등)에 생긴 수정 사항 대부분이, 새 버전이 나오거나 재설치할 때가 아니면 더 이상 자동으로 반영되지 않도록 바뀌었다. 이미 설치해 둔 플러그인의 메타데이터가 마켓플레이스 쪽 변경으로 예고 없이 바뀌는 일이 줄어든다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339">Improved subagent launches: Claude is now less likely to pick a costlier model than your session's without being asked</a> <span class="ref">(변경 기록 · 12/08 06:23)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340">Changed plugins from third-party marketplaces: most edits to a plugin's marketplace listing now reach you only with a new version or a reinstall</a> <span class="ref">(변경 기록 · 12/09 07:05)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339">Improved recovery on Vertex and Foundry when a server error cuts off a response: `claude -p` and subagents now wait between retries and retry up to the retry limit</a> <span class="ref">(변경 기록 · 12/08 06:23)</span></h3>
-<p>Vertex AI나 Microsoft Foundry를 쓰는 세션에서 서버 오류로 응답이 끊기면, <code>claude -p</code>와 서브에이전트가 재시도 사이에 대기 시간을 두고 재시도 한도까지 다시 시도하도록 개선됐다. 해당 플랫폼에서 응답이 자주 끊기는 문제를 겪던 사용자에게 도움이 된다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340">Changed plugin downloads to fail when git can't apply an address rewrite (`insteadOf`) from your git template</a> <span class="ref">(변경 기록 · 12/09 07:05)</span></h3>
+<p>git 설정의 <code>insteadOf</code> 주소 치환 규칙을 적용할 수 없을 때, 플러그인 다운로드가 그대로 진행되지 않고 바로 실패하도록 바뀌었다. 사내 git 템플릿으로 저장소 주소를 재작성해 쓰는 환경에서 플러그인을 내려받을 때 해당한다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339">Improved recovery on Vertex and Foundry when a server error cuts off a response: `claude -p` and subagents now wait between retries and retry up to the retry limit</a> <span class="ref">(변경 기록 · 12/08 06:23)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340">Changed plugin downloads to fail when git can't apply an address rewrite (`insteadOf`) from your git template</a> <span class="ref">(변경 기록 · 12/09 07:05)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339">Changed edits to a plugin loaded from a local marketplace folder to ask first in default and accept edits modes</a> <span class="ref">(변경 기록 · 12/08 06:23)</span></h3>
-<p>로컬 마켓플레이스 폴더에서 불러온 플러그인을 편집할 때, 기본 모드와 수락-편집 모드 모두에서 이제 먼저 확인을 묻도록 바뀌었다. 로컬에서 플러그인을 직접 만들거나 수정하면서 작업하는 개발자에게 해당한다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340">Changed skills, commands, and agents from a project or plugin to not load if the frontmatter at the top of their file is over 64 KB; `/status` names the file</a> <span class="ref">(변경 기록 · 12/09 07:05)</span></h3>
+<p>프로젝트나 플러그인에 속한 스킬·커맨드·에이전트 파일의 맨 위 프런트매터가 64KB를 넘으면 그 파일을 로드하지 않도록 바뀌었다. 로드가 안 된 파일은 <code>/status</code>에서 이름을 확인할 수 있어, 프런트매터가 비대해져 조용히 무시되는 상황을 바로 찾아낼 수 있다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339">Changed edits to a plugin loaded from a local marketplace folder to ask first in default and accept edits modes</a> <span class="ref">(변경 기록 · 12/08 06:23)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340">Changed skills, commands, and agents from a project or plugin to not load if the frontmatter at the top of their file is over 64 KB; `/status` names the file</a> <span class="ref">(변경 기록 · 12/09 07:05)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339">Changed `/plugin install &lt;name&gt;@&lt;marketplace&gt;` to install at user scope right away when you type it, instead of opening the details screen</a> <span class="ref">(변경 기록 · 12/08 06:23)</span></h3>
-<p>마켓플레이스의 플러그인을 이름과 마켓플레이스를 붙여 설치 명령으로 입력하면, 이제 상세 화면을 열지 않고 곧바로 사용자 범위에 설치된다. 특정 플러그인을 빠르게 설치하려는 사용자에게 해당한다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340">Changed the "You should know" plugin to ask why you dismissed a note only about one time in five</a> <span class="ref">(변경 기록 · 12/09 07:05)</span></h3>
+<p>"You should know" 플러그인이 알림을 닫을 때 이유를 묻는 빈도를 매번에서 다섯 번에 한 번꼴로 줄였다. 알림을 닫을 때마다 이유를 입력해야 했던 번거로움이 줄어든다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339">Changed `/plugin install &lt;name&gt;@&lt;marketplace&gt;` to install at user scope right away when you type it, instead of opening the details screen</a> <span class="ref">(변경 기록 · 12/08 06:23)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340">Changed the "You should know" plugin to ask why you dismissed a note only about one time in five</a> <span class="ref">(변경 기록 · 12/09 07:05)</span></p>
 </article>
 </section>
 <section class="section"><h2>새 스킬</h2>
@@ -174,7 +174,7 @@
 </main>
 
 <footer>
-  <p>생성 2026-12-08 15:55 KST</p>
+  <p>생성 2026-12-09 14:02 KST</p>
   <p><a href="https://github.com/Junroot/reddit-claude">Junroot/reddit-claude</a>가 하루 한 번 자동으로 만든다. 과거 브리프는 남기지 않고, 다시 싣지 않을 항목 목록만 남긴다.</p>
 </footer>
 

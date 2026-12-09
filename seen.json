@@ -312,6 +312,36 @@
       "target_key": "cl_2.1.339_6",
       "title": "Added a warning about what will change for hooks that edit tool input after auto mode's built-in safety check ends, for sessions that connect to Anthropic directly or through a gateway",
       "published_on": "2026-12-08"
+    },
+    {
+      "item_id": "cl_2.1.340_2",
+      "target_key": "cl_2.1.340_2",
+      "title": "Added warnings when a plugin that your organization set up can't be installed, and when `claude -p` can't save its transcript",
+      "published_on": "2026-12-09"
+    },
+    {
+      "item_id": "cl_2.1.340_46",
+      "target_key": "cl_2.1.340_46",
+      "title": "Changed plugins from third-party marketplaces: most edits to a plugin's marketplace listing now reach you only with a new version or a reinstall",
+      "published_on": "2026-12-09"
+    },
+    {
+      "item_id": "cl_2.1.340_47",
+      "target_key": "cl_2.1.340_47",
+      "title": "Changed plugin downloads to fail when git can't apply an address rewrite (`insteadOf`) from your git template",
+      "published_on": "2026-12-09"
+    },
+    {
+      "item_id": "cl_2.1.340_48",
+      "target_key": "cl_2.1.340_48",
+      "title": "Changed skills, commands, and agents from a project or plugin to not load if the frontmatter at the top of their file is over 64 KB; `/status` names the file",
+      "published_on": "2026-12-09"
+    },
+    {
+      "item_id": "cl_2.1.340_50",
+      "target_key": "cl_2.1.340_50",
+      "title": "Changed the \"You should know\" plugin to ask why you dismissed a note only about one time in five",
+      "published_on": "2026-12-09"
     }
   ]
 }
