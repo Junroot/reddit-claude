@@ -342,6 +342,30 @@
       "target_key": "cl_2.1.340_50",
       "title": "Changed the \"You should know\" plugin to ask why you dismissed a note only about one time in five",
       "published_on": "2026-12-09"
+    },
+    {
+      "item_id": "cl_2.1.339_58",
+      "target_key": "cl_2.1.339_58",
+      "title": "Changed open sessions to load newly installed plugins on their own, instead of asking or waiting for `/reload-plugins`",
+      "published_on": "2026-12-10"
+    },
+    {
+      "item_id": "cl_2.1.339_60",
+      "target_key": "cl_2.1.339_60",
+      "title": "Changed how HTTP hooks are sent behind a company proxy with the Bash sandbox on; list each hook's host in `sandbox.network.allowedDomains`",
+      "published_on": "2026-12-10"
+    },
+    {
+      "item_id": "cl_2.1.341_41",
+      "target_key": "cl_2.1.341_41",
+      "title": "Improved how quickly plugins load when you have many, especially on Windows",
+      "published_on": "2026-12-10"
+    },
+    {
+      "item_id": "cl_2.1.341_56",
+      "target_key": "cl_2.1.341_56",
+      "title": "Changed the \"You should know\" plugin to show notes less often",
+      "published_on": "2026-12-10"
     }
   ]
 }
