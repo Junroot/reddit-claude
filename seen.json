@@ -366,6 +366,60 @@
       "target_key": "cl_2.1.341_56",
       "title": "Changed the \"You should know\" plugin to show notes less often",
       "published_on": "2026-12-10"
+    },
+    {
+      "item_id": "cl_2.1.345_56",
+      "target_key": "cl_2.1.345_56",
+      "title": "Improved costs behind an `ANTHROPIC_BASE_URL` proxy: status lines of subagents now use far fewer tokens",
+      "published_on": "2026-12-11"
+    },
+    {
+      "item_id": "cl_2.1.345_62",
+      "target_key": "cl_2.1.345_62",
+      "title": "Changed auto mode to ignore approvals from hooks of skills, commands and agents; hooks in your settings and plugins can still approve",
+      "published_on": "2026-12-11"
+    },
+    {
+      "item_id": "cl_2.1.345_7",
+      "target_key": "cl_2.1.345_7",
+      "title": "Added `model` and `context_window.context_window_size` to what tool, permission and Stop hooks receive",
+      "published_on": "2026-12-11"
+    },
+    {
+      "item_id": "cl_2.1.345_8",
+      "target_key": "cl_2.1.345_8",
+      "title": "Added to OpenTelemetry: `canonical_model`, which names a model the same way on every provider, each request's cost and context window size, and an event for plugins that don't load",
+      "published_on": "2026-12-11"
+    },
+    {
+      "item_id": "sk_AThevon/genjutsu",
+      "target_key": "athevon/genjutsu",
+      "title": "AThevon/genjutsu",
+      "published_on": "2026-12-11"
+    },
+    {
+      "item_id": "sk_Heyvhuang/coordinator",
+      "target_key": "heyvhuang/copybook-skills/standalone/coordinator",
+      "title": "Heyvhuang/coordinator",
+      "published_on": "2026-12-11"
+    },
+    {
+      "item_id": "sk_cocoindex-io/ccc",
+      "target_key": "cocoindex-io/cocoindex-code/skills/ccc",
+      "title": "cocoindex-io/ccc",
+      "published_on": "2026-12-11"
+    },
+    {
+      "item_id": "sk_postgres-ai/postgres-hacking",
+      "target_key": "postgres-ai/postgresai/skills/postgres-hacking",
+      "title": "postgres-ai/postgres-hacking",
+      "published_on": "2026-12-11"
+    },
+    {
+      "item_id": "sk_samvallad33/vestige-guardrails",
+      "target_key": "samvallad33/vestige/skills/vestige-guardrails",
+      "title": "samvallad33/vestige-guardrails",
+      "published_on": "2026-12-11"
     }
   ]
 }
