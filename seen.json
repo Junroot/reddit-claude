@@ -420,6 +420,60 @@
       "target_key": "samvallad33/vestige/skills/vestige-guardrails",
       "title": "samvallad33/vestige-guardrails",
       "published_on": "2026-12-11"
+    },
+    {
+      "item_id": "cl_2.1.346_1",
+      "target_key": "cl_2.1.346_1",
+      "title": "Added a warning to `claude plugin uninstall` and `/plugin` when a plugin's saved options or secrets may not have been deleted, with what to do next",
+      "published_on": "2026-12-12"
+    },
+    {
+      "item_id": "cl_2.1.346_53",
+      "target_key": "cl_2.1.346_53",
+      "title": "Changed auto mode to check Claude's edits to scripts that your `PreToolUse` and `PermissionRequest` hooks run",
+      "published_on": "2026-12-12"
+    },
+    {
+      "item_id": "cl_2.1.346_54",
+      "target_key": "cl_2.1.346_54",
+      "title": "Changed `claude -p` with text or JSON output to exit with status 1, not 0, when a skill or custom command can't build its prompt, such as when its shell command fails",
+      "published_on": "2026-12-12"
+    },
+    {
+      "item_id": "cl_2.1.346_59",
+      "target_key": "cl_2.1.346_59",
+      "title": "Changed `claude plugin validate` to report files in a plugin's `bin/` folder as a note, not a warning, so `--strict` no longer fails on them",
+      "published_on": "2026-12-12"
+    },
+    {
+      "item_id": "sk_DietrichGebert/ponytail",
+      "target_key": "dietrichgebert/ponytail",
+      "title": "DietrichGebert/ponytail",
+      "published_on": "2026-12-12"
+    },
+    {
+      "item_id": "sk_TestSprite/testsprite-verify",
+      "target_key": "testsprite/testsprite-cli/skills",
+      "title": "TestSprite/testsprite-verify",
+      "published_on": "2026-12-12"
+    },
+    {
+      "item_id": "sk_goodnight000/api-anything",
+      "target_key": "goodnight000/api-anything/skills/api-anything",
+      "title": "goodnight000/api-anything",
+      "published_on": "2026-12-12"
+    },
+    {
+      "item_id": "sk_mvanhorn/printing-press",
+      "target_key": "mvanhorn/cli-printing-press/skills/printing-press",
+      "title": "mvanhorn/printing-press",
+      "published_on": "2026-12-12"
+    },
+    {
+      "item_id": "sk_redhat-et/ripwire",
+      "target_key": "redhat-et/ripwire/skills",
+      "title": "redhat-et/ripwire",
+      "published_on": "2026-12-12"
     }
   ]
 }

@@ -132,64 +132,64 @@
 
 <header>
   <h1>Claude Code 스킬·에이전트 브리프</h1>
-  <p class="asof">기준 시각 2026-12-11 19:35 KST</p>
+  <p class="asof">기준 시각 2026-12-12 19:43 KST</p>
 </header>
 
-<div class="banner attention"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 4건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 12건 수집</li><li>Hacker News 정상 — 7건 수집</li><li><b>원문 보강 부분 실패</b> — 요청 12건 중 11건 성공</li><li><b>규약을 벗어난 원시 링크 1건</b></li></ul></div>
+<div class="banner attention"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 4건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 32건 수집</li><li>Hacker News 정상 — 11건 수집</li><li><b>원문 보강 부분 실패</b> — 요청 10건 중 9건 성공</li><li><b>규약을 벗어난 원시 링크 1건</b></li></ul></div>
 
 <main>
 <section class="section"><h2>공식 변경</h2>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345">Added `model` and `context_window.context_window_size` to what tool, permission and Stop hooks receive</a> <span class="ref">(변경 기록 · 12/11 07:04)</span></h3>
-<p>PreToolUse·PermissionRequest·Stop 등 훅이 받는 입력 JSON에 현재 사용 중인 <code>model</code>과 <code>context_window.context_window_size</code> 필드가 추가되었다.</p><p>훅 핸들러에서 모델 종류나 남은 컨텍스트 윈도우 크기에 따라 승인·차단 로직을 다르게 적용하려는 경우에 쓸 수 있다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Added a warning to `claude plugin uninstall` and `/plugin` when a plugin's saved options or secrets may not have been deleted, with what to do next</a> <span class="ref">(변경 기록 · 12/12 04:54)</span></h3>
+<p>플러그인을 <code>claude plugin uninstall</code>이나 <code>/plugin</code>으로 지울 때, 저장된 옵션이나 시크릿이 함께 삭제되지 않았을 수 있다는 경고와 다음에 할 일을 보여준다. 플러그인을 완전히 정리하면서 남은 설정이나 민감한 값을 놓치고 싶지 않을 때 유용하다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345">Added `model` and `context_window.context_window_size` to what tool, permission and Stop hooks receive</a> <span class="ref">(변경 기록 · 12/11 07:04)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Added a warning to `claude plugin uninstall` and `/plugin` when a plugin's saved options or secrets may not have been deleted, with what to do next</a> <span class="ref">(변경 기록 · 12/12 04:54)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345">Added to OpenTelemetry: `canonical_model`, which names a model the same way on every provider, each request's cost and context window size, and an event for plugins that don't load</a> <span class="ref">(변경 기록 · 12/11 07:04)</span></h3>
-<p>OpenTelemetry로 내보내는 지표에 공급자와 무관하게 모델을 같은 이름으로 표시하는 <code>canonical_model</code> 필드와 요청별 비용·컨텍스트 윈도우 크기가 추가되었고, 플러그인이 로드되지 않을 때 발생하는 이벤트도 새로 생겼다.</p><p>Claude Code 사용량과 비용을 OTel 파이프라인으로 모니터링하는 팀이나 플러그인 로드 실패를 감지하려는 경우에 활용할 수 있다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Changed auto mode to check Claude's edits to scripts that your `PreToolUse` and `PermissionRequest` hooks run</a> <span class="ref">(변경 기록 · 12/12 04:54)</span></h3>
+<p>auto 모드가 이제 <code>PreToolUse</code>와 <code>PermissionRequest</code> 훅이 실행하는 스크립트에 Claude가 가한 수정까지 검사한다. 이 두 훅으로 도구 호출을 자동 승인·차단하는 프로젝트에서, 훅 스크립트 자체가 조작되는 경로를 막아준다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345">Added to OpenTelemetry: `canonical_model`, which names a model the same way on every provider, each request's cost and context window size, and an event for plugins that don't load</a> <span class="ref">(변경 기록 · 12/11 07:04)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Changed auto mode to check Claude's edits to scripts that your `PreToolUse` and `PermissionRequest` hooks run</a> <span class="ref">(변경 기록 · 12/12 04:54)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345">Improved costs behind an `ANTHROPIC_BASE_URL` proxy: status lines of subagents now use far fewer tokens</a> <span class="ref">(변경 기록 · 12/11 07:04)</span></h3>
-<p><code>ANTHROPIC_BASE_URL</code>로 LLM 게이트웨이를 통해 Claude Code를 쓸 때, 서브에이전트가 상태줄을 생성하는 데 쓰던 토큰 소모가 크게 줄었다.</p><p>프록시 뒤에서 여러 세션의 서브에이전트를 자주 띄우는 환경에서 비용을 줄이는 변경이다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Changed `claude -p` with text or JSON output to exit with status 1, not 0, when a skill or custom command can't build its prompt, such as when its shell command fails</a> <span class="ref">(변경 기록 · 12/12 04:54)</span></h3>
+<p><code>claude -p</code>로 텍스트나 JSON 출력을 받을 때, 스킬이나 커스텀 커맨드가 셸 명령 실패 등으로 프롬프트를 만들지 못하면 이제 종료 코드가 0이 아닌 1로 바뀐다. CI나 스크립트에서 <code>claude -p</code> 호출 결과를 종료 코드로 판단하는 경우, 실패를 놓치지 않고 제대로 감지할 수 있다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345">Improved costs behind an `ANTHROPIC_BASE_URL` proxy: status lines of subagents now use far fewer tokens</a> <span class="ref">(변경 기록 · 12/11 07:04)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Changed `claude -p` with text or JSON output to exit with status 1, not 0, when a skill or custom command can't build its prompt, such as when its shell command fails</a> <span class="ref">(변경 기록 · 12/12 04:54)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345">Changed auto mode to ignore approvals from hooks of skills, commands and agents; hooks in your settings and plugins can still approve</a> <span class="ref">(변경 기록 · 12/11 07:04)</span></h3>
-<p>자동 승인 모드(auto mode)에서는 이제 스킬·커맨드·에이전트에 정의된 훅이 내리는 승인 결정을 무시하며, 사용자 설정이나 플러그인에 정의된 훅만 승인을 내릴 수 있다.</p><p>신뢰할 수 없는 스킬이 자신의 위험한 동작을 스스로 승인해 버리는 경로를 막는 변경이라, auto mode를 쓰는 프로젝트에서는 권한 설계를 다시 점검해 볼 만하다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Changed `claude plugin validate` to report files in a plugin's `bin/` folder as a note, not a warning, so `--strict` no longer fails on them</a> <span class="ref">(변경 기록 · 12/12 04:54)</span></h3>
+<p><code>claude plugin validate</code>가 플러그인의 <code>bin/</code> 폴더에 있는 파일을 경고가 아닌 참고 사항으로만 보고하도록 바뀌었다. 그 결과 <code>--strict</code> 옵션을 켜도 <code>bin/</code> 파일 때문에 검증이 실패하지 않으므로, 실행 파일을 포함한 플러그인을 만드는 사람에게 해당한다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345">Changed auto mode to ignore approvals from hooks of skills, commands and agents; hooks in your settings and plugins can still approve</a> <span class="ref">(변경 기록 · 12/11 07:04)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Changed `claude plugin validate` to report files in a plugin's `bin/` folder as a note, not a warning, so `--strict` no longer fails on them</a> <span class="ref">(변경 기록 · 12/12 04:54)</span></p>
 </article>
 </section>
 <section class="section"><h2>새 스킬</h2>
-<article class="entry"><h3><a href="https://github.com/cocoindex-io/cocoindex-code/tree/main/skills/ccc">cocoindex-io/ccc</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p><code>ccc</code>는 정확한 코드 문자열이 아니라 개념이나 동작을 설명하는 질의로 현재 코드베이스를 검색하는 CLI 스킬이며, 코드 변경 뒤 색인을 갱신하는 작업도 함께 담당한다.</p><p>파일 이름을 모른 채 특정 기능이나 동작이 구현된 위치를 찾아야 할 때, 수동 grep 대신 쓰기 좋다.</p>
-<div class="usage"><span class="label">설치·적용</span> <ul><li>프로젝트가 아직 초기화되지 않았다면 프로젝트 루트에서 <code>ccc init</code>을 실행한다.</li><li><code>ccc index</code>로 색인을 만들거나 갱신한다. 코드를 크게 바꾼 뒤에 다시 실행한다.</li><li><code>ccc search</code> 뒤에 찾고 싶은 개념을 적어 검색한다(예: <code>ccc search database connection pooling</code>). <code>--lang</code>으로 언어를, <code>--path</code>로 경로를 제한하고, <code>--offset</code>과 <code>--limit</code>으로 다음 페이지를 가져온다.</li></ul></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 cocoindex-io · 스타 3,009 · 셸 실행·네트워크 전송 있음 — ccc init·ccc index·ccc search 등 로컬 CLI 명령을 실행해 코드베이스를 색인화하고 검색한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/cocoindex-io/cocoindex-code/tree/main/skills/ccc">cocoindex-io/ccc</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 3,009</p>
+<article class="entry"><h3><a href="https://github.com/DietrichGebert/ponytail">DietrichGebert/ponytail</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>작업에 꼭 필요한 로직만 남기고 불필요한 복잡성을 걷어내도록 에이전트를 유도하는 스킬이다. 검증, 에러 처리, 보안, 접근성은 생략하지 않으면서 코드 양과 토큰 사용을 줄이는 것이 목표라, 새 기능 구현이나 리팩터링에서 과도한 보일러플레이트를 피하고 싶을 때 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 DietrichGebert · 스타 209,853 · 셸 실행·네트워크 전송 없음 (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/DietrichGebert/ponytail">DietrichGebert/ponytail</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 209,853</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/AThevon/genjutsu">AThevon/genjutsu</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>genjutsu는 Claude Code, Codex, Cursor, Gemini CLI 등에서 쓰는 세 스킬의 모음으로, <code>cast</code>는 인터페이스 하나의 모션을, <code>paint</code>는 제품 전체의 비주얼·디자인 시스템을, <code>bunshin</code>은 여러 에이전트로 이루어진 팀이 웹사이트 전체를 만드는 작업을 담당한다.</p><p>React·Vue·Svelte·Astro 같은 웹 스택과 Android(Jetpack Compose), SwiftUI를 다루며, UI에 모션을 더하거나 디자인 시스템을 새로 만들거나 사이트 전체를 구축해야 할 때 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> <ul><li><code>npx skills add https://genjutsu.athevon.dev -g</code>로 사용 중인 에이전트 전부에 전역 설치한다. 업데이트는 <code>npx skills update -g</code>.</li><li>Claude Code 플러그인으로 설치하려면 세션에서 <code>/plugin marketplace add AThevon/genjutsu</code> 다음 <code>/plugin install genjutsu</code>를 실행한다. Claude Code 2.1.275 이상이면 <code>/plugin install genjutsu --marketplace AThevon/genjutsu</code> 한 줄로 된다.</li><li>설치 후 작업을 설명하거나 <code>/genjutsu</code>로 스킬을 직접 호출한다.</li></ul></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 AThevon · 스타 983 · 셸 실행·네트워크 전송 있음 — 설치 시 npx로 외부 스크립트를 받아 실행하거나 Claude Code 플러그인 마켓플레이스에서 코드를 내려받아 실행한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/AThevon/genjutsu">AThevon/genjutsu</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 983</p>
+<article class="entry"><h3><a href="https://github.com/TestSprite/testsprite-cli/blob/main/skills/testsprite-verify.skill.md">TestSprite/testsprite-verify</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>기능이나 수정을 완료한 직후 TestSprite CLI로 실제 end-to-end 테스트를 돌려 결과를 확인하는 검증 루프 스킬이다. 유닛 테스트나 타입체크로는 잡지 못하는, 실제 사용자 흐름에서 생기는 문제를 잡을 때 쓴다. 배포된 URL이나 로컬에서 띄운 프런트엔드를 대상으로 하며, 문서·설정 전용 변경이거나 인증 정보가 없으면 건너뛴다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p>먼저 <code>testsprite --version</code>과 <code>testsprite auth status</code>로 CLI 설치와 인증 상태를 확인한다.</p><p>로컬에서만 도는 앱이라 프로젝트가 아직 없다면 다음 순서로 만든다.</p><ul><li><code>testsprite project create --type frontend --name "&lt;repo name&gt;"</code></li><li><code>testsprite project env create --name local --url http://localhost:&lt;port&gt;</code></li><li><code>testsprite plan "&lt;what you built&gt;" --diff --output json</code></li><li><code>testsprite apply --output json</code></li><li><code>testsprite run &lt;id&gt; &lt;id&gt; --env local --output json</code></li></ul></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 TestSprite · 스타 5,264 · 셸 실행·네트워크 전송 있음 — SKILL.md 지시에 따라 testsprite CLI로 셸에서 테스트를 실행하고, 로컬 환경을 테스트 러너로 터널링해 외부와 연결한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/TestSprite/testsprite-cli/blob/main/skills/testsprite-verify.skill.md">TestSprite/testsprite-verify</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 5,264</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/samvallad33/vestige/tree/main/skills/vestige-guardrails">samvallad33/vestige-guardrails</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>vestige-guardrails는 로컬에서 Rust로 구현한 102개 규칙으로 <code>git reset --hard</code>, <code>terraform destroy</code> 같은 파괴적 셸 명령을 PreToolUse 단계에서 차단하고, 차단 기록을 BLAKE3 원장에 남기며, 프로젝트 규칙을 세션 간에 저장해 두는 스킬이다.</p><p>Vestige가 적용된 저장소에서 작업하며 위험한 명령이 왜 막혔는지 확인하거나, 우회하지 않고 정책에 맞는 명령으로 바꿔야 할 때 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> <ul><li><code>npx @vestige/init</code>으로 초기 설정을 한다.</li><li>다른 에이전트에도 함께 쓰려면 <code>npx skills add samvallad33/vestige</code>로 설치한다.</li></ul></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 samvallad33 · 스타 666 · 셸 실행·네트워크 전송 있음 — 설치 명령이 npx로 외부 패키지를 내려받아 실행하며, 스킬 자체도 PreToolUse 훅으로 셸 명령을 가로채 차단·승인하는 동작을 한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/samvallad33/vestige/tree/main/skills/vestige-guardrails">samvallad33/vestige-guardrails</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 666</p>
+<article class="entry"><h3><a href="https://github.com/mvanhorn/cli-printing-press/tree/main/skills/printing-press">mvanhorn/printing-press</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>OpenAPI, HAR, Postman 스펙을 가지고 리서치부터 생성, 빌드, 검증까지 이어지는 루프를 거쳐 바로 쓸 수 있는 Go CLI나 MCP 서버를 만들어 주는 스킬이다. 새로운 API 연동, 커넥터, CLI 래퍼를 처음부터 만들어야 할 때 쓴다. API 키나 토큰 같은 민감한 값이 소스나 산출물에 남지 않도록 보호하는 절차도 포함되어 있다.</p>
+<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 mvanhorn · 스타 5,103 · 셸 실행·네트워크 전송 있음 — SKILL.md가 Bash로 Go 빌드 도구를 실행하고 WebFetch/WebSearch로 API 문서를 외부에서 가져오도록 지시한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/mvanhorn/cli-printing-press/tree/main/skills/printing-press">mvanhorn/printing-press</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 5,103</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/Heyvhuang/copybook-skills/tree/main/standalone/coordinator">Heyvhuang/coordinator</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>coordinator는 Claude Code와 Codex 에이전트 여러 개를 밤새 돌려, 작업을 레인별로 나눠 워커 하나와 브랜치 하나씩 맡기고 사용자가 판단해야 할 결정만 모아 보여주는 플러그인이다.</p><p>README는 이 플러그인이 더 큰 Copybook 모음(135개 팁)의 일부라고 설명하며, 여러 작업을 동시에 병렬로 맡기고 결과만 검토하고 싶을 때 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> <ul><li><code>/plugin marketplace add Heyvhuang/copybook-skills</code></li><li><code>/plugin install coordinator@copybook</code></li><li>워커가 전체 권한(full access)으로 실행되므로, 첫 실행 전에 플러그인에 포함된 README를 읽어야 한다.</li></ul></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 Heyvhuang · 스타 155 · 셸 실행·네트워크 전송 있음 — 플러그인에 스크립트가 포함되어 있고, README에 워커들이 "full access"로 실행된다고 적혀 있어 실행 권한이 넓게 부여된다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/Heyvhuang/copybook-skills/tree/main/standalone/coordinator">Heyvhuang/coordinator</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 155</p>
+<article class="entry"><h3><a href="https://github.com/goodnight000/api-anything/tree/main/skills/api-anything">goodnight000/api-anything</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>웹사이트를 브라우저로 조작하는 대신 사이트 자체의 데이터 요청을 직접 호출해 JSON으로 받아오는 스킬이다. 다른 사람이 이미 등록해 둔 공유 카탈로그의 동작을 쓰거나, 없으면 한 번의 호출로 새로 학습한다. 특정 사이트의 평점이나 정보를 가져오거나, 사이트를 API처럼 쓰고 싶을 때 적합하다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p>MCP 서버가 연결되어 있으면 그 도구를 쓰고, 아니면 <code>npx -y api-anything</code> CLI를 쓴다. <code>search</code>, <code>ops</code>, <code>call</code>, <code>learn</code> 명령과 <code>api-anything &lt;command&gt; --help</code>로 나머지를 확인한다.</p></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 goodnight000 · 스타 4,415 · 셸 실행·네트워크 전송 있음 — skill_md 지시대로 대상 웹사이트에 직접 데이터 요청을 보내고, 로그인이 필요하면 이 머신에 세션과 쿠키를 저장한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/goodnight000/api-anything/tree/main/skills/api-anything">goodnight000/api-anything</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 4,415</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/postgres-ai/postgresai/tree/main/skills/postgres-hacking">postgres-ai/postgres-hacking</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>postgres-hacking은 PostgreSQL 코어를 master와 안정 브랜치별로 Meson이나 autotools로 어설션을 켜 빌드하고, regress·isolation·TAP 테스트와 injection point로 버그를 재현·검증하며, pgindent로 커미터용 패치를 만들고 pgsql-hackers 메일링리스트 관례를 따르는 작업을 다룬다.</p><p>PostgreSQL 패치를 리뷰하거나 작성하거나, 코어 어설션 실패를 디버깅하거나, 어느 안정 브랜치가 영향받는지 확인해야 할 때 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> <ul><li>공식 PostgreSQL 저장소를 받아 <code>master</code>나 <code>REL_XX_STABLE</code>로 깨끗한 워크트리를 만들고 기준 커밋 SHA를 기록한다.</li><li>Meson이나 autotools로 어설션(<code>-Dcassert=true</code> 또는 <code>--enable-cassert</code>)을 켜서 빌드한다.</li><li>문제를 최소 SQL 스크립트나 isolation spec, TAP 테스트로 줄이고 깨끗한 디스포저블 클러스터에서 재현한다.</li><li>같은 재현 스크립트를 패치 전 부모 커밋과 관련 안정 브랜치에서도 돌려 회귀인지 기존 버그인지 구분한다.</li><li>최소한의 수정과 red-to-green 테스트를 작성하고 <code>pgindent</code>와 스타일 검사를 돌린 뒤 관련 테스트 스위트를 실행한다.</li><li>메일링리스트와 CommitFest에서 중복 여부를 확인하고 <code>git am</code> 적용이 되는지 확인한 뒤 평문으로 리뷰나 제출 글을 작성한다.</li></ul></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 postgres-ai · 스타 148 · 셸 실행·네트워크 전송 있음 — 빌드·테스트·패치 작성 과정에서 git, Meson/autotools, pgindent 같은 셸 명령을 실행하며, 보안성 버그는 공개 메일링리스트 대신 security@postgresql.org로 비공개 전송하라고 안내한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/postgres-ai/postgresai/tree/main/skills/postgres-hacking">postgres-ai/postgres-hacking</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 148</p>
+<article class="entry"><h3><a href="https://github.com/redhat-et/ripwire/tree/main/skills">redhat-et/ripwire</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p class="empty">요약을 만들지 못했다.</p>
+<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 redhat-et · 스타 2,607 · 셸 실행·네트워크 전송 확인 못 함 (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/redhat-et/ripwire/tree/main/skills">redhat-et/ripwire</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 2,607</p>
 </article>
 </section>
 <section class="section"><h2>커뮤니티 논의</h2>
@@ -198,7 +198,7 @@
 </main>
 
 <footer>
-  <p>생성 2026-12-11 19:39 KST</p>
+  <p>생성 2026-12-12 19:47 KST</p>
   <p><a href="https://github.com/Junroot/reddit-claude">Junroot/reddit-claude</a>가 하루 한 번 자동으로 만든다. 과거 브리프는 남기지 않고, 다시 싣지 않을 항목 목록만 남긴다.</p>
 </footer>
 
