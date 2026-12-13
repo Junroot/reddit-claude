@@ -474,6 +474,36 @@
       "target_key": "redhat-et/ripwire/skills",
       "title": "redhat-et/ripwire",
       "published_on": "2026-12-12"
+    },
+    {
+      "item_id": "sk_Nimbleway/web-router",
+      "target_key": "nimbleway/webrouter/skills/web-router",
+      "title": "Nimbleway/web-router",
+      "published_on": "2026-12-13"
+    },
+    {
+      "item_id": "sk_TencentEdgeOne/edgeone-makers-tools",
+      "target_key": "tencentedgeone/edgeone-makers-tools",
+      "title": "TencentEdgeOne/edgeone-makers-tools",
+      "published_on": "2026-12-13"
+    },
+    {
+      "item_id": "sk_caru-ini/stack-diagram",
+      "target_key": "caru-ini/stack-diagram",
+      "title": "caru-ini/stack-diagram",
+      "published_on": "2026-12-13"
+    },
+    {
+      "item_id": "sk_komako-workshop/stringers",
+      "target_key": "komako-workshop/stringers/skills/stringers",
+      "title": "komako-workshop/stringers",
+      "published_on": "2026-12-13"
+    },
+    {
+      "item_id": "sk_openqodex/openqodex",
+      "target_key": "openqodex/openqodex/skills/openqodex",
+      "title": "openqodex/openqodex",
+      "published_on": "2026-12-13"
     }
   ]
 }

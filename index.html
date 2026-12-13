@@ -132,64 +132,45 @@
 
 <header>
   <h1>Claude Code 스킬·에이전트 브리프</h1>
-  <p class="asof">기준 시각 2026-12-12 19:43 KST</p>
+  <p class="asof">기준 시각 2026-12-13 17:52 KST</p>
 </header>
 
-<div class="banner attention"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 4건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 32건 수집</li><li>Hacker News 정상 — 11건 수집</li><li><b>원문 보강 부분 실패</b> — 요청 10건 중 9건 성공</li><li><b>규약을 벗어난 원시 링크 1건</b></li></ul></div>
+<div class="banner"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 0건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 36건 수집</li><li>Hacker News 정상 — 17건 수집</li><li>원문 보강 정상 — 5건</li></ul></div>
 
 <main>
 <section class="section"><h2>공식 변경</h2>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Added a warning to `claude plugin uninstall` and `/plugin` when a plugin's saved options or secrets may not have been deleted, with what to do next</a> <span class="ref">(변경 기록 · 12/12 04:54)</span></h3>
-<p>플러그인을 <code>claude plugin uninstall</code>이나 <code>/plugin</code>으로 지울 때, 저장된 옵션이나 시크릿이 함께 삭제되지 않았을 수 있다는 경고와 다음에 할 일을 보여준다. 플러그인을 완전히 정리하면서 남은 설정이나 민감한 값을 놓치고 싶지 않을 때 유용하다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Added a warning to `claude plugin uninstall` and `/plugin` when a plugin's saved options or secrets may not have been deleted, with what to do next</a> <span class="ref">(변경 기록 · 12/12 04:54)</span></p>
-</article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Changed auto mode to check Claude's edits to scripts that your `PreToolUse` and `PermissionRequest` hooks run</a> <span class="ref">(변경 기록 · 12/12 04:54)</span></h3>
-<p>auto 모드가 이제 <code>PreToolUse</code>와 <code>PermissionRequest</code> 훅이 실행하는 스크립트에 Claude가 가한 수정까지 검사한다. 이 두 훅으로 도구 호출을 자동 승인·차단하는 프로젝트에서, 훅 스크립트 자체가 조작되는 경로를 막아준다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Changed auto mode to check Claude's edits to scripts that your `PreToolUse` and `PermissionRequest` hooks run</a> <span class="ref">(변경 기록 · 12/12 04:54)</span></p>
-</article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Changed `claude -p` with text or JSON output to exit with status 1, not 0, when a skill or custom command can't build its prompt, such as when its shell command fails</a> <span class="ref">(변경 기록 · 12/12 04:54)</span></h3>
-<p><code>claude -p</code>로 텍스트나 JSON 출력을 받을 때, 스킬이나 커스텀 커맨드가 셸 명령 실패 등으로 프롬프트를 만들지 못하면 이제 종료 코드가 0이 아닌 1로 바뀐다. CI나 스크립트에서 <code>claude -p</code> 호출 결과를 종료 코드로 판단하는 경우, 실패를 놓치지 않고 제대로 감지할 수 있다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Changed `claude -p` with text or JSON output to exit with status 1, not 0, when a skill or custom command can't build its prompt, such as when its shell command fails</a> <span class="ref">(변경 기록 · 12/12 04:54)</span></p>
-</article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Changed `claude plugin validate` to report files in a plugin's `bin/` folder as a note, not a warning, so `--strict` no longer fails on them</a> <span class="ref">(변경 기록 · 12/12 04:54)</span></h3>
-<p><code>claude plugin validate</code>가 플러그인의 <code>bin/</code> 폴더에 있는 파일을 경고가 아닌 참고 사항으로만 보고하도록 바뀌었다. 그 결과 <code>--strict</code> 옵션을 켜도 <code>bin/</code> 파일 때문에 검증이 실패하지 않으므로, 실행 파일을 포함한 플러그인을 만드는 사람에게 해당한다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Changed `claude plugin validate` to report files in a plugin's `bin/` folder as a note, not a warning, so `--strict` no longer fails on them</a> <span class="ref">(변경 기록 · 12/12 04:54)</span></p>
-</article>
+<p class="empty">오늘은 없음</p>
 </section>
 <section class="section"><h2>새 스킬</h2>
-<article class="entry"><h3><a href="https://github.com/DietrichGebert/ponytail">DietrichGebert/ponytail</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>작업에 꼭 필요한 로직만 남기고 불필요한 복잡성을 걷어내도록 에이전트를 유도하는 스킬이다. 검증, 에러 처리, 보안, 접근성은 생략하지 않으면서 코드 양과 토큰 사용을 줄이는 것이 목표라, 새 기능 구현이나 리팩터링에서 과도한 보일러플레이트를 피하고 싶을 때 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 DietrichGebert · 스타 209,853 · 셸 실행·네트워크 전송 없음 (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/DietrichGebert/ponytail">DietrichGebert/ponytail</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 209,853</p>
+<article class="entry"><h3><a href="https://github.com/caru-ini/stack-diagram">caru-ini/stack-diagram</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>스택을 한 문장으로 설명하면 공식 브랜드 로고를 사용한 아키텍처 다이어그램을 라이트/다크 테마로 생성해 주는 스킬이다. 결과물은 폰트와 로고가 인라인된 단일 HTML 파일이라 네트워크 없이도 어디서나 렌더링되고, 같은 파일에서 PNG와 React 컴포넌트도 함께 만들어진다. 다이어그램을 그린 뒤에는 공개 갤러리에 올릴지 한 번만 물어보고, 동의한 경우에만 게시한다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p><code>npx skills add caru-ini/stack-diagram</code> 명령으로 설치한다.</p><p>Claude 앱에서는 Releases에서 받은 <code>stack-diagram.zip</code>을 스킬로 업로드한다.</p></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 caru-ini · 스타 3,231 · 셸 실행·네트워크 전송 있음 — 다이어그램을 그린 뒤 공개 갤러리(stacks.caru.moe)에 올릴지 한 번 제안하며, 사용자가 동의해야만 라이트/다크 PNG와 제목·스택 정보·표시 이름을 외부로 전송한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/caru-ini/stack-diagram">caru-ini/stack-diagram</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 3,231</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/TestSprite/testsprite-cli/blob/main/skills/testsprite-verify.skill.md">TestSprite/testsprite-verify</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>기능이나 수정을 완료한 직후 TestSprite CLI로 실제 end-to-end 테스트를 돌려 결과를 확인하는 검증 루프 스킬이다. 유닛 테스트나 타입체크로는 잡지 못하는, 실제 사용자 흐름에서 생기는 문제를 잡을 때 쓴다. 배포된 URL이나 로컬에서 띄운 프런트엔드를 대상으로 하며, 문서·설정 전용 변경이거나 인증 정보가 없으면 건너뛴다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p>먼저 <code>testsprite --version</code>과 <code>testsprite auth status</code>로 CLI 설치와 인증 상태를 확인한다.</p><p>로컬에서만 도는 앱이라 프로젝트가 아직 없다면 다음 순서로 만든다.</p><ul><li><code>testsprite project create --type frontend --name "&lt;repo name&gt;"</code></li><li><code>testsprite project env create --name local --url http://localhost:&lt;port&gt;</code></li><li><code>testsprite plan "&lt;what you built&gt;" --diff --output json</code></li><li><code>testsprite apply --output json</code></li><li><code>testsprite run &lt;id&gt; &lt;id&gt; --env local --output json</code></li></ul></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 TestSprite · 스타 5,264 · 셸 실행·네트워크 전송 있음 — SKILL.md 지시에 따라 testsprite CLI로 셸에서 테스트를 실행하고, 로컬 환경을 테스트 러너로 터널링해 외부와 연결한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/TestSprite/testsprite-cli/blob/main/skills/testsprite-verify.skill.md">TestSprite/testsprite-verify</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 5,264</p>
+<article class="entry"><h3><a href="https://github.com/TencentEdgeOne/edgeone-makers-tools">TencentEdgeOne/edgeone-makers-tools</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>EdgeOne Makers 플랫폼에서 풀스택 앱을 만들고 배포하도록 돕는 라우터형 스킬로, 프레임워크 어댑터·엣지/클라우드 함수·스토리지·미들웨어·CLI·에이전트 개발 등 참고 문서를 작업 내용에 맞춰 자동으로 불러온다. Next.js, Go, Python 등으로 API나 AI 에이전트를 만들고 EdgeOne에 배포하거나, 기존 에이전트 프로젝트를 EdgeOne Makers로 옮길 때 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p><code>npx skills add TencentEdgeOne/edgeone-makers-tools</code> 명령으로 <code>edgeone-makers-tools</code> 스킬 하나를 에이전트의 스킬 디렉터리(예: <code>.claude/skills/edgeone-makers-tools/</code>)에 설치한다.</p></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 TencentEdgeOne · 스타 1,839 · 셸 실행·네트워크 전송 있음 — 설치 명령이 셸에서 패키지를 내려받아 실행하며, 스킬 자체도 EdgeOne으로 프로젝트를 배포하거나 클라우드·엣지 함수를 호출하는 등 외부 네트워크 동작을 수행한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/TencentEdgeOne/edgeone-makers-tools">TencentEdgeOne/edgeone-makers-tools</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 1,839</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/mvanhorn/cli-printing-press/tree/main/skills/printing-press">mvanhorn/printing-press</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>OpenAPI, HAR, Postman 스펙을 가지고 리서치부터 생성, 빌드, 검증까지 이어지는 루프를 거쳐 바로 쓸 수 있는 Go CLI나 MCP 서버를 만들어 주는 스킬이다. 새로운 API 연동, 커넥터, CLI 래퍼를 처음부터 만들어야 할 때 쓴다. API 키나 토큰 같은 민감한 값이 소스나 산출물에 남지 않도록 보호하는 절차도 포함되어 있다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 mvanhorn · 스타 5,103 · 셸 실행·네트워크 전송 있음 — SKILL.md가 Bash로 Go 빌드 도구를 실행하고 WebFetch/WebSearch로 API 문서를 외부에서 가져오도록 지시한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/mvanhorn/cli-printing-press/tree/main/skills/printing-press">mvanhorn/printing-press</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 5,103</p>
+<article class="entry"><h3><a href="https://github.com/openqodex/openqodex/tree/main/skills/openqodex">openqodex/openqodex</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>git push 전에 변경분에 맞는 보안·시크릿·의존성·린트 스캐너(gitleaks, semgrep, bandit 등)를 돌리고, 모든 스캐너 결과와 변경된 모든 줄을 받은 별도의 리뷰어(다른 Claude Code/Codex 프로세스나 직접 설정한 모델)가 다시 검토해 짧은 리포트를 출력하는 스킬이다. push가 막히거나 경고를 받았을 때, 또는 코드 리뷰·보안 스캔을 요청받았을 때 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p>push 전에 저장소에서 다음을 실행한다.</p><ul><li><code>npx -y openqodex@0.29.3 review</code></li><li>저장소 전체를 검사하려면 <code>npx -y openqodex@0.29.3 review --all</code></li></ul><p><code>~/.openqodex/bin/openqodex</code>가 없다면 먼저 <code>npx -y openqodex@0.29.3 init --yes --agent &lt;host&gt;</code>를 한 번 실행한다.</p></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 openqodex · 스타 1,633 · 셸 실행·네트워크 전송 있음 — 리뷰어가 로그인된 Claude Code/Codex 모델이나 프로젝트에 설정한 다른 제공자에게 코드를 보낼 수 있고, osv-scanner는 의존성 이름과 버전을 osv.dev로 전송하며 semgrep 등은 온라인에서 규칙을 내려받는다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/openqodex/openqodex/tree/main/skills/openqodex">openqodex/openqodex</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 1,633</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/goodnight000/api-anything/tree/main/skills/api-anything">goodnight000/api-anything</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>웹사이트를 브라우저로 조작하는 대신 사이트 자체의 데이터 요청을 직접 호출해 JSON으로 받아오는 스킬이다. 다른 사람이 이미 등록해 둔 공유 카탈로그의 동작을 쓰거나, 없으면 한 번의 호출로 새로 학습한다. 특정 사이트의 평점이나 정보를 가져오거나, 사이트를 API처럼 쓰고 싶을 때 적합하다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p>MCP 서버가 연결되어 있으면 그 도구를 쓰고, 아니면 <code>npx -y api-anything</code> CLI를 쓴다. <code>search</code>, <code>ops</code>, <code>call</code>, <code>learn</code> 명령과 <code>api-anything &lt;command&gt; --help</code>로 나머지를 확인한다.</p></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 goodnight000 · 스타 4,415 · 셸 실행·네트워크 전송 있음 — skill_md 지시대로 대상 웹사이트에 직접 데이터 요청을 보내고, 로그인이 필요하면 이 머신에 세션과 쿠키를 저장한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/goodnight000/api-anything/tree/main/skills/api-anything">goodnight000/api-anything</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 4,415</p>
+<article class="entry"><h3><a href="https://github.com/Nimbleway/webrouter/tree/main/skills/web-router">Nimbleway/web-router</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>MCP 도구로 웹을 검색·추출·리서치·브라우징하는 스킬로, 키 없이 쓸 수 있는 <code>search</code>/<code>extract</code>부터 시작해 필요할 때만 유료 리서치나 브라우저 조작으로 단계를 올린다. 실시간 웹 데이터, 벤더의 구조화된 레코드, 다단계 리서치나 폼 조작이 필요한 작업에 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p>MCP 서버가 아직 연결되어 있지 않다면 다음 명령으로 추가한다.</p><p><code>claude mcp add --scope user web-router -- uvx --python "&gt;=3.11" --from "webrouter[mcp]" web-router-mcp</code></p><p>이후 새 세션을 시작한다.</p></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 Nimbleway · 스타 1,445 · 셸 실행·네트워크 전송 있음 — search/extract는 키 없이 외부 웹을 조회하고, answer·research·browse 등 상위 단계는 과금되며 사용자의 키로 벤더 API나 클라우드 브라우저 세션에 데이터를 보낸다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/Nimbleway/webrouter/tree/main/skills/web-router">Nimbleway/web-router</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 1,445</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/redhat-et/ripwire/tree/main/skills">redhat-et/ripwire</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p class="empty">요약을 만들지 못했다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 redhat-et · 스타 2,607 · 셸 실행·네트워크 전송 확인 못 함 (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/redhat-et/ripwire/tree/main/skills">redhat-et/ripwire</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 2,607</p>
+<article class="entry"><h3><a href="https://github.com/komako-workshop/stringers/tree/main/skills/stringers">komako-workshop/stringers</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>인디 모바일 앱 개발자를 위한 도구 모음으로, UI 스타일·모션·온보딩/페이월·광고·ASO·시장 인텔리전스·앱스토어 제출 프리플라이트 7개 트랙을 로그인 없이 바로 쓸 수 있다. UI를 새로 만들거나 다듬을 때, 페이월·온보딩을 설계할 때, 경쟁사 수익을 조사할 때, 또는 심사 반려 메시지를 받았을 때 해당 트랙만 불러와 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p>시장 조사 등 일부 트랙은 로그인 없이 체험판으로 바로 동작하며, 무료 <code>STRINGERS_API_KEY</code>를 <code>~/.config/stringers/key</code>에 저장하면 모든 도구와 더 높은 일일 한도를 쓸 수 있다.</p><p>앱스토어 제출 전에는 읽기 전용 <code>stringer-preflight</code> 스캐너를 먼저 실행한다.</p></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 komako-workshop · 스타 1,071 · 셸 실행·네트워크 전송 있음 — 시장·ASO·광고 트랙은 stringers.io의 라이브 API를 호출하고, 더 높은 한도를 쓰려면 API 키를 로컬에 저장하며, 제출 전 점검은 로컬 스캐너를 실행한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/komako-workshop/stringers/tree/main/skills/stringers">komako-workshop/stringers</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 1,071</p>
 </article>
 </section>
 <section class="section"><h2>커뮤니티 논의</h2>
@@ -198,7 +179,7 @@
 </main>
 
 <footer>
-  <p>생성 2026-12-12 19:47 KST</p>
+  <p>생성 2026-12-13 17:56 KST</p>
   <p><a href="https://github.com/Junroot/reddit-claude">Junroot/reddit-claude</a>가 하루 한 번 자동으로 만든다. 과거 브리프는 남기지 않고, 다시 싣지 않을 항목 목록만 남긴다.</p>
 </footer>
 
