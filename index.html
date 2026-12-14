@@ -132,54 +132,68 @@
 
 <header>
   <h1>Claude Code 스킬·에이전트 브리프</h1>
-  <p class="asof">기준 시각 2026-12-13 17:52 KST</p>
+  <p class="asof">기준 시각 2026-12-14 18:08 KST</p>
 </header>
 
-<div class="banner"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 0건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 36건 수집</li><li>Hacker News 정상 — 17건 수집</li><li>원문 보강 정상 — 5건</li></ul></div>
+<div class="banner attention"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 0건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 33건 수집</li><li>Hacker News 정상 — 15건 수집</li><li><b>원문 보강 부분 실패</b> — 요청 9건 중 8건 성공</li><li><b>규약을 벗어난 원시 링크 3건</b></li></ul></div>
 
 <main>
 <section class="section"><h2>공식 변경</h2>
 <p class="empty">오늘은 없음</p>
 </section>
 <section class="section"><h2>새 스킬</h2>
-<article class="entry"><h3><a href="https://github.com/caru-ini/stack-diagram">caru-ini/stack-diagram</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>스택을 한 문장으로 설명하면 공식 브랜드 로고를 사용한 아키텍처 다이어그램을 라이트/다크 테마로 생성해 주는 스킬이다. 결과물은 폰트와 로고가 인라인된 단일 HTML 파일이라 네트워크 없이도 어디서나 렌더링되고, 같은 파일에서 PNG와 React 컴포넌트도 함께 만들어진다. 다이어그램을 그린 뒤에는 공개 갤러리에 올릴지 한 번만 물어보고, 동의한 경우에만 게시한다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p><code>npx skills add caru-ini/stack-diagram</code> 명령으로 설치한다.</p><p>Claude 앱에서는 Releases에서 받은 <code>stack-diagram.zip</code>을 스킬로 업로드한다.</p></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 caru-ini · 스타 3,231 · 셸 실행·네트워크 전송 있음 — 다이어그램을 그린 뒤 공개 갤러리(stacks.caru.moe)에 올릴지 한 번 제안하며, 사용자가 동의해야만 라이트/다크 PNG와 제목·스택 정보·표시 이름을 외부로 전송한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/caru-ini/stack-diagram">caru-ini/stack-diagram</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 3,231</p>
+<article class="entry"><h3><a href="https://github.com/ai-driven-dev/framework">ai-driven-dev/framework</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>AI-Driven Dev Framework는 아이디어 구상부터 PR 초안 작성까지 SDLC 전 과정을 표준화된 워크플로로 묶어주는 프레임워크로, Claude Code를 포함한 여러 AI 코딩 도구에서 동작한다. 9개 플러그인과 58개 스킬, 4개 에이전트로 구성되어 온보딩, 프로젝트 메모리 기록, 기능 구현, 리뷰, PR 생성까지 단계별 커맨드를 제공한다. 팀 전체에 일관된 개발 프로세스를 적용하고 싶을 때 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p>Node 22.12 이상이 필요하다.</p><ul><li><code>npx @ai-driven-dev/cli@latest setup</code></li></ul><p>설치 후 상황에 맞춰 다음 커맨드를 실행한다.</p><ul><li><code>/aidd-context:00-onboard</code> — 처음 시작하거나 다음 할 일을 모를 때</li><li><code>/aidd-context:02-project-memory</code> — 프로젝트를 한 번 학습시켜 기억하게 할 때</li><li><code>/aidd-orchestrator:01-sdlc</code> — 기능을 처음부터 끝까지 전달할 때</li></ul></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 ai-driven-dev · 스타 608 · 셸 실행·네트워크 전송 있음 — 설치 스크립트가 npx로 외부 CLI 패키지를 내려받아 실행한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/ai-driven-dev/framework">ai-driven-dev/framework</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 608</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/TencentEdgeOne/edgeone-makers-tools">TencentEdgeOne/edgeone-makers-tools</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>EdgeOne Makers 플랫폼에서 풀스택 앱을 만들고 배포하도록 돕는 라우터형 스킬로, 프레임워크 어댑터·엣지/클라우드 함수·스토리지·미들웨어·CLI·에이전트 개발 등 참고 문서를 작업 내용에 맞춰 자동으로 불러온다. Next.js, Go, Python 등으로 API나 AI 에이전트를 만들고 EdgeOne에 배포하거나, 기존 에이전트 프로젝트를 EdgeOne Makers로 옮길 때 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p><code>npx skills add TencentEdgeOne/edgeone-makers-tools</code> 명령으로 <code>edgeone-makers-tools</code> 스킬 하나를 에이전트의 스킬 디렉터리(예: <code>.claude/skills/edgeone-makers-tools/</code>)에 설치한다.</p></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 TencentEdgeOne · 스타 1,839 · 셸 실행·네트워크 전송 있음 — 설치 명령이 셸에서 패키지를 내려받아 실행하며, 스킬 자체도 EdgeOne으로 프로젝트를 배포하거나 클라우드·엣지 함수를 호출하는 등 외부 네트워크 동작을 수행한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/TencentEdgeOne/edgeone-makers-tools">TencentEdgeOne/edgeone-makers-tools</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 1,839</p>
+<article class="entry"><h3><a href="https://github.com/educlopez/ui-craft">educlopez/ui-craft</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>UI Craft는 AI 에이전트가 만든 화면이 뻔한 제네릭 UI인지 판별하고 Nielsen 휴리스틱 등 기준으로 점수를 매기는 디자인 평가 시스템이다. <code>/craft</code>, <code>/critique</code>, <code>/polish</code> 같은 커맨드로 화면을 만들거나 다듬으며, 10개 항목의 합격 기준을 통과해야 완료로 본다. 에이전트가 만드는 화면 품질을 자동으로 끌어올리고 싶을 때 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p>CLI로 설치하는 것을 권장한다.</p><ul><li>macOS/Linux: <code>curl -fsSL https://ui-craft.smoothui.dev/install | bash</code></li><li>Windows: <code>irm https://ui-craft.smoothui.dev/install.ps1 | iex</code></li></ul><p>스크립트가 OS와 아키텍처를 감지해 최신 릴리스를 내려받고 체크섬을 검증한 뒤 <code>ui-craft</code> 바이너리를 설치한다. 이어서 다음을 실행한다.</p><ul><li><code>ui-craft install</code></li></ul><p>Homebrew나 Scoop으로도 설치할 수 있다.</p><ul><li><code>brew install --cask educlopez/tap/ui-craft</code></li><li><code>scoop bucket add educlopez https://github.com/educlopez/scoop-bucket</code>, 이어서 <code>scoop install educlopez/ui-craft</code></li></ul></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 educlopez · 스타 521 · 셸 실행·네트워크 전송 있음 — 설치 스크립트가 curl/irm으로 원격 바이너리를 내려받아 셸에서 바로 실행한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/educlopez/ui-craft">educlopez/ui-craft</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 521</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/openqodex/openqodex/tree/main/skills/openqodex">openqodex/openqodex</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>git push 전에 변경분에 맞는 보안·시크릿·의존성·린트 스캐너(gitleaks, semgrep, bandit 등)를 돌리고, 모든 스캐너 결과와 변경된 모든 줄을 받은 별도의 리뷰어(다른 Claude Code/Codex 프로세스나 직접 설정한 모델)가 다시 검토해 짧은 리포트를 출력하는 스킬이다. push가 막히거나 경고를 받았을 때, 또는 코드 리뷰·보안 스캔을 요청받았을 때 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p>push 전에 저장소에서 다음을 실행한다.</p><ul><li><code>npx -y openqodex@0.29.3 review</code></li><li>저장소 전체를 검사하려면 <code>npx -y openqodex@0.29.3 review --all</code></li></ul><p><code>~/.openqodex/bin/openqodex</code>가 없다면 먼저 <code>npx -y openqodex@0.29.3 init --yes --agent &lt;host&gt;</code>를 한 번 실행한다.</p></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 openqodex · 스타 1,633 · 셸 실행·네트워크 전송 있음 — 리뷰어가 로그인된 Claude Code/Codex 모델이나 프로젝트에 설정한 다른 제공자에게 코드를 보낼 수 있고, osv-scanner는 의존성 이름과 버전을 osv.dev로 전송하며 semgrep 등은 온라인에서 규칙을 내려받는다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/openqodex/openqodex/tree/main/skills/openqodex">openqodex/openqodex</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 1,633</p>
+<article class="entry"><h3><a href="https://github.com/Makson179/Bello/tree/main/plugins/bello">Makson179/bello</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>Bello는 코더 에이전트 주위에 런타임 감독자, 완료 리뷰어, 어드버서리(적대적 테스터), 로그 압축기를 선택적으로 붙여 Codex·Claude Code·API 모델을 섞어 쓸 수 있게 하는 오케스트레이션 도구다. 역할마다 서로 다른 모델과 추론 강도를 지정할 수 있어, 비용을 낮추면서도 품질을 유지하려는 코딩 작업에 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p>Python 3.11 이상과 git이 필요하다.</p><ul><li><code>pipx install bello</code></li><li><code>bello doctor</code></li></ul><p>모델 소스를 하나 이상 추가한다.</p><ul><li>Codex 구독: Codex CLI 설치 후 <code>codex login</code></li><li>Claude Code 구독: <code>pipx install 'bello[claude]' --force</code>, 이어서 <code>bello runtime login claude-code</code></li><li>API 제공자: Node.js 22.19 이상, <code>bello runtime install</code> 1회 실행 후 <code>bello runtime login &lt;provider&gt;</code></li><li>로그 압축기: <code>pipx install 'bello[log-distiller]' --force</code></li></ul><p><code>bello doctor</code>로 준비 상태를 확인하고 <code>bello update</code>로 업데이트한다.</p></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 Makson179 · 스타 451 · 셸 실행·네트워크 전송 있음 — pipx로 패키지를 설치하고 각 모델 제공자에 로그인하며, 로그 압축기는 약 599MB 모델을 내려받는다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/Makson179/Bello/tree/main/plugins/bello">Makson179/bello</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 451</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/Nimbleway/webrouter/tree/main/skills/web-router">Nimbleway/web-router</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>MCP 도구로 웹을 검색·추출·리서치·브라우징하는 스킬로, 키 없이 쓸 수 있는 <code>search</code>/<code>extract</code>부터 시작해 필요할 때만 유료 리서치나 브라우저 조작으로 단계를 올린다. 실시간 웹 데이터, 벤더의 구조화된 레코드, 다단계 리서치나 폼 조작이 필요한 작업에 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p>MCP 서버가 아직 연결되어 있지 않다면 다음 명령으로 추가한다.</p><p><code>claude mcp add --scope user web-router -- uvx --python "&gt;=3.11" --from "webrouter[mcp]" web-router-mcp</code></p><p>이후 새 세션을 시작한다.</p></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 Nimbleway · 스타 1,445 · 셸 실행·네트워크 전송 있음 — search/extract는 키 없이 외부 웹을 조회하고, answer·research·browse 등 상위 단계는 과금되며 사용자의 키로 벤더 API나 클라우드 브라우저 세션에 데이터를 보낸다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/Nimbleway/webrouter/tree/main/skills/web-router">Nimbleway/web-router</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 1,445</p>
+<article class="entry"><h3><a href="https://github.com/flaviomartil/herdr-jev/tree/main/skills/herdr-jev">flaviomartil/herdr-jev</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>herdr-jev는 작업 성격에 따라 Claude, Codex, AntiGravity, Kiro 같은 여러 모델 중 어디로 작업을 위임할지 자동으로 판단하고, 감독자·구현자·리뷰어로 이어지는 트라이어드 파이프라인을 짜주는 스킬이다. 서브에이전트를 열고 모델별 쿼터를 확인하고 자식 작업 상태를 감시하는 것까지 자동화해, 여러 코딩 에이전트를 동시에 굴릴 때 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 flaviomartil · 스타 277 · 셸 실행·네트워크 전송 있음 — herdr-jev CLI로 서브에이전트를 열고 메시지를 보내는 등 셸 명령을 실행하며, 일부 모드에서는 사용자 확인 없이 진행하라고 지시한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/flaviomartil/herdr-jev/tree/main/skills/herdr-jev">flaviomartil/herdr-jev</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 277</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/komako-workshop/stringers/tree/main/skills/stringers">komako-workshop/stringers</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>인디 모바일 앱 개발자를 위한 도구 모음으로, UI 스타일·모션·온보딩/페이월·광고·ASO·시장 인텔리전스·앱스토어 제출 프리플라이트 7개 트랙을 로그인 없이 바로 쓸 수 있다. UI를 새로 만들거나 다듬을 때, 페이월·온보딩을 설계할 때, 경쟁사 수익을 조사할 때, 또는 심사 반려 메시지를 받았을 때 해당 트랙만 불러와 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p>시장 조사 등 일부 트랙은 로그인 없이 체험판으로 바로 동작하며, 무료 <code>STRINGERS_API_KEY</code>를 <code>~/.config/stringers/key</code>에 저장하면 모든 도구와 더 높은 일일 한도를 쓸 수 있다.</p><p>앱스토어 제출 전에는 읽기 전용 <code>stringer-preflight</code> 스캐너를 먼저 실행한다.</p></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 komako-workshop · 스타 1,071 · 셸 실행·네트워크 전송 있음 — 시장·ASO·광고 트랙은 stringers.io의 라이브 API를 호출하고, 더 높은 한도를 쓰려면 API 키를 로컬에 저장하며, 제출 전 점검은 로컬 스캐너를 실행한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/komako-workshop/stringers/tree/main/skills/stringers">komako-workshop/stringers</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 1,071</p>
+<article class="entry"><h3><a href="https://github.com/LambdaTest/kane-cli/tree/main/.agents/skills/kane-cli">testmu-ai/kane-cli</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>kane-cli는 PRD나 자연어 설명에서 E2E 테스트 시나리오를 생성하고, 데스크톱 브라우저와 안드로이드·iOS 에뮬레이터·실기기에서 실행한 뒤 증거 팩으로 커버리지를 증명하는 스킬이다. 웹이나 모바일 앱을 수정한 뒤 실제 브라우저·앱에서 동작을 확인하거나 CI 배포 검증을 자동화하고 싶을 때 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p>세션 시작 시 먼저 준비 상태를 확인한다.</p><ul><li><code>sh "&lt;skill dir&gt;/scripts/preflight.sh"</code></li></ul><p>로그인이 필요하면 직접 실행한다.</p><ul><li><code>kane-cli login --oauth</code></li></ul><p>모든 <code>kane-cli</code> 명령 앞에 실행 환경을 명시한다.</p><ul><li><code>KANE_CLI_USER_AGENT=&lt;runtime&gt;</code></li></ul></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 testmu-ai · 스타 272 · 셸 실행·네트워크 전송 있음 — 세션마다 preflight.sh 스크립트를 실행하고 kane-cli CLI로 로그인·테스트 실행 같은 셸 명령을 호출한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/LambdaTest/kane-cli/tree/main/.agents/skills/kane-cli">testmu-ai/kane-cli</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 272</p>
 </article>
 </section>
 <section class="section"><h2>커뮤니티 논의</h2>
-<p class="empty">오늘은 없음</p>
+<article class="entry"><h3><a href="https://news.ycombinator.com/item?id=50872677">Opus and Sonnet keep breaking written rules in skills</a> <span class="ref">(HN · 12/13 12:53)</span></h3>
+<p>HN 스레드에서는 Opus·Sonnet이 스킬이나 AGENTS.md에 적힌 규칙을 자주 어긴다는 경험담이 올라왔다. 댓글들은 텍스트로 적은 규칙은 제안일 뿐이고, 정말 지켜야 하는 규칙은 샌드박스 권한이나 결정적 게이트로 강제해야 한다고 지적한다. 모델을 지나치게 세세히 지시하면 오히려 결과물 품질이 떨어진다는 의견과, 특정 모델에서만 규칙 무시나 엉뚱한 언어 응답이 나온다는 경험도 함께 올라왔다.</p>
+<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
+<p class="source-line"><span class="label">출처</span> <a href="https://news.ycombinator.com/item?id=50872677">Opus and Sonnet keep breaking written rules in skills</a> <span class="ref">(HN · 12/13 12:53)</span> HN 203점</p>
+</article>
+<article class="entry"><h3><a href="https://news.ycombinator.com/item?id=50859956">Ask HN: Why doesn't Anthropic ship a software factory?</a> <span class="ref">(HN · 12/12 07:04)</span></h3>
+<p>HN에는 Anthropic이 왜 티켓-투-코드를 자동화하는 '소프트웨어 팩토리' 제품을 직접 내놓지 않는지 묻는 글이 올라왔다. 댓글 대부분은 회의적이었는데, 토큰 소모만 크고 실제로는 기대만큼 작동하지 않을 것이라는 지적이 많았다. 과거 실제 인력으로 운영된 소프트웨어 팩토리 출신이라는 댓글은 완전 자동화된 버전이 조만간 나오기는 어렵다고 못 박았다.</p>
+<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
+<p class="source-line"><span class="label">출처</span> <a href="https://news.ycombinator.com/item?id=50859956">Ask HN: Why doesn't Anthropic ship a software factory?</a> <span class="ref">(HN · 12/12 07:04)</span> HN 106점</p>
+</article>
+<article class="entry"><h3><a href="https://news.ycombinator.com/item?id=50876719">Ask HN: Has anyone written a complex software system with Claude?</a> <span class="ref">(HN · 12/13 23:22)</span></h3>
+<p>글쓴이는 Claude 품질이 IPO 이후 떨어졌다며 복잡한 소프트웨어를 Claude로 제대로 짤 수 있는지 물었다. 댓글들은 대체로 품질 저하를 체감하지 못했다고 반박했고, 스프레드시트 앱이나 고성능 크롤러 같은 복잡한 시스템을 유닛 테스트와 회귀 테스트로 검증하며 완성한 사례를 공유했다. 한 댓글은 <code>CLAUDE.md</code>나 메모리는 규모가 커지면 모델이 건너뛰어 무용해지지만, 훅에 테스트를 걸어두면 작성 중에도 스스로 고치게 만들 수 있다고 조언했다.</p>
+<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
+<p class="source-line"><span class="label">출처</span> <a href="https://news.ycombinator.com/item?id=50876719">Ask HN: Has anyone written a complex software system with Claude?</a> <span class="ref">(HN · 12/13 23:22)</span> HN 43점</p>
+</article>
 </section>
 </main>
 
 <footer>
-  <p>생성 2026-12-13 17:56 KST</p>
+  <p>생성 2026-12-14 18:13 KST</p>
   <p><a href="https://github.com/Junroot/reddit-claude">Junroot/reddit-claude</a>가 하루 한 번 자동으로 만든다. 과거 브리프는 남기지 않고, 다시 싣지 않을 항목 목록만 남긴다.</p>
 </footer>
 

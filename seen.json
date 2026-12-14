@@ -504,6 +504,54 @@
       "target_key": "openqodex/openqodex/skills/openqodex",
       "title": "openqodex/openqodex",
       "published_on": "2026-12-13"
+    },
+    {
+      "item_id": "hn_50859956",
+      "target_key": "hn_50859956",
+      "title": "Ask HN: Why doesn't Anthropic ship a software factory?",
+      "published_on": "2026-12-14"
+    },
+    {
+      "item_id": "hn_50872677",
+      "target_key": "hn_50872677",
+      "title": "Opus and Sonnet keep breaking written rules in skills",
+      "published_on": "2026-12-14"
+    },
+    {
+      "item_id": "hn_50876719",
+      "target_key": "hn_50876719",
+      "title": "Ask HN: Has anyone written a complex software system with Claude?",
+      "published_on": "2026-12-14"
+    },
+    {
+      "item_id": "sk_Makson179/bello",
+      "target_key": "makson179/bello/plugins/bello",
+      "title": "Makson179/bello",
+      "published_on": "2026-12-14"
+    },
+    {
+      "item_id": "sk_ai-driven-dev/framework",
+      "target_key": "ai-driven-dev/framework",
+      "title": "ai-driven-dev/framework",
+      "published_on": "2026-12-14"
+    },
+    {
+      "item_id": "sk_educlopez/ui-craft",
+      "target_key": "educlopez/ui-craft",
+      "title": "educlopez/ui-craft",
+      "published_on": "2026-12-14"
+    },
+    {
+      "item_id": "sk_flaviomartil/herdr-jev",
+      "target_key": "flaviomartil/herdr-jev/skills/herdr-jev",
+      "title": "flaviomartil/herdr-jev",
+      "published_on": "2026-12-14"
+    },
+    {
+      "item_id": "sk_testmu-ai/kane-cli",
+      "target_key": "lambdatest/kane-cli/.agents/skills/kane-cli",
+      "title": "testmu-ai/kane-cli",
+      "published_on": "2026-12-14"
     }
   ]
 }
