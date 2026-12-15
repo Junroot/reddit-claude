@@ -552,6 +552,42 @@
       "target_key": "lambdatest/kane-cli/.agents/skills/kane-cli",
       "title": "testmu-ai/kane-cli",
       "published_on": "2026-12-14"
+    },
+    {
+      "item_id": "cl_2.1.347_11",
+      "target_key": "cl_2.1.347_11",
+      "title": "Added a warning when removing a plugin marketplace or running `claude plugin prune` can't delete a plugin's saved options or secrets",
+      "published_on": "2026-12-16"
+    },
+    {
+      "item_id": "cl_2.1.347_57",
+      "target_key": "cl_2.1.347_57",
+      "title": "Improved compaction on Bedrock, Vertex and Foundry, and with telemetry off: Claude is told which skills were cut short, so that it can load them again",
+      "published_on": "2026-12-16"
+    },
+    {
+      "item_id": "cl_2.1.347_6",
+      "target_key": "cl_2.1.347_6",
+      "title": "Added skills from MCP servers (beta) on Bedrock, Vertex, Foundry and other clouds, though not in `claude -p`, if an admin sets `disableDirectMcpSkills` to `false` in managed settings",
+      "published_on": "2026-12-16"
+    },
+    {
+      "item_id": "cl_2.1.347_67",
+      "target_key": "cl_2.1.347_67",
+      "title": "Changed `claude remote-control --only-plugins claude-science`: root can use it with `--dangerously-skip-sandbox`, it asks about GPUs where there's a job scheduler, and most updates don't make it ask",
+      "published_on": "2026-12-16"
+    },
+    {
+      "item_id": "cl_2.1.347_7",
+      "target_key": "cl_2.1.347_7",
+      "title": "Added MCP tasks (long-running tool calls) in forks, in subagents in VS Code and Claude Desktop, and in both apps on Bedrock, Vertex and Foundry; `CLAUDE_CODE_DISABLE_MCP_TASKS=1` turns them off",
+      "published_on": "2026-12-16"
+    },
+    {
+      "item_id": "hn_50889337",
+      "target_key": "skillland-io/skill-validator",
+      "title": "Show HN: An open-source linter for SKILL.md where every rule quotes the docs",
+      "published_on": "2026-12-16"
     }
   ]
 }
