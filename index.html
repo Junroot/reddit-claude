@@ -132,53 +132,49 @@
 
 <header>
   <h1>Claude Code 스킬·에이전트 브리프</h1>
-  <p class="asof">기준 시각 2026-12-16 00:05 KST</p>
+  <p class="asof">기준 시각 2026-12-16 18:19 KST</p>
 </header>
 
-<div class="banner"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 7건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 6건 수집</li><li>Hacker News 정상 — 11건 수집</li><li>원문 보강 정상 — 7건</li></ul></div>
+<div class="banner"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 8건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 0건 수집</li><li>Hacker News 정상 — 11건 수집</li><li>원문 보강 정상 — 7건</li></ul></div>
 
 <main>
 <section class="section"><h2>공식 변경</h2>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347">Added skills from MCP servers (beta) on Bedrock, Vertex, Foundry and other clouds, though not in `claude -p`, if an admin sets `disableDirectMcpSkills` to `false` in managed settings</a> <span class="ref">(변경 기록 · 12/15 04:55)</span></h3>
-<p>MCP 서버가 제공하는 스킬을 Bedrock, Vertex, Foundry 등 클라우드 환경에서 쓸 수 있게 하는 베타 기능이다. <code>claude -p</code> 비대화형 모드에서는 지원되지 않으며, 관리자가 managed settings에서 <code>disableDirectMcpSkills</code>를 <code>false</code>로 설정해야 켜진다. MCP 서버로 스킬을 배포하는 조직이라면 확인해 볼 만한 설정이다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348">Added `attachments` to the input of `UserPromptSubmit` hooks: the images and documents sent with the prompt, with a file path for each image</a> <span class="ref">(변경 기록 · 12/16 05:07)</span></h3>
+<p>UserPromptSubmit 훅에 전달되는 입력에 <code>attachments</code> 필드가 추가되어, 프롬프트와 함께 보낸 이미지와 문서 목록, 그리고 각 이미지의 파일 경로를 받아볼 수 있게 되었다.</p><p>프롬프트에 첨부된 파일을 검사하거나 후처리하는 훅을 만들 때 쓸 수 있다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347">Added skills from MCP servers (beta) on Bedrock, Vertex, Foundry and other clouds, though not in `claude -p`, if an admin sets `disableDirectMcpSkills` to `false` in managed settings</a> <span class="ref">(변경 기록 · 12/15 04:55)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348">Added `attachments` to the input of `UserPromptSubmit` hooks: the images and documents sent with the prompt, with a file path for each image</a> <span class="ref">(변경 기록 · 12/16 05:07)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347">Added MCP tasks (long-running tool calls) in forks, in subagents in VS Code and Claude Desktop, and in both apps on Bedrock, Vertex and Foundry; `CLAUDE_CODE_DISABLE_MCP_TASKS=1` turns them off</a> <span class="ref">(변경 기록 · 12/15 04:55)</span></h3>
-<p>fork와 VS Code·Claude Desktop의 서브에이전트, 그리고 Bedrock·Vertex·Foundry의 두 앱에서 MCP 작업(장시간 실행되는 도구 호출)을 지원한다. 오래 걸리는 MCP 도구 호출을 서브에이전트 안에서도 끝까지 기다릴 수 있게 해 주는 기능이다. 끄려면 환경 변수 <code>CLAUDE_CODE_DISABLE_MCP_TASKS=1</code>을 설정하면 된다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348">Added a warning on stderr when `claude -p` continues although a managed hook couldn't run, timed out or returned invalid JSON (on Windows, only with text output in a terminal)</a> <span class="ref">(변경 기록 · 12/16 05:07)</span></h3>
+<p><code>claude -p</code>로 비대화형 실행을 하는 중 managed 훅이 실행되지 못했거나 타임아웃됐거나 올바르지 않은 JSON을 반환했는데도 세션이 그대로 진행되면, stderr에 경고가 출력되도록 바뀌었다. Windows에서는 터미널에 텍스트 출력을 쓰는 경우에만 적용된다.</p><p>훅이 조용히 무시되는 상황을 스크립트나 CI 파이프라인에서 바로 알아챌 수 있다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347">Added MCP tasks (long-running tool calls) in forks, in subagents in VS Code and Claude Desktop, and in both apps on Bedrock, Vertex and Foundry; `CLAUDE_CODE_DISABLE_MCP_TASKS=1` turns them off</a> <span class="ref">(변경 기록 · 12/15 04:55)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348">Added a warning on stderr when `claude -p` continues although a managed hook couldn't run, timed out or returned invalid JSON (on Windows, only with text output in a terminal)</a> <span class="ref">(변경 기록 · 12/16 05:07)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347">Added a warning when removing a plugin marketplace or running `claude plugin prune` can't delete a plugin's saved options or secrets</a> <span class="ref">(변경 기록 · 12/15 04:55)</span></h3>
-<p>플러그인 마켓플레이스를 제거하거나 <code>claude plugin prune</code>을 실행할 때, 플러그인이 저장해 둔 옵션이나 시크릿을 지우지 못하면 경고를 띄운다. 마켓플레이스를 정리하거나 더 이상 쓰지 않는 플러그인을 치울 때 민감한 설정이 남아 있는 것을 놓치지 않도록 돕는다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348">Improved startup time of sessions with many plugin skills, most of all on slow disks</a> <span class="ref">(변경 기록 · 12/16 05:07)</span></h3>
+<p>플러그인 스킬을 많이 설치해 둔 세션의 시작 시간이 개선되었으며, 특히 디스크가 느린 환경에서 효과가 크다.</p><p>스킬을 여러 개 켜 두고도 세션 시작이 느려지던 경우라면 체감할 수 있는 변화다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347">Added a warning when removing a plugin marketplace or running `claude plugin prune` can't delete a plugin's saved options or secrets</a> <span class="ref">(변경 기록 · 12/15 04:55)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348">Improved startup time of sessions with many plugin skills, most of all on slow disks</a> <span class="ref">(변경 기록 · 12/16 05:07)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347">Improved compaction on Bedrock, Vertex and Foundry, and with telemetry off: Claude is told which skills were cut short, so that it can load them again</a> <span class="ref">(변경 기록 · 12/15 04:55)</span></h3>
-<p>Bedrock, Vertex, Foundry 환경이나 텔레메트리를 끈 상태에서 대화가 컴팩션(압축)될 때, 어떤 스킬 내용이 잘려 나갔는지 Claude에게 알려주어 필요하면 다시 불러오게 한다. 긴 세션에서 스킬 지침이 중간에 잘려 동작이 이상해지는 문제를 줄여 준다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348">Changed OpenTelemetry cost, token and API request data, when you're signed in to Claude, to name third-party plugins and their skills; to keep those names out, set `OTEL_LOG_TOOL_DETAILS=0`</a> <span class="ref">(변경 기록 · 12/16 05:07)</span></h3>
+<p>로그인한 상태에서 수집되는 OpenTelemetry의 비용·토큰·API 요청 데이터에 서드파티 플러그인과 그 스킬의 이름이 함께 기록되도록 바뀌었다. 이 이름을 데이터에서 빼려면 <code>OTEL_LOG_TOOL_DETAILS=0</code>을 설정하면 된다.</p><p>사용량을 모니터링할 때 어떤 플러그인이 비용을 많이 쓰는지 파악하기 쉬워진다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347">Improved compaction on Bedrock, Vertex and Foundry, and with telemetry off: Claude is told which skills were cut short, so that it can load them again</a> <span class="ref">(변경 기록 · 12/15 04:55)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348">Changed OpenTelemetry cost, token and API request data, when you're signed in to Claude, to name third-party plugins and their skills; to keep those names out, set `OTEL_LOG_TOOL_DETAILS=0`</a> <span class="ref">(변경 기록 · 12/16 05:07)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347">Changed `claude remote-control --only-plugins claude-science`: root can use it with `--dangerously-skip-sandbox`, it asks about GPUs where there's a job scheduler, and most updates don't make it ask</a> <span class="ref">(변경 기록 · 12/15 04:55)</span></h3>
-<p><code>claude remote-control --only-plugins claude-science</code>의 동작이 바뀌어, root 사용자가 <code>--dangerously-skip-sandbox</code>와 함께 쓸 수 있고 작업 스케줄러가 있는 환경에서는 GPU 사용 여부를 물어본다. 대부분의 업데이트는 더 이상 확인을 요구하지 않아, 과학 컴퓨팅용 원격 제어를 쓸 때 끼어드는 확인 프롬프트가 줄었다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348">Changed signing out in a container that mounts `.credentials.json` to also sign out the host and erase its saved plugin secrets</a> <span class="ref">(변경 기록 · 12/16 05:07)</span></h3>
+<p>호스트의 <code>.credentials.json</code>을 마운트한 컨테이너 안에서 로그아웃하면, 호스트 쪽 로그인도 함께 해제되고 호스트에 저장돼 있던 플러그인 시크릿도 삭제되도록 바뀌었다.</p><p>컨테이너와 호스트가 인증 정보를 공유하는 개발 환경이라면 로그아웃의 영향 범위가 넓어졌다는 점을 알아 두면 좋다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347">Changed `claude remote-control --only-plugins claude-science`: root can use it with `--dangerously-skip-sandbox`, it asks about GPUs where there's a job scheduler, and most updates don't make it ask</a> <span class="ref">(변경 기록 · 12/15 04:55)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348">Changed signing out in a container that mounts `.credentials.json` to also sign out the host and erase its saved plugin secrets</a> <span class="ref">(변경 기록 · 12/16 05:07)</span></p>
 </article>
 </section>
 <section class="section"><h2>새 스킬</h2>
 <p class="empty">오늘은 없음</p>
 </section>
 <section class="section"><h2>커뮤니티 논의</h2>
-<article class="entry"><h3><a href="https://news.ycombinator.com/item?id=50889337">Show HN: An open-source linter for SKILL.md where every rule quotes the docs</a> <span class="ref">(HN · 12/14 22:06)</span></h3>
-<p>SKILL.md 형식을 규격과 벤더 문서의 문장을 그대로 인용하며 검사하는 오픈소스 린터다. Claude Code, Codex, Cursor용 스킬 폴더를 61개 규칙으로 채점하며, 저자는 공개 스킬 4천여 개를 돌려 본 결과 1천여 개가 "언제 쓰는지"를 적지 않았고 100개 이상이 다운로드한 파일을 셸로 바로 실행하더라고 전했다. 자신이 만들거나 설치하려는 스킬의 품질과 보안을 미리 점검하고 싶을 때 쓸 만하다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p>검사할 스킬 폴더나 설치된 스킬 전체를 대상으로 다음 명령을 실행한다.</p><ul><li><code>npx -p @skillland/validator skillland check ./my-skill</code> — 스킬 폴더나 <code>SKILL.md</code> 파일 하나를 검사한다</li><li><code>npx -p @skillland/validator skillland check --installed</code> — <code>~/.claude/skills</code> 등에 설치된 스킬을 전부 검사한다</li></ul></div>
-<p class="source-line"><span class="label">출처</span> <a href="https://news.ycombinator.com/item?id=50889337">Show HN: An open-source linter for SKILL.md where every rule quotes the docs</a> <span class="ref">(HN · 12/14 22:06)</span> HN 31점 · 스타 53</p>
-</article>
+<p class="empty">오늘은 없음</p>
 </section>
 </main>
 
 <footer>
-  <p>생성 2026-12-16 00:08 KST</p>
+  <p>생성 2026-12-16 18:21 KST</p>
   <p><a href="https://github.com/Junroot/reddit-claude">Junroot/reddit-claude</a>가 하루 한 번 자동으로 만든다. 과거 브리프는 남기지 않고, 다시 싣지 않을 항목 목록만 남긴다.</p>
 </footer>
 
