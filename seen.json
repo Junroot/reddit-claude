@@ -618,6 +618,36 @@
       "target_key": "skillland-io/skill-validator",
       "title": "Show HN: An open-source linter for SKILL.md where every rule quotes the docs",
       "published_on": "2026-12-16"
+    },
+    {
+      "item_id": "cl_2.1.349_1",
+      "target_key": "cl_2.1.349_1",
+      "title": "Added Claude Platform, a built-in plugin that searches the Claude API docs as you build, on Pro, Max and Ultra in interactive terminal sessions; turn it off in `/plugin`",
+      "published_on": "2026-12-17"
+    },
+    {
+      "item_id": "cl_2.1.349_49",
+      "target_key": "cl_2.1.349_49",
+      "title": "Improved auto mode, when connected to Anthropic directly, to also ask you about a command it blocked in a subagent, once the subagent has finished",
+      "published_on": "2026-12-17"
+    },
+    {
+      "item_id": "cl_2.1.349_54",
+      "target_key": "cl_2.1.349_54",
+      "title": "Changed the default limit on subagents running at once in a session from 20 to 64, or 32 with 4 GB of memory or less; set `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` to choose another",
+      "published_on": "2026-12-17"
+    },
+    {
+      "item_id": "cl_2.1.349_56",
+      "target_key": "cl_2.1.349_56",
+      "title": "Changed `PostToolUse` hooks to get little or no output from a command with `sleep` that moves to the background; `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` avoids this but turns off all background tasks",
+      "published_on": "2026-12-17"
+    },
+    {
+      "item_id": "cl_2.1.349_57",
+      "target_key": "cl_2.1.349_57",
+      "title": "Changed interactive sessions to stop loading uninstalled plugins from a project's `enabledPlugins` when its `extraKnownMarketplaces` are set up. Install them, or run `/reload-plugins`",
+      "published_on": "2026-12-17"
     }
   ]
 }
