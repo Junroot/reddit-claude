@@ -648,6 +648,36 @@
       "target_key": "cl_2.1.349_57",
       "title": "Changed interactive sessions to stop loading uninstalled plugins from a project's `enabledPlugins` when its `extraKnownMarketplaces` are set up. Install them, or run `/reload-plugins`",
       "published_on": "2026-12-17"
+    },
+    {
+      "item_id": "cl_2.1.353_102",
+      "target_key": "cl_2.1.353_102",
+      "title": "Changed web fetches to show as a single tool call, without a subagent row under the prompt or a separate \"Message from @web-fetch\" line",
+      "published_on": "2026-12-20"
+    },
+    {
+      "item_id": "cl_2.1.353_108",
+      "target_key": "cl_2.1.353_108",
+      "title": "Changed `mcp_tool` hooks to block the action they guard in some cases when their server's connection or session is lost; set `\"onFailure\": \"continue\"` on the hook to let the action go ahead",
+      "published_on": "2026-12-20"
+    },
+    {
+      "item_id": "cl_2.1.353_110",
+      "target_key": "cl_2.1.353_110",
+      "title": "Changed `claude plugin disable --all` to leave built-in plugins that are on by default alone; if an earlier run turned one off, run `claude plugin enable cc-plugin-<name>@builtin`",
+      "published_on": "2026-12-20"
+    },
+    {
+      "item_id": "cl_2.1.353_94",
+      "target_key": "cl_2.1.353_94",
+      "title": "Improved the `/claude-api` skill: guides for Managed Agents in C# and for batches and files in Ruby and Rust, and code that fits the current Anthropic SDKs and uses their built-in helpers",
+      "published_on": "2026-12-20"
+    },
+    {
+      "item_id": "cl_2.1.353_98",
+      "target_key": "cl_2.1.353_98",
+      "title": "Changed the folder trust dialog at launch to show only the folder or repository being trusted, one warning and a docs link, in place of lists of its rules, hooks and settings files",
+      "published_on": "2026-12-20"
     }
   ]
 }

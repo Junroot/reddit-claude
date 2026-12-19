@@ -132,37 +132,37 @@
 
 <header>
   <h1>Claude Code 스킬·에이전트 브리프</h1>
-  <p class="asof">기준 시각 2026-12-17 10:35 KST</p>
+  <p class="asof">기준 시각 2026-12-20 08:28 KST</p>
 </header>
 
-<div class="banner"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 9건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 0건 수집</li><li>Hacker News 정상 — 9건 수집</li><li>원문 보강 정상 — 5건</li></ul></div>
+<div class="banner"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 12건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 0건 수집</li><li>Hacker News 정상 — 10건 수집</li><li>원문 보강 정상 — 5건</li></ul></div>
 
 <main>
 <section class="section"><h2>공식 변경</h2>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349">Added Claude Platform, a built-in plugin that searches the Claude API docs as you build, on Pro, Max and Ultra in interactive terminal sessions; turn it off in `/plugin`</a> <span class="ref">(변경 기록 · 12/17 03:15)</span></h3>
-<p>Claude Platform은 코드를 작성하는 동안 Claude API 문서를 자동으로 검색해 주는 내장 플러그인으로, Pro·Max·Ultra 플랜의 대화형 터미널 세션에서 제공된다. API를 다루는 코드를 작성할 때 문서를 직접 찾아보지 않아도 된다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p>플러그인은 <code>/plugin</code>에서 끄거나, 셸에서 <code>claude plugin disable</code>을 실행해 끌 수 있다.</p></div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349">Added Claude Platform, a built-in plugin that searches the Claude API docs as you build, on Pro, Max and Ultra in interactive terminal sessions; turn it off in `/plugin`</a> <span class="ref">(변경 기록 · 12/17 03:15)</span></p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Improved the `/claude-api` skill: guides for Managed Agents in C# and for batches and files in Ruby and Rust, and code that fits the current Anthropic SDKs and uses their built-in helpers</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></h3>
+<p>번들 스킬 <code>/claude-api</code>에 C#의 Managed Agents 가이드와 Ruby·Rust의 배치·파일 처리 가이드가 추가됐고, 현재 Anthropic SDK와 그 내장 헬퍼에 맞는 코드를 생성하도록 개선됐다.</p><p>Claude API·SDK를 쓰는 코드를 여러 언어로 작성할 때 참고하면 된다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p><code>/claude-api</code>라고 입력해 실행한다.</p></div>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Improved the `/claude-api` skill: guides for Managed Agents in C# and for batches and files in Ruby and Rust, and code that fits the current Anthropic SDKs and uses their built-in helpers</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349">Improved auto mode, when connected to Anthropic directly, to also ask you about a command it blocked in a subagent, once the subagent has finished</a> <span class="ref">(변경 기록 · 12/17 03:15)</span></h3>
-<p>auto 모드가 Anthropic에 직접 연결되어 있을 때, 서브에이전트 안에서 차단된 명령도 그 서브에이전트가 끝난 뒤에 실행 여부를 물어보도록 개선됐다. 서브에이전트가 권한 문제로 멈춘 채 끝나도, 작업이 끝난 다음에 한 번에 확인하고 넘어갈 수 있다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Changed the folder trust dialog at launch to show only the folder or repository being trusted, one warning and a docs link, in place of lists of its rules, hooks and settings files</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></h3>
+<p>Claude Code 실행 시 뜨는 폴더 신뢰 대화상자가 간소화됐다. 신뢰할 폴더·저장소 이름과 경고 문구 하나, 문서 링크만 보여주고, 전에 나열하던 규칙·훅·설정 파일 목록은 더 이상 표시하지 않는다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349">Improved auto mode, when connected to Anthropic directly, to also ask you about a command it blocked in a subagent, once the subagent has finished</a> <span class="ref">(변경 기록 · 12/17 03:15)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Changed the folder trust dialog at launch to show only the folder or repository being trusted, one warning and a docs link, in place of lists of its rules, hooks and settings files</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349">Changed the default limit on subagents running at once in a session from 20 to 64, or 32 with 4 GB of memory or less; set `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` to choose another</a> <span class="ref">(변경 기록 · 12/17 03:15)</span></h3>
-<p>세션에서 동시에 실행할 수 있는 서브에이전트 기본 한도가 20개에서 64개로 늘었고, 메모리가 4GB 이하인 환경에서는 32개로 제한된다. 환경 변수 <code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code>로 이 한도를 직접 지정할 수도 있다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Changed web fetches to show as a single tool call, without a subagent row under the prompt or a separate "Message from @web-fetch" line</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></h3>
+<p>웹 페이지를 읽을 때 쓰이는 web-fetch 서브에이전트 호출이 화면에 단일 도구 호출로만 표시되도록 바뀌었다. 전에 보이던 프롬프트 아래 서브에이전트 행이나 <code>Message from @web-fetch</code> 줄은 더 이상 나타나지 않는다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349">Changed the default limit on subagents running at once in a session from 20 to 64, or 32 with 4 GB of memory or less; set `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` to choose another</a> <span class="ref">(변경 기록 · 12/17 03:15)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Changed web fetches to show as a single tool call, without a subagent row under the prompt or a separate "Message from @web-fetch" line</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349">Changed `PostToolUse` hooks to get little or no output from a command with `sleep` that moves to the background; `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` avoids this but turns off all background tasks</a> <span class="ref">(변경 기록 · 12/17 03:15)</span></h3>
-<p><code>sleep</code>로 백그라운드로 넘어가는 명령을 실행하면 <code>PostToolUse</code> 훅에 출력이 거의 또는 전혀 전달되지 않도록 바뀌었다. 환경 변수 <code>CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1</code>을 설정하면 이 동작을 피할 수 있지만, 그 대신 백그라운드 작업 기능 전체가 꺼진다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Changed `mcp_tool` hooks to block the action they guard in some cases when their server's connection or session is lost; set `"onFailure": "continue"` on the hook to let the action go ahead</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></h3>
+<p><code>mcp_tool</code> 훅이 보호하는 동작은, 그 훅을 실행하는 MCP 서버와의 연결이나 세션이 끊긴 경우 일부 상황에서 차단되도록 바뀌었다. 연결이 끊긴 상태에서도 동작을 진행시키려면 해당 훅에 설정을 지정해야 한다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349">Changed `PostToolUse` hooks to get little or no output from a command with `sleep` that moves to the background; `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` avoids this but turns off all background tasks</a> <span class="ref">(변경 기록 · 12/17 03:15)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Changed `mcp_tool` hooks to block the action they guard in some cases when their server's connection or session is lost; set `"onFailure": "continue"` on the hook to let the action go ahead</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></p>
 </article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349">Changed interactive sessions to stop loading uninstalled plugins from a project's `enabledPlugins` when its `extraKnownMarketplaces` are set up. Install them, or run `/reload-plugins`</a> <span class="ref">(변경 기록 · 12/17 03:15)</span></h3>
-<p>프로젝트에 <code>extraKnownMarketplaces</code>가 설정되어 있으면, <code>enabledPlugins</code>에 적혀 있지만 아직 설치되지 않은 플러그인을 대화형 세션이 더 이상 자동으로 불러오지 않도록 바뀌었다. 이런 플러그인을 다시 쓰려면 설치하거나 <code>/reload-plugins</code>를 실행해야 한다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Changed `claude plugin disable --all` to leave built-in plugins that are on by default alone; if an earlier run turned one off, run `claude plugin enable cc-plugin-&lt;name&gt;@builtin`</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></h3>
+<p><code>claude plugin disable --all</code>을 실행해도 기본으로 켜져 있는 내장 플러그인은 더 이상 꺼지지 않도록 바뀌었다. 이전 실행에서 이미 꺼진 경우에는 다시 켜는 명령을 별도로 실행해야 한다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349">Changed interactive sessions to stop loading uninstalled plugins from a project's `enabledPlugins` when its `extraKnownMarketplaces` are set up. Install them, or run `/reload-plugins`</a> <span class="ref">(변경 기록 · 12/17 03:15)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Changed `claude plugin disable --all` to leave built-in plugins that are on by default alone; if an earlier run turned one off, run `claude plugin enable cc-plugin-&lt;name&gt;@builtin`</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></p>
 </article>
 </section>
 <section class="section"><h2>새 스킬</h2>
@@ -174,7 +174,7 @@
 </main>
 
 <footer>
-  <p>생성 2026-12-17 10:37 KST</p>
+  <p>생성 2026-12-20 08:29 KST</p>
   <p><a href="https://github.com/Junroot/reddit-claude">Junroot/reddit-claude</a>가 하루 한 번 자동으로 만든다. 과거 브리프는 남기지 않고, 다시 싣지 않을 항목 목록만 남긴다.</p>
 </footer>
 
