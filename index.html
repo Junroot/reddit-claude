@@ -132,38 +132,15 @@
 
 <header>
   <h1>Claude Code 스킬·에이전트 브리프</h1>
-  <p class="asof">기준 시각 2026-12-20 08:28 KST</p>
+  <p class="asof">기준 시각 2026-12-21 08:48 KST</p>
 </header>
 
-<div class="banner"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 12건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 0건 수집</li><li>Hacker News 정상 — 10건 수집</li><li>원문 보강 정상 — 5건</li></ul></div>
+<div class="banner"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 0건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 0건 수집</li><li>Hacker News 정상 — 10건 수집</li></ul></div>
 
 <main>
+<p class="empty">오늘은 통과한 항목이 없다.</p>
 <section class="section"><h2>공식 변경</h2>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Improved the `/claude-api` skill: guides for Managed Agents in C# and for batches and files in Ruby and Rust, and code that fits the current Anthropic SDKs and uses their built-in helpers</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></h3>
-<p>번들 스킬 <code>/claude-api</code>에 C#의 Managed Agents 가이드와 Ruby·Rust의 배치·파일 처리 가이드가 추가됐고, 현재 Anthropic SDK와 그 내장 헬퍼에 맞는 코드를 생성하도록 개선됐다.</p><p>Claude API·SDK를 쓰는 코드를 여러 언어로 작성할 때 참고하면 된다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p><code>/claude-api</code>라고 입력해 실행한다.</p></div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Improved the `/claude-api` skill: guides for Managed Agents in C# and for batches and files in Ruby and Rust, and code that fits the current Anthropic SDKs and uses their built-in helpers</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></p>
-</article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Changed the folder trust dialog at launch to show only the folder or repository being trusted, one warning and a docs link, in place of lists of its rules, hooks and settings files</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></h3>
-<p>Claude Code 실행 시 뜨는 폴더 신뢰 대화상자가 간소화됐다. 신뢰할 폴더·저장소 이름과 경고 문구 하나, 문서 링크만 보여주고, 전에 나열하던 규칙·훅·설정 파일 목록은 더 이상 표시하지 않는다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Changed the folder trust dialog at launch to show only the folder or repository being trusted, one warning and a docs link, in place of lists of its rules, hooks and settings files</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></p>
-</article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Changed web fetches to show as a single tool call, without a subagent row under the prompt or a separate "Message from @web-fetch" line</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></h3>
-<p>웹 페이지를 읽을 때 쓰이는 web-fetch 서브에이전트 호출이 화면에 단일 도구 호출로만 표시되도록 바뀌었다. 전에 보이던 프롬프트 아래 서브에이전트 행이나 <code>Message from @web-fetch</code> 줄은 더 이상 나타나지 않는다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Changed web fetches to show as a single tool call, without a subagent row under the prompt or a separate "Message from @web-fetch" line</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></p>
-</article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Changed `mcp_tool` hooks to block the action they guard in some cases when their server's connection or session is lost; set `"onFailure": "continue"` on the hook to let the action go ahead</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></h3>
-<p><code>mcp_tool</code> 훅이 보호하는 동작은, 그 훅을 실행하는 MCP 서버와의 연결이나 세션이 끊긴 경우 일부 상황에서 차단되도록 바뀌었다. 연결이 끊긴 상태에서도 동작을 진행시키려면 해당 훅에 설정을 지정해야 한다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Changed `mcp_tool` hooks to block the action they guard in some cases when their server's connection or session is lost; set `"onFailure": "continue"` on the hook to let the action go ahead</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></p>
-</article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Changed `claude plugin disable --all` to leave built-in plugins that are on by default alone; if an earlier run turned one off, run `claude plugin enable cc-plugin-&lt;name&gt;@builtin`</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></h3>
-<p><code>claude plugin disable --all</code>을 실행해도 기본으로 켜져 있는 내장 플러그인은 더 이상 꺼지지 않도록 바뀌었다. 이전 실행에서 이미 꺼진 경우에는 다시 켜는 명령을 별도로 실행해야 한다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Changed `claude plugin disable --all` to leave built-in plugins that are on by default alone; if an earlier run turned one off, run `claude plugin enable cc-plugin-&lt;name&gt;@builtin`</a> <span class="ref">(변경 기록 · 12/19 05:34)</span></p>
-</article>
+<p class="empty">오늘은 없음</p>
 </section>
 <section class="section"><h2>새 스킬</h2>
 <p class="empty">오늘은 없음</p>
@@ -174,7 +151,7 @@
 </main>
 
 <footer>
-  <p>생성 2026-12-20 08:29 KST</p>
+  <p>생성 2026-12-21 08:49 KST</p>
   <p><a href="https://github.com/Junroot/reddit-claude">Junroot/reddit-claude</a>가 하루 한 번 자동으로 만든다. 과거 브리프는 남기지 않고, 다시 싣지 않을 항목 목록만 남긴다.</p>
 </footer>
 
