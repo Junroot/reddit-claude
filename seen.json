@@ -678,6 +678,72 @@
       "target_key": "cl_2.1.353_98",
       "title": "Changed the folder trust dialog at launch to show only the folder or repository being trusted, one warning and a docs link, in place of lists of its rules, hooks and settings files",
       "published_on": "2026-12-20"
+    },
+    {
+      "item_id": "cl_2.1.354_113",
+      "target_key": "cl_2.1.354_113",
+      "title": "Improved subagents after you decline one of their tool calls: they're less likely to look for another way to do it",
+      "published_on": "2026-12-22"
+    },
+    {
+      "item_id": "cl_2.1.354_114",
+      "target_key": "cl_2.1.354_114",
+      "title": "Improved subagents resumed after your plan's usage limit: they're now told that files may have changed, so they're less likely to overwrite edits you made during the wait",
+      "published_on": "2026-12-22"
+    },
+    {
+      "item_id": "cl_2.1.354_121",
+      "target_key": "cl_2.1.354_121",
+      "title": "Changed skills and commands with `model: opus`, `sonnet` or `haiku` on Amazon Bedrock, Google Cloud's Agent Platform and Microsoft Foundry to use the session's version of that family",
+      "published_on": "2026-12-22"
+    },
+    {
+      "item_id": "cl_2.1.354_127",
+      "target_key": "cl_2.1.354_127",
+      "title": "Changed `mcp_tool` hooks to retry, so they may run twice, instead of blocking when their server restarts or its connection keeps dropping; set `\"onFailure\": \"block\"` to block if the retry fails",
+      "published_on": "2026-12-22"
+    },
+    {
+      "item_id": "cl_2.1.354_128",
+      "target_key": "cl_2.1.354_128",
+      "title": "Changed managed `PostToolUse` hooks: a failed tool call now stays an error when they rewrite its output, so they can't turn it into a success",
+      "published_on": "2026-12-22"
+    },
+    {
+      "item_id": "hn_50992330",
+      "target_key": "hn_50992330",
+      "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+      "published_on": "2026-12-22"
+    },
+    {
+      "item_id": "sk_Derrors/iphone-control",
+      "target_key": "derrors/iphone-control/skills/iphone-control",
+      "title": "Derrors/iphone-control",
+      "published_on": "2026-12-22"
+    },
+    {
+      "item_id": "sk_bklit/bklit-ui",
+      "target_key": "bklit/bklit-ui/skills",
+      "title": "bklit/bklit-ui",
+      "published_on": "2026-12-22"
+    },
+    {
+      "item_id": "sk_magicuidesign/magic-ui",
+      "target_key": "magicuidesign/magicui/skills/magic-ui",
+      "title": "magicuidesign/magic-ui",
+      "published_on": "2026-12-22"
+    },
+    {
+      "item_id": "sk_revylai/revyl-cli",
+      "target_key": "revylai/revyl-cli/skills/revyl-cli",
+      "title": "revylai/revyl-cli",
+      "published_on": "2026-12-22"
+    },
+    {
+      "item_id": "sk_testmu-ai/accessibility-skill",
+      "target_key": "lambdatest/agent-skills/accessibility-skill",
+      "title": "testmu-ai/accessibility-skill",
+      "published_on": "2026-12-22"
     }
   ]
 }
