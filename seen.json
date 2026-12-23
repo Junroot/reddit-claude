@@ -744,6 +744,42 @@
       "target_key": "lambdatest/agent-skills/accessibility-skill",
       "title": "testmu-ai/accessibility-skill",
       "published_on": "2026-12-22"
+    },
+    {
+      "item_id": "cl_2.1.354_130",
+      "target_key": "cl_2.1.354_130",
+      "title": "Changed plugins installed from npm to need npm 7 or later; a wrapper around `npm` has to pass on `NODE_OPTIONS` and stay in the same folder",
+      "published_on": "2026-12-23"
+    },
+    {
+      "item_id": "sk_clickhouse/loom-code",
+      "target_key": "clickhouse/loom/skills/loom-code",
+      "title": "clickhouse/loom-code",
+      "published_on": "2026-12-23"
+    },
+    {
+      "item_id": "sk_clickhouse/loom-memory",
+      "target_key": "clickhouse/loom/skills/loom-memory",
+      "title": "clickhouse/loom-memory",
+      "published_on": "2026-12-23"
+    },
+    {
+      "item_id": "sk_meta-quest/agentic-tools",
+      "target_key": "meta-quest/agentic-tools",
+      "title": "meta-quest/agentic-tools",
+      "published_on": "2026-12-23"
+    },
+    {
+      "item_id": "sk_testmu-ai/rook-skill",
+      "target_key": "lambdatest/agent-skills/rook-skill",
+      "title": "testmu-ai/rook-skill",
+      "published_on": "2026-12-23"
+    },
+    {
+      "item_id": "sk_tinyfish-io/use-tinyfish",
+      "target_key": "tinyfish-io/tinyfish-cookbook/skills/use-tinyfish",
+      "title": "tinyfish-io/use-tinyfish",
+      "published_on": "2026-12-23"
     }
   ]
 }

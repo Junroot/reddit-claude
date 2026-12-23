@@ -132,82 +132,58 @@
 
 <header>
   <h1>Claude Code 스킬·에이전트 브리프</h1>
-  <p class="asof">기준 시각 2026-12-22 11:22 KST</p>
+  <p class="asof">기준 시각 2026-12-23 09:43 KST</p>
 </header>
 
-<div class="banner attention"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 6건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 18건 수집</li><li>Hacker News 정상 — 12건 수집</li><li><b>원문 보강 부분 실패</b> — 요청 12건 중 11건 성공</li></ul></div>
+<div class="banner attention"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 1건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 13건 수집</li><li>Hacker News 정상 — 19건 수집</li><li>원문 보강 정상 — 6건</li><li><b>규약을 벗어난 원시 링크 1건</b></li></ul></div>
 
 <main>
 <section class="section"><h2>공식 변경</h2>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Improved subagents after you decline one of their tool calls: they're less likely to look for another way to do it</a> <span class="ref">(변경 기록 · 12/22 04:35)</span></h3>
-<p>서브에이전트가 도구 호출을 거부당했을 때 우회 방법을 찾아 다시 시도하는 빈도를 줄인 변경이다. 거부 의사를 더 확실히 받아들이도록 해, 승인 없이 다른 수단으로 같은 작업을 강행하는 상황을 줄여 준다.</p>
+<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Changed plugins installed from npm to need npm 7 or later; a wrapper around `npm` has to pass on `NODE_OPTIONS` and stay in the same folder</a> <span class="ref">(변경 기록 · 12/22 04:35)</span></h3>
+<p>npm으로 설치하는 플러그인이 이제 npm 7 이상을 요구하도록 바뀌었다. <code>npm</code>을 감싸는 래퍼 스크립트가 있다면 <code>NODE_OPTIONS</code> 환경 변수를 그대로 전달하고, 실행 중 같은 폴더에 머물러야 설치가 정상 동작한다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Improved subagents after you decline one of their tool calls: they're less likely to look for another way to do it</a> <span class="ref">(변경 기록 · 12/22 04:35)</span></p>
-</article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Improved subagents resumed after your plan's usage limit: they're now told that files may have changed, so they're less likely to overwrite edits you made during the wait</a> <span class="ref">(변경 기록 · 12/22 04:35)</span></h3>
-<p>플랜 사용량 한도로 중단됐다가 재개된 서브에이전트에게 대기하는 동안 파일이 바뀌었을 수 있다는 사실을 알려주는 변경이다. 사용자가 대기 중에 직접 수정한 내용을 서브에이전트가 덮어쓰는 상황을 줄여 준다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Improved subagents resumed after your plan's usage limit: they're now told that files may have changed, so they're less likely to overwrite edits you made during the wait</a> <span class="ref">(변경 기록 · 12/22 04:35)</span></p>
-</article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Changed skills and commands with `model: opus`, `sonnet` or `haiku` on Amazon Bedrock, Google Cloud's Agent Platform and Microsoft Foundry to use the session's version of that family</a> <span class="ref">(변경 기록 · 12/22 04:35)</span></h3>
-<p>스킬·커맨드에 <code>model: opus</code>, <code>sonnet</code>, <code>haiku</code>처럼 패밀리명만 지정했을 때, Amazon Bedrock·Google Cloud Agent Platform·Microsoft Foundry 환경에서는 세션이 쓰는 그 패밀리의 버전을 그대로 따르도록 바뀌었다. 클라우드 제공자별로 모델 별칭이 다르게 해석되던 불일치를 줄여 준다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Changed skills and commands with `model: opus`, `sonnet` or `haiku` on Amazon Bedrock, Google Cloud's Agent Platform and Microsoft Foundry to use the session's version of that family</a> <span class="ref">(변경 기록 · 12/22 04:35)</span></p>
-</article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Changed `mcp_tool` hooks to retry, so they may run twice, instead of blocking when their server restarts or its connection keeps dropping; set `"onFailure": "block"` to block if the retry fails</a> <span class="ref">(변경 기록 · 12/22 04:35)</span></h3>
-<p><code>mcp_tool</code> 훅이 걸린 MCP 서버가 재시작하거나 연결이 끊기는 중일 때, 이전처럼 훅을 막는 대신 자동으로 재시도하도록 바뀌어 같은 훅이 두 번 실행될 수 있다. 재시도까지 실패한 경우에만 차단하고 싶다면 설정을 바꿔야 한다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Changed `mcp_tool` hooks to retry, so they may run twice, instead of blocking when their server restarts or its connection keeps dropping; set `"onFailure": "block"` to block if the retry fails</a> <span class="ref">(변경 기록 · 12/22 04:35)</span></p>
-</article>
-<article class="entry"><h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Changed managed `PostToolUse` hooks: a failed tool call now stays an error when they rewrite its output, so they can't turn it into a success</a> <span class="ref">(변경 기록 · 12/22 04:35)</span></h3>
-<p>관리형 <code>PostToolUse</code> 훅이 실패한 도구 호출의 출력을 다시 쓰더라도, 그 호출은 계속 실패 상태로 남도록 바뀌었다. 훅이 출력만 바꿔서 실패를 성공으로 둔갑시키던 경우를 막아 준다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Changed managed `PostToolUse` hooks: a failed tool call now stays an error when they rewrite its output, so they can't turn it into a success</a> <span class="ref">(변경 기록 · 12/22 04:35)</span></p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Changed plugins installed from npm to need npm 7 or later; a wrapper around `npm` has to pass on `NODE_OPTIONS` and stay in the same folder</a> <span class="ref">(변경 기록 · 12/22 04:35)</span></p>
 </article>
 </section>
 <section class="section"><h2>새 스킬</h2>
-<article class="entry"><h3><a href="https://github.com/magicuidesign/magicui/tree/main/skills/magic-ui">magicuidesign/magic-ui</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>React/Next.js·Tailwind 프로젝트에 Magic UI의 애니메이션 컴포넌트(마키, 글로브, 버튼 효과 등)를 추가·커스터마이징·트러블슈팅하는 스킬이다. 정적인 섹션을 인터랙티브한 UI로 바꾸거나 커스텀 애니메이션 코드를 Magic UI 컴포넌트로 교체할 때 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p><code>shadcn</code>이 초기화되어 있지 않다면 먼저 실행한다.</p><ul><li><code>npx shadcn@4.24.1 init</code></li></ul><p><code>components.json</code>에 <code>@magicui</code> 레지스트리를 등록한 뒤, 컴포넌트를 미리 보고 설치한다.</p><ul><li><code>npx shadcn@4.24.1 view @magicui/&lt;component-slug&gt;</code></li><li><code>npx shadcn@4.24.1 add @magicui/&lt;component-slug&gt; --dry-run</code></li><li><code>npx shadcn@4.24.1 add @magicui/&lt;component-slug&gt;</code></li></ul></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 magicuidesign · 스타 24,403 · 셸 실행·네트워크 전송 있음 — npx로 shadcn CLI를 실행해 Magic UI 레지스트리(magicui.design)에서 컴포넌트 코드를 내려받아 프로젝트에 설치한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/magicuidesign/magicui/tree/main/skills/magic-ui">magicuidesign/magic-ui</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 24,403</p>
+<article class="entry"><h3><a href="https://github.com/tinyfish-io/tinyfish-cookbook/tree/main/skills/use-tinyfish">tinyfish-io/use-tinyfish</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>TinyFish CLI로 웹 검색, URL 콘텐츠 수집, 웹사이트 자동화를 수행하는 스킬이다. 최신 정보 조회, 페이지 요약, 가격·제품 정보 추출처럼 실시간 웹 데이터나 페이지 상호작용이 필요한 작업에 쓴다.</p><p>검색부터 브라우저 자동화까지 네 가지 도구 중 가장 가벼운 것부터 단계적으로 올려 쓰도록 안내한다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p><code>npm install -g @tiny-fish/cli</code>로 CLI를 설치한다.</p><p>인증은 <code>tinyfish auth login --source openclaw</code>를 실행하거나 <code>TINYFISH_API_KEY</code> 환경 변수를 설정한다.</p></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 tinyfish-io · 스타 2,374 · 셸 실행·네트워크 전송 있음 — SKILL.md가 tinyfish CLI로 웹 검색과 페이지 수집, 브라우저 자동화를 수행해 외부 서버로 요청을 보낸다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/tinyfish-io/tinyfish-cookbook/tree/main/skills/use-tinyfish">tinyfish-io/use-tinyfish</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 2,374</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/bklit/bklit-ui/tree/main/skills">bklit/bklit-ui</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>shadcn/ui 기반 React와 Expo 베타 React Native용 애니메이션 차트 컴포넌트 모음인 Bklit UI를 다루는 스킬이다. 차트를 프로젝트에 복사해 테마를 바꾸거나 기존 차트 라이브러리에서 마이그레이션할 때 쓴다.</p>
+<article class="entry"><h3><a href="https://github.com/LambdaTest/agent-skills/tree/main/rook-skill">testmu-ai/rook-skill</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>Rook CLI로 사용자가 소유한 AI 에이전트를 테스트·평가·레드팀하는 스킬이다. Rook이 시나리오를 만들고 대상 에이전트를 호출한 뒤 결과를 채점하며, 회귀 점검이나 보안 점검에 쓴다.</p><p>대상 프로필에 <code>write: true</code> 호출이 있으면 실제 에이전트에 영향을 줄 수 있어 별도 승인이 필요하다.</p>
+<div class="usage"><span class="label">설치·적용</span> <ul><li><code>rook doctor</code>, <code>rook status --json</code>, <code>rook plan --json</code>으로 현재 상태를 확인한다.</li><li><code>rook login</code>으로 로그인하거나 CI에서는 <code>LT_USERNAME</code>, <code>LT_ACCESS_KEY</code>를 설정한다.</li><li><code>rook project use</code>로 프로젝트를 고르고, <code>rook explore . --json</code>으로 에이전트를 찾은 뒤 <code>rook agent use</code>로 선택한다.</li><li><code>rook generate --json</code>으로 시나리오를 만들고 <code>rook run --json</code>(또는 <code>rook run --local --json</code>)으로 실행한 뒤 <code>rook report</code>로 결과를 읽는다.</li></ul></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 testmu-ai · 스타 415 · 셸 실행·네트워크 전송 있음 — SKILL.md가 Rook CLI로 로그인해 TestMu AI 서버와 통신하고, write:true 호출이 있는 프로필을 통해 실제 대상 에이전트를 호출할 수 있다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/LambdaTest/agent-skills/tree/main/rook-skill">testmu-ai/rook-skill</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 415</p>
+</article>
+<article class="entry"><h3><a href="https://github.com/ClickHouse/loom/tree/main/skills/loom-code">clickhouse/loom-code</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>ClickHouse의 Loom 코드 인덱스를 MCP 도구로 조회해 grep보다 먼저 쓰는 스킬이다. 심볼 정의, 호출자, 변경 영향 범위, PR 히스토리 같은 질문에 답하는 데 쓰며, 인덱싱되지 않은 저장소에서는 적용되지 않는다.</p>
 <div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 bklit · 스타 2,252 · 셸 실행·네트워크 전송 없음 (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/bklit/bklit-ui/tree/main/skills">bklit/bklit-ui</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 2,252</p>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 clickhouse · 스타 391 · 셸 실행·네트워크 전송 있음 — SKILL.md가 loom_op 등 MCP 호출과 HTTP GET 상태 확인으로 코드 질의를 Loom 서버로 전송한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/ClickHouse/loom/tree/main/skills/loom-code">clickhouse/loom-code</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 391</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/Derrors/iphone-control/tree/main/skills/iphone-control">Derrors/iphone-control</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>USB나 Wi-Fi로 연결된 실제 iPhone·iPad를 MCP 서버를 통해 제어하는 스킬이다. iOS/iPadOS UI 자동화, 요소·스크린샷 조회, 리스트 스크롤, 텍스트 입력, 알림 처리, 앱 로그·크래시 디버깅, WKWebView/Safari 페이지 점검에 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p>USB 또는 Wi-Fi로 연결된 단일 데몬(<code>iphone-control daemon</code>)이 기기를 제어하며, 여러 대를 쓸 때는 이름이 붙은 인스턴스로 병렬 제어한다. <code>iphone_status</code>나 <code>iphone_list_elements</code>/<code>iphone_screenshot</code>으로 먼저 화면을 확인한 뒤, 가능하면 좌표 대신 <code>iphone_tap_element</code>로 텍스트 기반 조작을 한다.</p></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 Derrors · 스타 718 · 셸 실행·네트워크 전송 있음 — daemon 명령으로 실제 기기를 원격 제어하며, SKILL.md 자체가 결제·주문·송금·메시지 전송처럼 되돌리기 어려운 동작 전에는 사용자 확인을 거치라고 명시하고 있다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/Derrors/iphone-control/tree/main/skills/iphone-control">Derrors/iphone-control</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 718</p>
+<article class="entry"><h3><a href="https://github.com/ClickHouse/loom/tree/main/skills/loom-memory">clickhouse/loom-memory</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>결정, 요구사항, 사실처럼 다음 세션에서도 믿고 쓸 정보를 Loom MCP로 저장하고 불러오는 스킬이다. 사용자가 선택지를 확정하거나 사실을 정정할 때, 또는 작업이 끝날 때 기록을 남기는 데 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 clickhouse · 스타 391 · 셸 실행·네트워크 전송 있음 — SKILL.md가 memory.set, decision.record 등 MCP 호출과 HTTP GET 상태 확인으로 내용을 Loom 서버에 저장·조회한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/ClickHouse/loom/tree/main/skills/loom-memory">clickhouse/loom-memory</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 391</p>
 </article>
-<article class="entry"><h3><a href="https://github.com/RevylAI/revyl-cli/tree/main/skills/revyl-cli">revylai/revyl-cli</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>Revyl CLI로 클라우드의 iOS 시뮬레이터·Android 에뮬레이터·웹 브라우저에서 앱을 실행·검증하고, Revyl 테스트를 작성·임포트·최적화·분석하는 스킬이다. PR 설명 자료나 보고서 같은 공유용 아티팩트를 만들 때도 범용 도구보다 우선 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p>디바이스 접근성 설정을 적용해 iOS 시뮬레이터, Android 에뮬레이터, Chrome 웹 세션을 띄우거나 실행 중인 세션의 설정을 바꿀 수 있다.</p><ul><li><code>revyl device start --platform android --font-size 2.0 --appearance dark --bold-text --reduce-motion --display-size largest --increase-contrast</code></li><li><code>revyl device start --platform ios --font-size ax-xl --appearance dark --increase-contrast</code></li><li><code>revyl device a11y set --viewport 320 --zoom 100 --session-id "$WEB_SESSION_ID"</code></li></ul></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 revylai · 스타 527 · 셸 실행·네트워크 전송 있음 — revyl CLI 명령으로 클라우드 디바이스·브라우저 세션을 실행하고 제어한다. SKILL.md는 로그인 우회 설정을 스스로 추가하지 말고, 필요하면 사용자에게 먼저 물어보라고 명시한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/RevylAI/revyl-cli/tree/main/skills/revyl-cli">revylai/revyl-cli</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 527</p>
-</article>
-<article class="entry"><h3><a href="https://github.com/LambdaTest/agent-skills/tree/main/accessibility-skill">testmu-ai/accessibility-skill</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>Selenium·Playwright·Cypress 테스트에 드라이버 capability를 켜서 WCAG 접근성 스캔을 추가하는 TestMu AI 클라우드 연동 스킬이다. 기존 자동화 스위트에 접근성 점검을 더하거나, MCP 서버로 스캔 결과를 코드에서 직접 읽어 빌드를 게이트하고 싶을 때 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p><code>accessibility: true</code> capability를 켜고 프레임워크별로 스캔을 실행한다.</p><ul><li>Selenium: <code>driver.executeScript("lambda-accessibility-scan")</code>으로 특정 시점에 스캔하거나, <code>accessibility.autoscan</code>을 켜서 매 네비게이션마다 스캔한다. <code>mvn test</code>로 실행</li><li>Playwright: 내부 스캔 확장을 한 번 로드한 뒤 <code>npx playwright test</code>로 실행</li><li>Cypress: <code>lambdatest-config.json</code>에 capability를 설정하고 <code>lambdatest-cypress-cli run</code>으로 실행</li><li>인증: <code>LT_USERNAME</code>, <code>LT_ACCESS_KEY</code> 환경변수를 설정</li></ul></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 testmu-ai · 스타 414 · 셸 실행·네트워크 전송 있음 — 테스트 실행 중 접근성 스캔 결과가 TestMu AI(LambdaTest) 클라우드 대시보드로 전송되고, 인증에 환경변수로 넣은 계정 키를 사용한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/LambdaTest/agent-skills/tree/main/accessibility-skill">testmu-ai/accessibility-skill</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 414</p>
+<article class="entry"><h3><a href="https://github.com/meta-quest/agentic-tools">meta-quest/agentic-tools</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>Meta Quest·Horizon OS 개발용 스킬 44개를 <code>metavr</code> CLI와 MCP 서버로 묶은 저장소다. 기기 관리, 앱 제어, 성능 측정, 문서 검색 등 Meta VR 개발 작업을 자동화할 때 설치해 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> <ul><li><code>metavr init</code>으로 지원되는 에이전트에 스킬과 MCP 서버를 한 번에 설정한다.</li><li>Claude Code에서는 <code>/plugin marketplace add meta-quest/agentic-tools</code> 실행 후 <code>/plugin install meta-vr@meta-vr</code>로 설치한다.</li><li>metavr CLI 자체가 없다면 <code>curl -fsSL https://developers.meta.com/vr/install-cli/ | sh</code>(macOS/Linux) 또는 <code>npx -y metavr --version</code>으로 설치한다.</li></ul></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 meta-quest · 스타 317 · 셸 실행·네트워크 전송 있음 — README가 curl로 설치 스크립트를 내려받아 실행하고, metavr CLI로 기기와 MCP 서버에 연결해 통신한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/meta-quest/agentic-tools">meta-quest/agentic-tools</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 317</p>
 </article>
 </section>
 <section class="section"><h2>커뮤니티 논의</h2>
-<article class="entry"><h3><a href="https://news.ycombinator.com/item?id=50992330">4k malicious agent skills on skills.sh deliver a Windows infostealer</a> <span class="ref">(HN · 12/22 00:50)</span></h3>
-<p>skills.sh에 올라온 스킬 중 약 4천 개가 설치 시 윈도우 인포스틸러를 심도록 설계됐다는 폭로성 글이다. 댓글에서는 스킬이 MCP보다 보안이 허술하다는 비판과, npm처럼 검증되지 않은 배포 구조가 그대로 공격 표면이 됐다는 지적, 큐레이션·심사를 거치는 스킬 스토어가 필요하다는 제안이 나왔다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="source-line"><span class="label">출처</span> <a href="https://news.ycombinator.com/item?id=50992330">4k malicious agent skills on skills.sh deliver a Windows infostealer</a> <span class="ref">(HN · 12/22 00:50)</span> HN 280점</p>
-</article>
+<p class="empty">오늘은 없음</p>
 </section>
 </main>
 
 <footer>
-  <p>생성 2026-12-22 11:27 KST</p>
+  <p>생성 2026-12-23 09:48 KST</p>
   <p><a href="https://github.com/Junroot/reddit-claude">Junroot/reddit-claude</a>가 하루 한 번 자동으로 만든다. 과거 브리프는 남기지 않고, 다시 싣지 않을 항목 목록만 남긴다.</p>
 </footer>
 
