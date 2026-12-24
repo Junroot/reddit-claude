@@ -780,6 +780,36 @@
       "target_key": "tinyfish-io/tinyfish-cookbook/skills/use-tinyfish",
       "title": "tinyfish-io/use-tinyfish",
       "published_on": "2026-12-23"
+    },
+    {
+      "item_id": "hn_51001491",
+      "target_key": "day50-dev/unrefuse",
+      "title": "Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals",
+      "published_on": "2026-12-24"
+    },
+    {
+      "item_id": "sk_ParthJadhav/app-store-screenshots",
+      "target_key": "parthjadhav/app-store-screenshots",
+      "title": "ParthJadhav/app-store-screenshots",
+      "published_on": "2026-12-24"
+    },
+    {
+      "item_id": "sk_ParthJadhav/ios-marketing-capture",
+      "target_key": "parthjadhav/ios-marketing-capture",
+      "title": "ParthJadhav/ios-marketing-capture",
+      "published_on": "2026-12-24"
+    },
+    {
+      "item_id": "sk_shifulegend/claude-ready",
+      "target_key": "shifulegend/claude-ready/skills/claude-ready",
+      "title": "shifulegend/claude-ready",
+      "published_on": "2026-12-24"
+    },
+    {
+      "item_id": "sk_testmu-ai/embody",
+      "target_key": "lambdatest/embody/.agents/skills/embody",
+      "title": "testmu-ai/embody",
+      "published_on": "2026-12-24"
     }
   ]
 }
