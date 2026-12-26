@@ -810,6 +810,12 @@
       "target_key": "lambdatest/embody/.agents/skills/embody",
       "title": "testmu-ai/embody",
       "published_on": "2026-12-24"
+    },
+    {
+      "item_id": "hn_51053961",
+      "target_key": "hn_51053961",
+      "title": "/visualize (open-source skill to visualize anything)",
+      "published_on": "2026-12-26"
     }
   ]
 }
