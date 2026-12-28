@@ -816,6 +816,30 @@
       "target_key": "hn_51053961",
       "title": "/visualize (open-source skill to visualize anything)",
       "published_on": "2026-12-26"
+    },
+    {
+      "item_id": "sk_hyhmrright/brooks-review",
+      "target_key": "hyhmrright/brooks-lint/skills/brooks-review",
+      "title": "hyhmrright/brooks-review",
+      "published_on": "2026-12-28"
+    },
+    {
+      "item_id": "sk_mem9-ai/drive9",
+      "target_key": "mem9-ai/drive9/skills/drive9",
+      "title": "mem9-ai/drive9",
+      "published_on": "2026-12-28"
+    },
+    {
+      "item_id": "sk_memorax-ai/memorax-code",
+      "target_key": "memorax-ai/memorax-code/packages/ts/memorax-code-codex-adapter/skills/memorax-code",
+      "title": "memorax-ai/memorax-code",
+      "published_on": "2026-12-28"
+    },
+    {
+      "item_id": "sk_pnetcloud/plex",
+      "target_key": "pnetcloud/plex-ai",
+      "title": "pnetcloud/plex",
+      "published_on": "2026-12-28"
     }
   ]
 }

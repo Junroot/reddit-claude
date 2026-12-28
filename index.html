@@ -132,18 +132,40 @@
 
 <header>
   <h1>Claude Code 스킬·에이전트 브리프</h1>
-  <p class="asof">기준 시각 2026-12-27 08:59 KST</p>
+  <p class="asof">기준 시각 2026-12-28 09:13 KST</p>
 </header>
 
-<div class="banner"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 0건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 0건 수집</li><li>Hacker News 정상 — 11건 수집</li></ul></div>
+<div class="banner attention"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 0건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 9건 수집</li><li>Hacker News 정상 — 16건 수집</li><li>원문 보강 정상 — 4건</li><li><b>규약을 벗어난 원시 링크 4건</b></li></ul></div>
 
 <main>
-<p class="empty">오늘은 통과한 항목이 없다.</p>
 <section class="section"><h2>공식 변경</h2>
 <p class="empty">오늘은 없음</p>
 </section>
 <section class="section"><h2>새 스킬</h2>
-<p class="empty">오늘은 없음</p>
+<article class="entry"><h3><a href="https://github.com/memorax-ai/memorax-code/tree/main/packages/ts/memorax-code-codex-adapter/skills/memorax-code">memorax-ai/memorax-code</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>코딩 세션과 저장소, 업무 문서, 개인 선호 전반을 아우르는 기억 라우터 스킬로, 요청을 코딩 메모리·저장소 메모리·업무 메모리·개인 메모리 중 맞는 참조 파일로 분기해 저장하거나 불러온다. 과거 결정이나 수정 사항을 다음 세션이나 다른 에이전트에서도 이어받고 싶을 때 쓴다.</p><p>설명에 적힌 호출 조건이 매우 넓어서, 답하거나 되묻기 전에 선제적으로 스스로를 호출하라는 지시까지 포함하고 있다.</p>
+<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 memorax-ai · 스타 2,180 · 셸 실행·네트워크 전송 없음 (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/memorax-ai/memorax-code/tree/main/packages/ts/memorax-code-codex-adapter/skills/memorax-code">memorax-ai/memorax-code</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 2,180</p>
+</article>
+<article class="entry"><h3><a href="https://github.com/hyhmrright/brooks-lint/tree/main/skills/brooks-review">hyhmrright/brooks-review</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>PR이나 diff, 함수, 붙여넣은 코드를 고전 소프트웨어 공학서 14권의 원칙에 비추어 검토하는 리뷰 스킬이다. 실제로 증명 가능한 동작·설계·부패(decay) 위반만 위치·근거·심각도·수정 방향과 함께 보고하도록 설계되어 있다.</p><p>테스트 스위트 품질 검사나 전체 아키텍처 감사, 코드 생성에는 쓰지 않는다.</p>
+<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 hyhmrright · 스타 1,629 · 셸 실행·네트워크 전송 없음 (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/hyhmrright/brooks-lint/tree/main/skills/brooks-review">hyhmrright/brooks-review</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 1,629</p>
+</article>
+<article class="entry"><h3><a href="https://github.com/pnetcloud/plex-ai">pnetcloud/plex</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>Codex, Claude Code, Google Antigravity 세 클라이언트에서 PM·탐색·개발·리뷰·QA 등 전문 역할을 나눠 조율하는 멀티 에이전트 오케스트레이션 하네스다. 하나의 목표와 검증 기준을 주면 역할을 배정해 작업을 진행시키고 각자 확인한 결과를 보고받고 싶을 때 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p>프로젝트 디렉터리에서 다음 설치 스크립트를 실행한다. Git, curl, 사용할 클라이언트 CLI, uv 또는 Python 3.11+이 필요하며, 원문은 실행 전 설치 스크립트를 직접 검토하라고 권한다.</p><ul><li><code>curl -fsSL https://raw.githubusercontent.com/pnetcloud/plex-ai/main/install.sh | bash</code></li><li>Codex에서 프로젝트 로컬 스킬을 쓰는 개발 모드: <code>curl -fsSL https://raw.githubusercontent.com/pnetcloud/plex-ai/main/install.sh | bash -s -- --dev --client codex</code></li></ul><p>설치 후 클라이언트 세션에서 Codex는 <code>$plex</code>, Claude Code는 <code>/plex:plex</code>, Antigravity는 <code>Use Plex</code>로 호출한다.</p></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 pnetcloud · 스타 187 · 셸 실행·네트워크 전송 있음 — README의 설치 명령이 GitHub에서 받은 install.sh를 curl로 내려받아 bash로 곧바로 실행한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/pnetcloud/plex-ai">pnetcloud/plex</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 187</p>
+</article>
+<article class="entry"><h3><a href="https://github.com/mem9-ai/drive9/tree/main/skills/drive9">mem9-ai/drive9</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>TiDB와 S3 기반으로 에이전트의 파일을 세션 종료, 컨테이너 재시작, 에이전트 간 인계를 넘어 유지시키는 영속 파일시스템 스킬이다. drive9 CLI나 MCP 서버로 파일을 저장·읽기·시맨틱 검색하고 로컬에 FUSE로 마운트하고 싶을 때 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p>다음 명령으로 <code>drive9</code> CLI를 설치하고, <code>drive9 ctx show</code>에 활성 컨텍스트가 없으면 새로 만든다.</p><ul><li>macOS/Linux: <code>curl -fsSL https://drive9.ai/install.sh | sh</code> 이후 <code>drive9 create</code></li><li>Windows PowerShell: <code>irm https://drive9.ai/install.ps1 | iex</code> 이후 <code>drive9 create</code></li></ul><p><code>drive9 create</code>는 워크스페이스를 만들고 자격 증명을 <code>~/.drive9/config</code>에 쓴다. API 키나 볼트 토큰을 채팅이나 소스 코드에 복사하거나 출력하지 말라고 명시되어 있다.</p><p>Claude Code 등 MCP를 지원하는 호스트에서는 <code>drive9 mcp</code>로 내장 stdio MCP 서버를 띄우며, <code>--context</code>, <code>--root</code>, <code>--read-only</code>, <code>--max-read-bytes</code> 같은 안전 플래그를 쓸 수 있다.</p></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 mem9-ai · 스타 133 · 셸 실행·네트워크 전송 있음 — 설치 스크립트를 원격 URL에서 받아 셸로 실행하고, drive9 CLI와 MCP 서버가 파일을 TiDB·S3 기반 원격 스토리지에 저장·전송한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/mem9-ai/drive9/tree/main/skills/drive9">mem9-ai/drive9</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 133</p>
+</article>
 </section>
 <section class="section"><h2>커뮤니티 논의</h2>
 <p class="empty">오늘은 없음</p>
@@ -151,7 +173,7 @@
 </main>
 
 <footer>
-  <p>생성 2026-12-27 09:00 KST</p>
+  <p>생성 2026-12-28 09:16 KST</p>
   <p><a href="https://github.com/Junroot/reddit-claude">Junroot/reddit-claude</a>가 하루 한 번 자동으로 만든다. 과거 브리프는 남기지 않고, 다시 싣지 않을 항목 목록만 남긴다.</p>
 </footer>
 
