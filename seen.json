@@ -840,6 +840,24 @@
       "target_key": "pnetcloud/plex-ai",
       "title": "pnetcloud/plex",
       "published_on": "2026-12-28"
+    },
+    {
+      "item_id": "sk_Dsadd4/AgentFigureGallery",
+      "target_key": "dsadd4/agentfiguregallery",
+      "title": "Dsadd4/AgentFigureGallery",
+      "published_on": "2026-12-29"
+    },
+    {
+      "item_id": "sk_EverMind-AI/everos-memory",
+      "target_key": "evermind-ai/everos/skills/everos-memory",
+      "title": "EverMind-AI/everos-memory",
+      "published_on": "2026-12-29"
+    },
+    {
+      "item_id": "sk_KINGSTON-115/pid-tuning",
+      "target_key": "kingston-115/llm-pid-tuner/skills/pid-tuning",
+      "title": "KINGSTON-115/pid-tuning",
+      "published_on": "2026-12-29"
     }
   ]
 }
