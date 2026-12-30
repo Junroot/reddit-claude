@@ -132,34 +132,18 @@
 
 <header>
   <h1>Claude Code 스킬·에이전트 브리프</h1>
-  <p class="asof">기준 시각 2026-12-29 12:12 KST</p>
+  <p class="asof">기준 시각 2026-12-30 10:33 KST</p>
 </header>
 
-<div class="banner attention"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 0건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 6건 수집</li><li>Hacker News 정상 — 20건 수집</li><li>원문 보강 정상 — 3건</li><li><b>규약을 벗어난 원시 링크 1건</b></li></ul></div>
+<div class="banner"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 0건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 3건 수집</li><li>Hacker News 정상 — 20건 수집</li></ul></div>
 
 <main>
+<p class="empty">오늘은 통과한 항목이 없다.</p>
 <section class="section"><h2>공식 변경</h2>
 <p class="empty">오늘은 없음</p>
 </section>
 <section class="section"><h2>새 스킬</h2>
-<article class="entry"><h3><a href="https://github.com/EverMind-AI/EverOS/tree/main/skills/everos-memory">EverMind-AI/everos-memory</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>EverOS가 제공하는 로컬 우선 마크다운 영구 메모리를 MCP로 연결해, 에이전트가 사용자 선호나 결정을 기억하고 이전 세션 내용을 검색·조회·삭제할 수 있게 하는 스킬이다. 사용자가 무언가를 기억해 달라고 하거나 과거에 저장한 메모리를 찾거나 지우고 싶을 때 쓴다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p>스킬을 설치하는 것만으로는 MCP 서버가 자동 등록되지 않는다. 자체 호스팅 중인 EverOS 서버에 클라이언트를 직접 연결해야 한다.</p><ul><li>Claude Code 같은 클라이언트의 MCP 설정 파일에 <code>everos</code> 서버 항목을 추가하고 주소를 <code>http://127.0.0.1:8000/mcp</code>로 지정한다.</li></ul></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 EverMind-AI · 스타 14,224 · 셸 실행·네트워크 전송 있음 — MCP 도구 호출로 메모리 데이터를 로컬 EverOS 서버나 원격 EverOS Cloud로 전송한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/EverMind-AI/EverOS/tree/main/skills/everos-memory">EverMind-AI/everos-memory</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 14,224</p>
-</article>
-<article class="entry"><h3><a href="https://github.com/KINGSTON-115/llm-pid-tuner/tree/dev/skills/pid-tuning">KINGSTON-115/pid-tuning</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>PID나 명시적으로 정의된 피드백 컨트롤러를 응답 로그와 시뮬레이션, 제한된 실험으로 진단하고 튜닝하는 스킬이다. 오버슈트, 진동, 느린 추종, 정상상태 오차처럼 근거 기반 게인 제안이 필요할 때 쓰며, 범용 LLM 튜닝 용도는 아니다.</p>
-<div class="usage"><span class="label">설치·적용</span> <p>로그를 요약하려면 <code>scripts/pid_lab.py analyze</code>를 실행한다. 제안한 게인 변경은 적용 전에 <code>scripts/pid_lab.py check-update --file proposal.json</code>으로 한도를 벗어나는지 검증한다.</p><p>실행 예제가 필요하면 <code>assets/thermal-demo.json</code>을 <code>simulate</code>와 함께 사용해 볼 수 있다.</p></div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 KINGSTON-115 · 스타 935 · 셸 실행·네트워크 전송 있음 — scripts/pid_lab.py를 로컬에서 실행해 로그를 분석하고 게인 변경 제안을 검증하며, 번들 스크립트 자체는 실제 장비에 연결하지 않는다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/KINGSTON-115/llm-pid-tuner/tree/dev/skills/pid-tuning">KINGSTON-115/pid-tuning</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 935</p>
-</article>
-<article class="entry"><h3><a href="https://github.com/Dsadd4/AgentFigureGallery">Dsadd4/AgentFigureGallery</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p>Nature 계열 저널의 그림 1만 6천여 장을 모은 참조 자료로 과학 플로팅 에이전트의 "취향"을 학습시키는 스킬이다. Claude Code를 비롯한 여러 코딩 에이전트가 한 문장짜리 요청만 받아도 참조 자료와 사용자 스타일 가이드를 바탕으로 Python/Matplotlib 코드를 작성·실행해 출판 품질의 그림을 만들도록 돕는다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 Dsadd4 · 스타 729 · 셸 실행·네트워크 전송 있음 — 에이전트가 로컬에서 Python/Matplotlib 스크립트와 agentfiguregallery inspect 명령을 실행해 그림을 생성하고 검사한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/Dsadd4/AgentFigureGallery">Dsadd4/AgentFigureGallery</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 729</p>
-</article>
+<p class="empty">오늘은 없음</p>
 </section>
 <section class="section"><h2>커뮤니티 논의</h2>
 <p class="empty">오늘은 없음</p>
@@ -167,7 +151,7 @@
 </main>
 
 <footer>
-  <p>생성 2026-12-29 12:15 KST</p>
+  <p>생성 2026-12-30 10:35 KST</p>
   <p><a href="https://github.com/Junroot/reddit-claude">Junroot/reddit-claude</a>가 하루 한 번 자동으로 만든다. 과거 브리프는 남기지 않고, 다시 싣지 않을 항목 목록만 남긴다.</p>
 </footer>
 
