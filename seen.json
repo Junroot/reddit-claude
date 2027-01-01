@@ -2,120 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "item_id": "cl_2.1.333_13",
-      "target_key": "cl_2.1.333_13",
-      "title": "Added `session.end` for mods when Claude Code restarts itself (as on /tui) and, with the new reason `unload`, when the mod's plugin is turned off or uninstalled",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "cl_2.1.333_25",
-      "target_key": "cl_2.1.333_25",
-      "title": "Added a `session.load` event for `/resume`, `/clear`, `/branch` and `/rewind` that a mod can veto; hooks on `*` or `session.*` now hear it",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "cl_2.1.333_26",
-      "target_key": "cl_2.1.333_26",
-      "title": "Added a `session.state` event for mods (busy, waiting, idle), with `state` on `$.session.info()`; existing `*` and `session.*` hooks start hearing it",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "cl_2.1.333_28",
-      "target_key": "cl_2.1.333_28",
-      "title": "Added the `ui.key` mod event: in the terminal, a hook that names it can pass on or take a key pressed at the prompt, in a pane or above the prompt, or swap it for an editing or moving action",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "cl_2.1.333_34",
-      "target_key": "cl_2.1.333_34",
-      "title": "Added a `Placeholder` render site so a mod can set the empty prompt's dim example line, and an \"Example prompts\" switch in `/plugin` to turn the \"Try …\" examples off",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "cl_2.1.333_40",
-      "target_key": "cl_2.1.333_40",
-      "title": "Added read-only `$.state` values for mods under `plugin: \"engine\"`: the permission mode and rules, MCP servers and terminal focus",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "cl_2.1.333_41",
-      "target_key": "cl_2.1.333_41",
-      "title": "Added a read-only `$.state` value for mods under `plugin: \"engine\"`: the loaded plugins",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "cl_2.1.333_6",
-      "target_key": "cl_2.1.333_6",
-      "title": "Added a `Runs` list to `claude plugin validate` for the commands and servers that a plugin's or marketplace's own files name",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "cl_2.1.333_7",
-      "target_key": "cl_2.1.333_7",
-      "title": "Added a Built-in tab to `/plugin` that lists built-in plugins by group with plain names, and shows the ones your organization's settings lock on or off",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "cl_2.1.333_9",
-      "target_key": "cl_2.1.333_9",
-      "title": "Added the names a mod registers to `claude plugin validate --json`, with a mark on calls that may register other names",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "hn_50698797",
-      "target_key": "hn_50698797",
-      "title": "People report Claude sabotages any ML-related projects/tasks",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "hn_50710011",
-      "target_key": "hn_50710011",
-      "title": "From one Claude Code session to a team of agents",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "sk_BingoWon/apple-dev-docs",
-      "target_key": "bingowon/apple-rag-mcp/skills/apple-dev-docs",
-      "title": "BingoWon/apple-dev-docs",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "sk_CHSZLab/aae",
-      "target_key": "chszlab/agenticalgorithmengineering",
-      "title": "CHSZLab/aae",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "sk_CSS-Electronics/cansub-reverse-engineering",
-      "target_key": "css-electronics/can-bus-reverse-engineering-skills/.claude/skills/cansub-reverse-engineering",
-      "title": "CSS-Electronics/cansub-reverse-engineering",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "sk_anysearch-ai/anysearch",
-      "target_key": "anysearch-ai/anysearch-skill",
-      "title": "anysearch-ai/anysearch",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "sk_goul4rt/lgpd-skills",
-      "target_key": "goul4rt/lgpd-skills",
-      "title": "goul4rt/lgpd-skills",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "sk_off-grid-ai/skills",
-      "target_key": "off-grid-ai/skills",
-      "title": "off-grid-ai/skills",
-      "published_on": "2026-12-01"
-    },
-    {
-      "item_id": "sk_qingsongcui/contextcore",
-      "target_key": "qingsongcui/contextcore",
-      "title": "qingsongcui/contextcore",
-      "published_on": "2026-12-01"
-    },
-    {
       "item_id": "cl_2.1.333_155",
       "target_key": "cl_2.1.333_155",
       "title": "Improved input responsiveness during tool calls in long sessions with many hooks configured",
@@ -780,6 +666,24 @@
       "target_key": "kingston-115/llm-pid-tuner/skills/pid-tuning",
       "title": "KINGSTON-115/pid-tuning",
       "published_on": "2026-12-29"
+    },
+    {
+      "item_id": "sk_gnawbit/tabretake",
+      "target_key": "gnawbit/tabretake",
+      "title": "gnawbit/tabretake",
+      "published_on": "2027-01-01"
+    },
+    {
+      "item_id": "sk_kokonut-labs/kokonutui",
+      "target_key": "kokonut-labs/kokonutui/plugins/kokonutui/skills/kokonutui",
+      "title": "kokonut-labs/kokonutui",
+      "published_on": "2027-01-01"
+    },
+    {
+      "item_id": "sk_lusor-ai/phone-cli",
+      "target_key": "lusor-ai/phone-cli/skills/phone",
+      "title": "lusor-ai/phone-cli",
+      "published_on": "2027-01-01"
     }
   ]
 }
