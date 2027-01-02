@@ -132,33 +132,21 @@
 
 <header>
   <h1>Claude Code 스킬·에이전트 브리프</h1>
-  <p class="asof">기준 시각 2027-01-01 10:37 KST</p>
+  <p class="asof">기준 시각 2027-01-02 10:36 KST</p>
 </header>
 
-<div class="banner"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 0건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 5건 수집</li><li>Hacker News 정상 — 16건 수집</li><li>원문 보강 정상 — 3건</li></ul></div>
+<div class="banner"><b>이번 회차 수집 상태</b><ul><li>변경 기록 정상 — 0건 수집</li><li>공식 마켓플레이스 정상 — 0건 수집</li><li>커뮤니티 스킬 목록 정상 — 3건 수집</li><li>Hacker News 정상 — 15건 수집</li><li>원문 보강 정상 — 1건</li></ul></div>
 
 <main>
 <section class="section"><h2>공식 변경</h2>
 <p class="empty">오늘은 없음</p>
 </section>
 <section class="section"><h2>새 스킬</h2>
-<article class="entry"><h3><a href="https://github.com/kokonut-labs/kokonutui/tree/main/plugins/kokonutui/skills/kokonutui">kokonut-labs/kokonutui</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p class="empty">요약을 만들지 못했다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 kokonut-labs · 스타 2,554 · 셸 실행·네트워크 전송 확인 못 함 (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/kokonut-labs/kokonutui/tree/main/plugins/kokonutui/skills/kokonutui">kokonut-labs/kokonutui</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 2,554</p>
-</article>
-<article class="entry"><h3><a href="https://github.com/lusor-ai/phone-cli/tree/main/skills/phone">lusor-ai/phone-cli</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p class="empty">요약을 만들지 못했다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 lusor-ai · 스타 544 · 셸 실행·네트워크 전송 확인 못 함 (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/lusor-ai/phone-cli/tree/main/skills/phone">lusor-ai/phone-cli</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 544</p>
-</article>
-<article class="entry"><h3><a href="https://github.com/gnawbit/tabretake">gnawbit/tabretake</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
-<p class="empty">요약을 만들지 못했다.</p>
-<div class="usage"><span class="label">설치·적용</span> 원문 참고</div>
-<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 gnawbit · 스타 195 · 셸 실행·네트워크 전송 확인 못 함 (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
-<p class="source-line"><span class="label">출처</span> <a href="https://github.com/gnawbit/tabretake">gnawbit/tabretake</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 195</p>
+<article class="entry"><h3><a href="https://github.com/fournarin/claymation/tree/main/skills/claymation">fournarin/claymation</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span></h3>
+<p>three.js를 기반으로 스톱모션 클레이메이션 느낌의 3D 장면, 루프 영상, 웹페이지, 작은 게임을 만들어 주는 스킬이다. 사용자가 보낸 사진이나 그림을 분석해 같은 피사체를 점토 캐릭터로 재현할 수도 있다.</p><p>점토, 클레이메이션, 스톱모션, 손맛 나는 3D 연출을 요청할 때 쓴다.</p>
+<div class="usage"><span class="label">설치·적용</span> <p>장면은 <code>assets/scenes/starter.js</code>를 복사해 만든다.</p><ul><li>사진을 점토로 바꿀 때는 스킬 폴더의 <code>scripts/match.mjs</code>를 <code>plan</code> 모드로 실행해 사진 위에 번호가 매겨진 격자를 그리고, 피사체 위치는 <code>--box</code> 옵션(left,top,right,bottom)으로 지정한다.</li><li><code>match.mjs</code>의 <code>check</code> 모드와 <code>--only</code> 옵션으로 특정 그룹만 렌더링해 점토 모델링 결과를 확인한다.</li><li><code>scripts/render.mjs</code>로 스틸컷, MP4, WebP, GIF를 헤드리스 렌더링하며, <code>--stats</code> 옵션으로 통계를 내거나 <code>--glb</code>/<code>--obj</code> 옵션으로 3D 모델을 내보낼 수 있다.</li></ul></div>
+<p class="trust"><span class="label">신뢰</span> 커뮤니티 목록 · 작성자 fournarin · 스타 2,303 · 셸 실행·네트워크 전송 있음 — SKILL.md가 로컬에서 node로 scripts/match.mjs와 scripts/render.mjs를 실행해 사진 분석과 렌더링을 수행하도록 지시한다. (자동 판정이며 설치 전 원문 확인) · 최근 72시간 HN에서 관련 경고를 찾지 못함</p>
+<p class="source-line"><span class="label">출처</span> <a href="https://github.com/fournarin/claymation/tree/main/skills/claymation">fournarin/claymation</a> <span class="ref">(스킬 목록 · 72시간 이내 등재)</span> 스타 2,303</p>
 </article>
 </section>
 <section class="section"><h2>커뮤니티 논의</h2>
@@ -167,7 +155,7 @@
 </main>
 
 <footer>
-  <p>생성 2027-01-01 10:40 KST</p>
+  <p>생성 2027-01-02 10:38 KST</p>
   <p><a href="https://github.com/Junroot/reddit-claude">Junroot/reddit-claude</a>가 하루 한 번 자동으로 만든다. 과거 브리프는 남기지 않고, 다시 싣지 않을 항목 목록만 남긴다.</p>
 </footer>
 

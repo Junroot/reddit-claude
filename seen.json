@@ -684,6 +684,12 @@
       "target_key": "lusor-ai/phone-cli/skills/phone",
       "title": "lusor-ai/phone-cli",
       "published_on": "2027-01-01"
+    },
+    {
+      "item_id": "sk_fournarin/claymation",
+      "target_key": "fournarin/claymation/skills/claymation",
+      "title": "fournarin/claymation",
+      "published_on": "2027-01-02"
     }
   ]
 }
